@@ -1,0 +1,74 @@
+# US ETF Flow — GitHub Pages v3.8.58-pages.1
+
+原始 Colab v3.8.58 移植版。無需 Google Drive 憑證、Colab 或外部前端 CDN。
+網站為靜態 HTML + CSS + JS，比較在瀏覽器執行；Python 抓取在 GitHub Actions runner 執行。
+
+## 初次部署（重要）
+
+1. 建立新的 GitHub repository（建議 `us-etf-flow-dashboard`、`main` 分支）。免費 GitHub Pages 通常需要 public repository。上傳前確認你願意將 ETF 原始資料公開；若不願公開，請使用支援私有存放庫的 GitHub 方案或保持本機使用。
+2. 解壓 ZIP，將**專案內所有檔案及資料夾**（含隱藏的 `.github/`）提交到 repo 根目錄。不需要將 ZIP 本身提交。
+3. Settings → Pages → Build and deployment → Source 選 **GitHub Actions**（不是 Deploy from a branch）。
+4. Actions → Deploy ETF dashboard → Run workflow → main。完成後可由 Settings → Pages 查看網址，例如 `https://<username>.github.io/us-etf-flow-dashboard/`。
+5. Settings → Actions → General → Workflow permissions：如果組織規則允許，選 Read and write permissions，讓更新工作可提交資料。不要新增 PAT 或 Drive secret。
+6. Actions → Update ETF snapshots → Run workflow，可手動測第一次抓取。預設台灣時間週二至週六 09:30（UTC 01:30），美股收盤後擷取最新公布資料；節假日不編造資料。若來源未更新，可稍晚手動重跑。
+
+部署工作分開以 `workflow_run` 監聽更新完成。因 `GITHUB_TOKEN` 自動 commit 不會觸發一般 Pages branch 更新，此方式可在每日更新後部署最新 main 內容。若遇 configure-pages "Get Pages site failed / Not Found"，先確認第 3 步已完成。
+
+Git CLI 例：
+```bash
+git init -b main
+git add .
+git commit -m "Import ETF Flow v3.8.58 and historical snapshots"
+git remote add origin https://github.com/YOUR_ACCOUNT/us-etf-flow-dashboard.git
+git push -u origin main
+```
+
+## 歷史備份（已實際遷移）
+
+原 Drive 報表所在資料夾共 490 份項目；其中全部 363 份原始每日快照 CSV，已無損轉成各自的 `.csv.gz`，解壓後與 Drive 所下載的 CSV 逐位元組相同，並留存 SHA-256。
+- 126 holdings（含舊檔名 3）
+- 128 meta（含舊檔名 3）
+- 109 leveraged meta
+- 歷史日期：2026-06-25 ～ 2026-12-23；128 不同日期、126 組 holdings + meta 配對、2 個日期缺 holdings（20260907、20261126）。沒有自行補造。
+- 4 組日期所有 meta/holdings ETF 均有日期且完全同日；其他有不同日或有空白日期，網站會提醒。原始日期、欄位和缺值皆保留。
+- 125 份可由快照重新計算的舊 Excel 比較報告未全量複製，保留指定連結的 Excel，以及 LITX / AAOX 兩份特別的歷史 AUM 試算表於 `reference/`（不發布到網站）。參數、取得時間與日內資料更新可能使重新計算的報表不完全等同歷史 Excel。
+- `reference/history_manifest.json` 為原始 CSV 名稱、大小與 SHA-256。網站只發布 docs/。
+
+## 使用方式
+
+選定今日和比較日（預設最新兩組配對快照）→ 比較。包含 ETF 股數變化、槓桿 ETF、持股變化摘要及明細、新增/移除、增減股數 Top30、權重變化 Top30。
+可搜尋、篩選 ETF、欄位排序、分頁、匯出篩選後 CSV 及包含 11 分頁的 XLSX（含原始 meta）。
+主動 ETF 淺黃色標註、增加紅色及減少綠色。NAV/AUM/折溢價使用原始資料欄位。若比較日 ETF 清單不同或某 ETF 缺漏，新增/移除不代表真實交易。
+日期警告顯示不一致或缺日期，不自動把 meta 日期改成 holdings 日期、不產生假 alias。
+瀏覽器數值處理直接轉換科學記號，避免原程式的正規表示式把很小的數值（例如 1e-5）變成無效值；這可能使少量權重差異與舊版 Python Excel 不同。持股重複列數值加總沿用原程式。
+
+## 專案架構
+
+- `.github/workflows/update.yml`：抓取、品質檢查、歷史壓縮、提交。
+- `.github/workflows/pages.yml`：發布 docs/，不要求 Google Drive 掛載。
+- `scripts/collector.py`：原 3.8.58 的資料來源、ETF 清單、日期判定及報表函式，移除 Colab Widget 與啟動時自動 pip。
+- `scripts/update.py`：每日批次抓取，保留原合併槓桿快照流程。
+- `scripts/archive.py`：匯入 CSV、Gzip 無損封存、SHA256、日期索引、同日期的較差更新不覆蓋原檔（保守策略；若資料官方修正造成筆數降低，可手動檢查後替換）。
+- `scripts/report.py`：從已備份原始 CSV 使用原 Python 邏輯匯出 Excel（離線，不需抓取）。
+- `docs/data/index.json`：日期清單、實際可配對日期、各檔筆數、來源日期與 SHA-256。
+- `docs/data/*.csv.gz`：逐日、逐類型壓縮快照，原始資料未改名（舊版檔名仍保留）。
+- `docs/compare.js`：瀏覽器比較邏輯。
+- `docs/xlsx.js`：本機 XLSX 產生，不使用 CDN。
+- `tests/test_compare.cjs`：真實兩日資料與 Excel 產出測試。
+
+## 本機使用 / 匯入
+
+```bash
+python -m http.server 8000 --directory docs
+# 網址 http://localhost:8000
+node tests/test_compare.cjs
+# 安裝依賴後，可以手動抓取或原版 Excel 報告：
+pip install -r requirements.txt
+python -m playwright install --with-deps chromium
+python scripts/update.py
+python scripts/report.py 20261223 20261222 --output reports
+# 匯入其他 Drive 下載的 CSV（無損；同名不同內容預設拒絕）
+python scripts/archive.py --import-dir /path/to/old/snapshots
+```
+
+注意：Chrome/Edge 等現代瀏覽器須支援 DecompressionStream。發行商官網對 GitHub runner 的 403/429 / 渲染載入時間可能與 Colab 不同，原本 fallback 及重試規則保留，但尚未實際在新 GitHub repo 的 runner 進行抓取試跑。大型槓桿清單及 Playwright 可能需較久，workflow timeout 180 分鐘；可看 Actions log 與 `docs/data/last-run.json`。不建議把所有抓取原始 HTML、Excel 快照報表或暫存檔提交到 repo。
