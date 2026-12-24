@@ -2,8 +2,11 @@ name: Update ETF snapshots
 on:
   workflow_dispatch:
   schedule:
-    # Taipei 09:30 Tue-Sat, after US market close; no holidays fabricated.
-    - cron: '30 1 * * 2-6'
+    # Taiwan time (UTC+8), Tue-Sat. Four attempts to capture early/late provider releases.
+    - cron: '30 0 * * 2-6'  # 08:30
+    - cron: '30 10 * * 2-6' # 18:30
+    - cron: '0 14 * * 2-6'  # 22:00
+    - cron: '30 15 * * 2-6' # 23:30
 permissions:
   contents: write
 concurrency:
