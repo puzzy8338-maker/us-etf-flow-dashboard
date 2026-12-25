@@ -84,7 +84,7 @@ TODAY = datetime.now(TZ).date()
 
 # 預設追蹤清單：以「科技/AI/軟體/半導體 + AI電力/能源」為主，避免一次抓太多造成 Colab 等待過久。
 # 若想全抓，Widget ETF清單可改成 ALL_RELATED_ETF_TICKERS。
-DEFAULT_ETF_TICKERS = "DIA,XLK,XLI,XLV,XLP,XLF,XLY,XLU,XLB,XLRE,XLC,XSD,XNTK,XSW,XITK,DISK,LAZR,VOLT,NASA,SMH,SMHX,SOXX,IYW,IGV,IGM,IWM,EWT,EWJ,EWY,ARTY,BAI,IDEF,IETC,DRAM,LYTE,CHAT,MAGS,IDGT,ICLN,XLE,XOP,IXC,IYE,POWR"
+DEFAULT_ETF_TICKERS = "DIA,XLK,XLI,XLV,XLP,XLF,XLY,XLU,XLB,XLRE,XLC,XSD,XNTK,XSW,XITK,DISK,LAZR,VOLT,NASA,SMH,SMHX,SOXX,IYW,IGV,IGM,IWM,EWT,EWJ,EWY,ARTY,BAI,IDEF,IETC,DRAM,LYTE,CHAT,MAGS,IDGT,ICLN,XLE,XOP,IXC,IYE,POWR,CIBR,HACK,BUG"
 
 # 目前程式已設定來源的相關 ETF 總表。
 # 分類：
@@ -99,6 +99,7 @@ ALL_RELATED_ETF_TICKERS = ",".join([
     "SMH", "SMHX", "ESPO", "DAPP", "HAP", "NLR", "EINC", "SMOG",
     "SOXX", "IYW", "IGV", "IGM", "IXN", "IWM", "EWT", "EWJ", "EWY", "ARTY", "BAI", "IDEF", "IETC", "XT", "IDGT", "IDRV", "IBLC",
     "ICLN", "IXC", "IYE", "IEO", "IEZ", "IGE", "POWR", "ETEC", "ILIT",
+    "CIBR", "HACK", "BUG",
 ])
 
 # v3.8.12：TradR 官方槓桿 ETF 全產品清單與每日快照。
@@ -588,6 +589,8 @@ SNAPSHOT_PREFIX = "spdr_tema_tech_etf"
 # - SSGA：沿用原本 holdings daily XLSX + fund page
 # - Tema：DISK / LAZR 使用 Tema 官方 holdings CSV + fund page
 ETF_PROVIDER = {
+    # Cybersecurity ETFs (pages.3): dedicated official sources
+    "CIBR": "firsttrust", "HACK": "amplify", "BUG": "globalx",
     # SPDR / SSGA
     "DIA": "ssga", "XLK": "ssga", "XLI": "ssga", "XLV": "ssga", "XLP": "ssga", "XLF": "ssga", "XLY": "ssga",
     "XLU": "ssga", "XLB": "ssga", "XLRE": "ssga", "XLC": "ssga",
@@ -1280,6 +1283,9 @@ def fetch_etf_holdings(ticker, save_raw_dir=None):
     """依 ETF_PROVIDER 分派 holdings 抓取。"""
     ticker = clean_text(ticker).upper()
     provider = etf_provider(ticker)
+    if provider in {"firsttrust", "amplify", "globalx"}:
+        import cybersecurity
+        return cybersecurity.fetch_holdings(ticker, http_get)
     if provider == "tema":
         return fetch_tema_holdings(ticker, save_raw_dir=save_raw_dir)
     if provider == "roundhill":
@@ -1295,6 +1301,9 @@ def fetch_etf_meta(ticker):
     """依 ETF_PROVIDER 分派 meta 抓取。"""
     ticker = clean_text(ticker).upper()
     provider = etf_provider(ticker)
+    if provider in {"firsttrust", "amplify", "globalx"}:
+        import cybersecurity
+        return cybersecurity.fetch_meta(ticker, http_get)
     if provider == "tema":
         return fetch_tema_meta(ticker)
     if provider == "roundhill":

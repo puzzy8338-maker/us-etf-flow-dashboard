@@ -1,7 +1,24 @@
-# US ETF Flow — GitHub Pages v3.8.58-pages.2
+# US ETF Flow — GitHub Pages v3.8.58-pages.3
 
 原始 Colab v3.8.58 移植版。無需 Google Drive 憑證、Colab 或外部前端 CDN。
 網站為靜態 HTML + CSS + JS，比較在瀏覽器執行；Python 抓取在 GitHub Actions runner 執行。
+
+## v3.8.58-pages.3 — 新增資安 ETF
+
+預設 ETF 清單由 44 檔增為 47 檔，加入 CIBR、HACK、BUG，並沿用台灣時間四次更新。三檔都是一般 ETF，會一併出現在 ETF 股數變化與持股比較，不放在槓桿 ETF 分頁。
+
+| ETF | 發行商 | Holdings | Meta |
+|---|---|---|---|
+| CIBR | First Trust | 官網完整持股表（含日期、股數、權重） | 官方 Current Fund Data：Closing NAV、Total Net Assets、Outstanding Shares |
+| HACK | Amplify ETFs | 官網下載 Widget 公開的日期化 Firestore holdings 文件 | 同日期 Firestore daily 文件；失敗用官網 Fund Details / NAV 表 |
+| BUG | Global X | 官方 dated CSV；如 CSV 失敗，驗證官方巴西區域頁是完整持股表才採用 | 美國官網 Fund Details / ETF Prices；若美國站 429，官方區域頁提供 NAV 與四捨五入的 AUM，Shares Outstanding 保持空白，不推算 |
+
+- 核對 holdings 的日期、必要股數欄位、筆數、總權重接近 100%，拒絕 Top 10 不完整結果、文件日期錯位與未來日期。
+- 只在後續擷取成功後加入每日快照；未追溯補造三檔的歷史資料。
+- 股數未公布時仍保留當日其他有效欄位，並記錄在 last-run.json；下一排程再次嘗試。
+- scripts/cybersecurity.py 為獨立發行商 adapter。執行 python tests/test_cybersecurity.py 做離線解析測試。
+- 實際來源驗證：CIBR 47 筆持股（含其他／現金）、HACK 27 筆、BUG 37 筆（含其他／現金），總權重接近 100%；CIBR/HACK Meta 已驗證、BUG 區域頁 Meta 已驗證。BUG 美國官網 HTTP 429，該站完整 Meta 的實際連線仍需在 GitHub runner 驗證。
+- 注意：Global X 官方 CSV 附有資料使用、再散布限制聲明。若 repo / GitHub Pages 是 public，發布前需自行確認發行商資料授權及使用條款。此專案包未加入新擷取的三檔官方原始快照。
 
 ## 初次部署（重要）
 
@@ -47,6 +64,7 @@ git push -u origin main
 - `.github/workflows/update.yml`：抓取、品質檢查、歷史壓縮、提交。
 - `.github/workflows/pages.yml`：發布 docs/，不要求 Google Drive 掛載。
 - `scripts/collector.py`：原 3.8.58 的資料來源、ETF 清單、日期判定及報表函式，移除 Colab Widget 與啟動時自動 pip。
+- `scripts/cybersecurity.py`：CIBR、HACK、BUG 官方來源獨立擷取與日期驗證。
 - `scripts/update.py`：每日批次抓取，保留原合併槓桿快照流程。
 - `scripts/archive.py`：匯入 CSV、Gzip 無損封存、SHA256、日期索引、以 ETF（槓桿 ETF 加發行商）為單位合併同日期多次擷取結果，保留較完整的已驗證同日資料，不讓另一個 ETF 抓取失敗阻擋本次成功內容更新（保守策略；若資料官方修正造成筆數降低，可手動檢查後替換）。
 - `scripts/report.py`：從已備份原始 CSV 使用原 Python 邏輯匯出 Excel（離線，不需抓取）。
@@ -64,6 +82,7 @@ python -m http.server 8000 --directory docs
 # 網址 http://localhost:8000
 node tests/test_compare.cjs
 python tests/test_partial.py
+python tests/test_cybersecurity.py
 # 安裝依賴後，可以手動抓取或原版 Excel 報告：
 pip install -r requirements.txt
 python -m playwright install --with-deps chromium

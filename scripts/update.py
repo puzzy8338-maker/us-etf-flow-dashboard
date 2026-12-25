@@ -17,7 +17,15 @@ def normal_snapshots(tickers, output_dir):
         for kind, fetch in [('holdings',lambda: c.fetch_etf_holdings(ticker, save_raw_dir=output_dir)), ('meta',lambda: c.fetch_etf_meta(ticker))]:
             try:
                 df=fetch()
-                if df is not None and not df.empty: parts[kind].append(df)
+                if df is not None and not df.empty:
+                    parts[kind].append(df)
+                    # Explicitly report missing daily fund metrics; partial results remain usable.
+                    if kind=='meta' and ticker in {'CIBR','HACK','BUG'}:
+                        missing=[k for k in ('nav','aum_usd','shares_outstanding')
+                                 if k not in df or df[k].isna().any()]
+                        if missing:
+                            note=str(df['note'].iloc[0]) if 'note' in df else ''
+                            errors.append(f'{ticker} meta: missing {", ".join(missing)}; {note}')
                 else: errors.append(f'{ticker} {kind}: empty result')
             except Exception as e: errors.append(f'{ticker} {kind}: {e}')
     result={}

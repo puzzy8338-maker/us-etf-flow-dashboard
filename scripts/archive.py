@@ -113,7 +113,7 @@ def build_index():
     entries=[]
     for d,parts in sorted(groups.items(),reverse=True):
         entries.append({'date':d,**parts,'paired':'meta' in parts and 'holdings' in parts,'strict':all(parts.get(k,{}).get('strict',False) for k in ('meta','holdings'))})
-    data={'version':'3.8.58-pages.2','dates':entries}
+    data={'version':'3.8.58-pages.3','dates':entries}
     (DATA/'index.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print('Index dates:',len(entries),'paired:',sum(x['paired'] for x in entries),'strict:',sum(x['strict'] for x in entries))
 if __name__=='__main__':
