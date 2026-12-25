@@ -1,12 +1,12 @@
 {
-  "started_at_taipei": "2026-12-25T19:06:28+08:00",
-  "completed_at_taipei": "2026-12-25T19:10:41+08:00",
+  "started_at_taipei": "2026-12-25T20:30:58+08:00",
+  "completed_at_taipei": "2026-12-25T20:36:24+08:00",
   "status": "partial",
   "fetched": {
     "holdings": {
       "date": "20261224",
-      "rows": 4933,
-      "etfs": 44,
+      "rows": 5044,
+      "etfs": 47,
       "dates": [
         "20261223",
         "20261224"
@@ -14,8 +14,8 @@
     },
     "meta": {
       "date": "20261224",
-      "rows": 44,
-      "etfs": 44,
+      "rows": 47,
+      "etfs": 47,
       "dates": [
         "20261223",
         "20261224"
@@ -30,8 +30,8 @@
   "archived": {
     "holdings": {
       "file": "spdr_tema_tech_etf_holdings_20261224.csv.gz",
-      "rows": 4933,
-      "etfs": 44,
+      "rows": 5044,
+      "etfs": 47,
       "dates": [
         "20261223",
         "20261224"
@@ -74,12 +74,12 @@
         "XOP"
       ],
       "strict": false,
-      "sha256": "a347f0e883bafa405d792e12ce467b22eafa1309b6b2fe4e36759e1bd0e59dd4"
+      "sha256": "8494aeeb620958f9c03c10baf5b4072dc8b04d7971f5b0fb1cb4ae79426a926c"
     },
     "meta": {
       "file": "spdr_tema_tech_etf_meta_20261224.csv.gz",
-      "rows": 44,
-      "etfs": 44,
+      "rows": 47,
+      "etfs": 47,
       "dates": [
         "20261223",
         "20261224"
@@ -105,7 +105,7 @@
         "XOP"
       ],
       "strict": false,
-      "sha256": "586e86827f39463010de3aa45d33444c069d0dd45669bfaa336266316560de8b"
+      "sha256": "30105405e8fbfd06273c852687c40d6dad87745cb08eb89bc0061c188daebb76"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20261224.csv.gz",
@@ -272,7 +272,7 @@
         "VRTL"
       ],
       "strict": false,
-      "sha256": "7d4c281eb60aaf81812fda6754ff5dc85a9f68c949ea75ca3a5f4fb5613781aa"
+      "sha256": "9d061146694520cffb20767bc4aacc0b9477b1bd65ef17c5a45d1986422f8586"
     }
   },
   "archive_updates": [
@@ -284,16 +284,19 @@
     },
     {
       "file": "spdr_tema_tech_etf_holdings_20261224.csv",
-      "status": "new"
+      "status": "merged",
+      "accepted_groups": 47,
+      "retained_groups": 0
     },
     {
       "file": "spdr_tema_tech_etf_meta_20261224.csv",
       "status": "merged",
-      "accepted_groups": 44,
+      "accepted_groups": 47,
       "retained_groups": 0
     }
   ],
   "errors": [
+    "BUG meta: missing shares_outstanding; US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
     "holdings: mixed as-of dates ['20261223', '20261224']",
     "meta: mixed as-of dates ['20261223', '20261224']",
     "Direxion 已直接使用固定官方產品頁 URL：64/64 檔；共 40 個官方產品頁。",
