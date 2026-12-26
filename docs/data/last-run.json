@@ -1,6 +1,6 @@
 {
-  "started_at_taipei": "2026-12-26T09:30:45+08:00",
-  "completed_at_taipei": "2026-12-26T09:35:26+08:00",
+  "started_at_taipei": "2026-12-26T18:57:16+08:00",
+  "completed_at_taipei": "2026-12-26T19:01:45+08:00",
   "status": "partial",
   "fetched": {
     "holdings": {
@@ -74,7 +74,7 @@
         "XOP"
       ],
       "strict": false,
-      "sha256": "bdbbe5b241a8af62642fdc2549e80d64c01128aa4f93c82df0ac03f27501c754"
+      "sha256": "63965de74ddbe69981b09f10b4fdb1986339a28a0414958f326fcf88383029e7"
     },
     "meta": {
       "file": "spdr_tema_tech_etf_meta_20261224.csv.gz",
@@ -105,7 +105,7 @@
         "XOP"
       ],
       "strict": false,
-      "sha256": "b8d97bdc1a77bd0ef741fc9dd5c1ca52c8ce33d0a0b76ce7ab6a13a8f7d71c0d"
+      "sha256": "a93c92b523fc7a4c0a6e116d3d7dd345119f62b61595410c59372751917ee508"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20261224.csv.gz",
@@ -272,7 +272,7 @@
         "VRTL"
       ],
       "strict": false,
-      "sha256": "ff2b1deea6014280bf292ec3f3456f3f691e8e8669b6668fff602cacd58b0241"
+      "sha256": "edb6d8ab56b13737ce91d4061d2f56e01566cb725cb1d3340869210e2c4d22b0"
     }
   },
   "archive_updates": [
