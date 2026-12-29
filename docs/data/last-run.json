@@ -1,14 +1,13 @@
 {
-  "started_at_taipei": "2026-12-29T19:13:47+08:00",
-  "completed_at_taipei": "2026-12-29T19:18:34+08:00",
+  "started_at_taipei": "2026-12-29T20:37:40+08:00",
+  "completed_at_taipei": "2026-12-29T20:43:23+08:00",
   "status": "partial",
   "fetched": {
     "holdings": {
       "date": "20261229",
-      "rows": 5025,
+      "rows": 5026,
       "etfs": 47,
       "dates": [
-        "20261224",
         "20261228",
         "20261229"
       ]
@@ -31,7 +30,7 @@
   "archived": {
     "holdings": {
       "file": "spdr_tema_tech_etf_holdings_20261229.csv.gz",
-      "rows": 5025,
+      "rows": 5027,
       "etfs": 47,
       "dates": [
         "20261224",
@@ -95,7 +94,7 @@
         "BUG"
       ],
       "strict": false,
-      "sha256": "4d2cdc90608a4786c8c495df03f6bf9e4e7e8ee72e4f28a246a7e39bb31d8336"
+      "sha256": "822e893ef55f0660feaef77f4cbfabf2f16feffbad5afb4ae5526edd7b10ffa7"
     },
     "meta": {
       "file": "spdr_tema_tech_etf_meta_20271228.csv.gz",
@@ -152,7 +151,7 @@
         "BUG"
       ],
       "strict": false,
-      "sha256": "b9f49a5d8e62adf469c1c29067b7925dbc3664f1fb0ac72e00bb775a772ac50d"
+      "sha256": "25cae69001bdf230db4cf79597ca09799ec2b5ccf2a513b86e212299bdb043c7"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20271228.csv.gz",
@@ -401,7 +400,7 @@
         "VRTL"
       ],
       "strict": false,
-      "sha256": "058607df681b972829f9e8c949b8b198e983045d23ab8022d115b01ad57b7620"
+      "sha256": "6cfc1791c4f8385d3a0bbd13681e1eb493bc4570b6f9b0a568671bbd2ab63ab5"
     }
   },
   "archive_updates": [
@@ -414,8 +413,8 @@
     {
       "file": "spdr_tema_tech_etf_holdings_20261229.csv",
       "status": "merged",
-      "accepted_groups": 47,
-      "retained_groups": 0
+      "accepted_groups": 46,
+      "retained_groups": 1
     },
     {
       "file": "spdr_tema_tech_etf_meta_20271228.csv",
@@ -426,7 +425,7 @@
   ],
   "errors": [
     "BUG meta: missing shares_outstanding; US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
-    "holdings: mixed as-of dates ['20261224', '20261228', '20261229']",
+    "holdings: mixed as-of dates ['20261228', '20261229']",
     "meta: mixed as-of dates ['20261228', '20271228']",
     "Direxion 已直接使用固定官方產品頁 URL：64/64 檔；共 40 個官方產品頁。",
     "Direxion 固定官方產品頁 curl_cffi：成功 40/40 個 URL。",
