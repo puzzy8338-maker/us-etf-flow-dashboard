@@ -1,15 +1,16 @@
 {
-  "started_at_taipei": "2026-12-29T10:18:44+08:00",
-  "completed_at_taipei": "2026-12-29T10:23:27+08:00",
+  "started_at_taipei": "2026-12-29T17:45:54+08:00",
+  "completed_at_taipei": "2026-12-29T17:50:36+08:00",
   "status": "partial",
   "fetched": {
     "holdings": {
-      "date": "20261228",
-      "rows": 5040,
+      "date": "20261229",
+      "rows": 5025,
       "etfs": 47,
       "dates": [
         "20261224",
-        "20261228"
+        "20261228",
+        "20261229"
       ]
     },
     "meta": {
@@ -17,7 +18,6 @@
       "rows": 47,
       "etfs": 47,
       "dates": [
-        "20261224",
         "20261228",
         "20271228"
       ]
@@ -30,12 +30,13 @@
   },
   "archived": {
     "holdings": {
-      "file": "spdr_tema_tech_etf_holdings_20261228.csv.gz",
-      "rows": 5041,
+      "file": "spdr_tema_tech_etf_holdings_20261229.csv.gz",
+      "rows": 5025,
       "etfs": 47,
       "dates": [
         "20261224",
-        "20261228"
+        "20261228",
+        "20261229"
       ],
       "missing_date_etfs": [
         "DISK",
@@ -79,6 +80,10 @@
         "BAI",
         "IDEF",
         "IETC",
+        "DRAM",
+        "LYTE",
+        "CHAT",
+        "MAGS",
         "IDGT",
         "ICLN",
         "XLE",
@@ -90,14 +95,13 @@
         "BUG"
       ],
       "strict": false,
-      "sha256": "d44d837e7a10c5dd562ca5dde519592240464edb68467adbb6a7873da21ad542"
+      "sha256": "9a176799e1b69974627dd7750b18a1bfb4c792711710d3781101c159bc04fa13"
     },
     "meta": {
       "file": "spdr_tema_tech_etf_meta_20271228.csv.gz",
       "rows": 47,
       "etfs": 47,
       "dates": [
-        "20261224",
         "20261228",
         "20271228"
       ],
@@ -148,7 +152,7 @@
         "BUG"
       ],
       "strict": false,
-      "sha256": "b3e4c0a934e83abc500e1c6dc3685a2115a49bda066804e892ea8415ad186e39"
+      "sha256": "233bbd2852772c56d0d126c2b6a5f14db43a938ed2d66afcf46e6bfef96b3883"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20271228.csv.gz",
@@ -397,29 +401,31 @@
         "VRTL"
       ],
       "strict": false,
-      "sha256": "f06fc94e5f6e8c730c31b3d3e0c712e678d2ad5c94cfbdf186ea8b81af7dd9fb"
+      "sha256": "dd427ea81fcea0f2453c84aecce0b95257cbde4d72868b58d4cff818a4f61337"
     }
   },
   "archive_updates": [
     {
       "file": "leveraged_etf_meta_20271228.csv",
-      "status": "new"
+      "status": "merged",
+      "accepted_groups": 235,
+      "retained_groups": 0
     },
     {
-      "file": "spdr_tema_tech_etf_holdings_20261228.csv",
-      "status": "merged",
-      "accepted_groups": 46,
-      "retained_groups": 1
+      "file": "spdr_tema_tech_etf_holdings_20261229.csv",
+      "status": "new"
     },
     {
       "file": "spdr_tema_tech_etf_meta_20271228.csv",
-      "status": "new"
+      "status": "merged",
+      "accepted_groups": 47,
+      "retained_groups": 0
     }
   ],
   "errors": [
     "BUG meta: missing shares_outstanding; US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
-    "holdings: mixed as-of dates ['20261224', '20261228']",
-    "meta: mixed as-of dates ['20261224', '20261228', '20271228']",
+    "holdings: mixed as-of dates ['20261224', '20261228', '20261229']",
+    "meta: mixed as-of dates ['20261228', '20271228']",
     "Direxion 已直接使用固定官方產品頁 URL：64/64 檔；共 40 個官方產品頁。",
     "Direxion 固定官方產品頁 curl_cffi：成功 40/40 個 URL。",
     "Direxion 共 64 檔，其中 64 檔官方產品頁 As of 未等於快照日期 20271228 或價格解析不完整；該列價格、股數與 AUM 已留空，請查看 official_page_date_check／note。",
@@ -470,49 +476,49 @@
     "REX TSLT 官方日期與合併快照日期不同：expected=2027/12/28, actual=2026/12/24。",
     "REX TSLZ 官方日期與合併快照日期不同：expected=2027/12/28, actual=2026/12/24。",
     "REX TTDU 官方日期與合併快照日期不同：expected=2027/12/28, actual=2026/12/24。",
-    "GraniteShares AAPB mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares AIL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares AMDL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares AMZZ mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares ANS mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares AVGU mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares BABX mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares BBUL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares BTDL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares CONI mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares CONL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares CRWL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares DLLL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares FBL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares GOU mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares INTW mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares IONL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares ISUL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares MSFL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares MSTP mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares MULL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares MVLL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares NBIL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares NOWL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares NTAL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares NVD mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares NVDL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares PTIR mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares PUL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares QCML mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares RDTL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares RVNL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares SKDD mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares SKUU mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares SMCL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares SNK mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares SPAL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares TDCL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares TSDD mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares TSL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares TSLR mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares TSMU mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares UBRL mismatch:expected=2027/12/28,official=2026/12/24",
-    "GraniteShares VRTL mismatch:expected=2027/12/28,official=2026/12/24"
+    "GraniteShares AAPB mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares AIL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares AMDL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares AMZZ mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares ANS mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares AVGU mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares BABX mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares BBUL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares BTDL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares CONI mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares CONL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares CRWL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares DLLL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares FBL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares GOU mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares INTW mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares IONL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares ISUL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares MSFL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares MSTP mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares MULL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares MVLL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares NBIL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares NOWL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares NTAL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares NVD mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares NVDL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares PTIR mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares PUL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares QCML mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares RDTL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares RVNL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares SKDD mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares SKUU mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares SMCL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares SNK mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares SPAL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares TDCL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares TSDD mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares TSL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares TSLR mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares TSMU mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares UBRL mismatch:expected=2027/12/28,official=2026/12/28",
+    "GraniteShares VRTL mismatch:expected=2027/12/28,official=2026/12/28"
   ]
 }
