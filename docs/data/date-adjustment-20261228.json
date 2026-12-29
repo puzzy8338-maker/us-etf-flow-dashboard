@@ -1,0 +1,33 @@
+{
+  "status": "restored",
+  "effective_snapshot_date": "20261228",
+  "tema_metadata_etfs": [
+    "DISK",
+    "LAZR",
+    "NASA",
+    "VOLT"
+  ],
+  "tema_metadata_rows": 4,
+  "tema_holdings_rows": 106,
+  "hack_holdings_rows": 27,
+  "removed_premature_hack_rows_from_20261229": 27,
+  "source_commits": {
+    "tema": "962ffef9db2bae1ec67a3c8bded78a6ef1f22d63",
+    "holdings": "60aaa3ec51509df36fa97aa9b8d7c9b479d45e83"
+  },
+  "policy": "prior completed XNYS session; source date and date adjustment preserved",
+  "archive_updates": [
+    {
+      "file": "spdr_tema_tech_etf_holdings_20261228.csv",
+      "status": "merged",
+      "accepted_groups": 5,
+      "retained_groups": 40
+    },
+    {
+      "file": "spdr_tema_tech_etf_meta_20261228.csv",
+      "status": "merged",
+      "accepted_groups": 4,
+      "retained_groups": 43
+    }
+  ]
+}
