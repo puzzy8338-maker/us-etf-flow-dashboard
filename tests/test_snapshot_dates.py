@@ -132,5 +132,58 @@ class SnapshotDatesTest(unittest.TestCase):
                 self.assertEqual(again['invalid_remaining'],[])
 
 
+    def test_prior_session_adjustment_and_no_blind_backfill(self):
+        import date_policy
+        from datetime import datetime
+        t=date_policy.captured_at('2026-12-29 20:38:35')
+        sessions=('20261228','20261229',('20261223','20261224','20261228'))
+        self.assertEqual(date_policy.effective_date('2027/12/28',t,'DISK',sessions),('20261228','source_year_typo'))
+        self.assertEqual(date_policy.effective_date('2026/12/29',t,'HACK',sessions),('20261228','next_session_before_close'))
+        self.assertEqual(date_policy.effective_date('2026/12/24',t,'DIA',sessions),('20261224',''))
+        self.assertEqual(date_policy.effective_date('2027/12/31',t,'XLK',sessions),('20271231',''))
+        raw=[{'etf':'HACK','holding_asof':'2026/12/29','fetched_at_taipei':'2026-12-29 20:38:35','shares_held':'20'}]
+        by=date_policy.adjusted_records(raw,'holdings',sessions=sessions)
+        self.assertEqual(by[0]['holding_asof'],'2026/12/28')
+        self.assertEqual(by[0]['source_holding_asof'],'2026/12/29')
+        self.assertEqual(raw[0]['holding_asof'],'2026/12/29')
+        tma=[{'etf':'DISK','holding_asof':'','fetched_at_taipei':'2026-12-29 20:37:45','ticker':'A'}]
+        a=date_policy.adjusted_records(tma,'holdings',{'DISK':'2027/12/28'},sessions=sessions)
+        self.assertEqual(a[0]['holding_asof'],'2026/12/28')
+        self.assertEqual(a[0]['source_page_asof'],'2027/12/28')
+        self.assertEqual(a[0]['source_holding_asof'],'')
+        other=[{'etf':'SMH','holding_asof':'','fetched_at_taipei':'2026-12-29 20:37:45'}]
+        self.assertEqual(date_policy.adjusted_records(other,'holdings',sessions=sessions)[0]['holding_asof'],'')
+
+    def test_real_exchange_close_calendar(self):
+        import importlib.util
+        import date_policy
+        if not importlib.util.find_spec('exchange_calendars'):
+            self.skipTest('Exchange calendar installed and verified in GitHub Actions')
+        t=date_policy.captured_at('2026-12-29 20:38:35')
+        self.assertEqual(date_policy.session_info(t)[:2],('20261228','20261229'))
+        # Christmas Eve 2026 has an early US close; Christmas Day is closed.
+        t=date_policy.captured_at('2026-12-25 02:30:00')
+        self.assertEqual(date_policy.session_info(t)[:2],('20261224','20261228'))
+        t=date_policy.captured_at('2026-12-30 06:00:00')
+        self.assertEqual(date_policy.effective_date('2026/12/29',t,'HACK'),('20261229',''))
+
+    def test_adjusted_does_not_overwrite_native_except_user_override(self):
+        with TemporaryDirectory() as td,TemporaryDirectory() as src:
+            root=Path(td)
+            p=root/'spdr_tema_tech_etf_meta_20261228.csv.gz'
+            old={'etf':'XLK','meta_asof':'2026/12/28','nav':'167','shares_outstanding':'10','aum_usd':'1670'}
+            archive.write_gzip(p,[old])
+            candidate=dict(old,shares_outstanding='11',asof_adjustment='next_session_before_close',source_meta_asof='2026/12/29')
+            f=Path(src)/p.name.removesuffix('.gz')
+            f.write_bytes(archive.csv_bytes([candidate]))
+            with patch.object(archive,'DATA',root),patch.object(archive,'market_today',return_value='20261229'):
+                archive.import_dir(src,protect=True)
+                self.assertEqual(archive.rows(p)[0]['shares_outstanding'],'10')
+                candidate['asof_user_override']='yes'
+                f.write_bytes(archive.csv_bytes([candidate]))
+                archive.import_dir(src,protect=True)
+                self.assertEqual(archive.rows(p)[0]['shares_outstanding'],'11')
+
+
 if __name__=='__main__':
     unittest.main()

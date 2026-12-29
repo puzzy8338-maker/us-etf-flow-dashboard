@@ -1755,19 +1755,17 @@ def fetch_tema_meta(ticker):
         fund_section = re.search(r"\bFund Details\b(.+?)(Fund Summary|Portfolio Breakdown|$)", text, flags=re.I)
         nav_asof = _tema_section_asof(nav_section.group(1)) if nav_section else ""
         fund_asof = _tema_section_asof(fund_section.group(1)) if fund_section else ""
-        market_today = datetime.now(ZoneInfo("America/New_York")).strftime("%Y%m%d")
-        reported = [d for d in (nav_asof, fund_asof) if d]
-        future = [d for d in reported if parse_any_date_to_yyyymmdd(d) > market_today]
-        if future:
-            row["meta_asof"] = max(future)
-            row["note"] = f"TEMA official source reports future date: {', '.join(future)}; financial values not accepted."
-            row["meta_source"] = "tema_page_future_date"
-            return pd.DataFrame([row])
+        # Holdings downloads can omit dates. The independently labelled
+        # official holdings section is evidence for the same-page download.
+        holdings_section = re.search(r"Top 10 Holdings(.+?)(Company|Download Holdings|Country Breakdown|$)", text, flags=re.I)
+        row["tema_holdings_page_asof"] = _tema_section_asof(holdings_section.group(1)) if holdings_section else ""
         if not nav_asof or not fund_asof or nav_asof != fund_asof:
             row["note"] = f"TEMA NAV/Fund Details dates missing or inconsistent: NAV={nav_asof}, Fund Details={fund_asof}; financial values not accepted."
             row["meta_source"] = "tema_page_date_mismatch"
             return pd.DataFrame([row])
         row["meta_asof"] = nav_asof
+        if parse_any_date_to_yyyymmdd(nav_asof) > datetime.now(ZoneInfo("America/New_York")).strftime("%Y%m%d"):
+            row["note"] = f"TEMA official source reports future as-of {nav_asof}; downstream date policy will validate or quarantine."
 
         # Fund Details：Ticker / CUSIP / Inception / Fee / Exchange / # Holdings
         for i, line in enumerate(lines):

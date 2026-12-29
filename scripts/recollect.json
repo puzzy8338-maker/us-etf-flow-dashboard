@@ -1,5 +1,8 @@
 {
-  "action": "normalize_archive",
-  "recovery_date": "20261224",
-  "recovery_commit": "962ffef9db2bae1ec67a3c8bded78a6ef1f22d63"
+  "action": "prior_session_backfill",
+  "snapshot_date": "20261228",
+  "tema_source_date": "20271228",
+  "hack_source_date": "20261229",
+  "tema_source_commit": "962ffef9db2bae1ec67a3c8bded78a6ef1f22d63",
+  "source_commit": "60aaa3ec51509df36fa97aa9b8d7c9b479d45e83"
 }

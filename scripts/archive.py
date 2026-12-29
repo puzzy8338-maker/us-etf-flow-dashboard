@@ -30,7 +30,7 @@ def group_key(row,kind):
     return (row.get('issuer','') if kind=='leveraged' else '',row.get('etf',''))
 
 def present(v):
-    return str(v or '').strip().lower() not in ('','nan','none','<na>','null','n/a','--','-')
+    return str(v if v is not None else '').strip().lower() not in ('','nan','none','<na>','null','n/a','--','-')
 
 def grouped(data,kind):
     groups=defaultdict(list)
@@ -102,7 +102,9 @@ def stats(p):
     return {'file':p.name,'rows':len(rr),'etfs':len(groups),'dates':[x for x in dates if x],
             'missing_date_etfs':[t[1] for t,v in groups.items() if '' in v],
             'mismatch_etfs':[t[1] for t,v in groups.items() if v != {d}],
-            'strict':dates==[d] and all(v=={d} for v in groups.values()),'sha256':hashlib.sha256(raw(p)).hexdigest()}
+            'strict':dates==[d] and all(v=={d} for v in groups.values()),
+            'adjusted_etfs':sorted({r.get('etf','') for r in rr if present(r.get('asof_adjustment'))}),
+            'sha256':hashlib.sha256(raw(p)).hexdigest()}
 def merge_same_date(old_path,new_path):
     """Keep best whole ETF groups; never replace verified-date data with stale/undated data.
 
@@ -141,8 +143,14 @@ def merge_same_date(old_path,new_path):
         if max(new_dates,default='')<max(old_dates,default=''):continue
         if not old_verified and not new_verified and '' in new_dates and '' not in old_dates:continue
         nq,oq=quality(candidate),quality(prior)
+        new_adjusted=any(present(r.get('asof_adjustment')) for r in candidate)
+        old_adjusted=any(present(r.get('asof_adjustment')) for r in prior)
+        explicit_override=any(r.get('asof_user_override')=='yes' for r in candidate)
+        if new_adjusted and not old_adjusted and not explicit_override:continue
         if any(n<o for n,o in zip(nq,oq)):continue
-        if nq==oq and max((str(r.get('fetched_at_taipei') or '') for r in candidate),default='')<max((str(r.get('fetched_at_taipei') or '') for r in prior),default=''):continue
+        if old_adjusted and not new_adjusted:
+            groups[group]=candidate;accepted+=1;continue
+        if nq==oq and not explicit_override and max((str(r.get('fetched_at_taipei') or '') for r in candidate),default='')<max((str(r.get('fetched_at_taipei') or '') for r in prior),default=''):continue
         if dates(candidate)!=dates(prior) and max(new_dates,default='')==max(old_dates,default='') and not new_verified:continue
         groups[group]=candidate;accepted+=1
     if not accepted:return raw(old_path),0,len(old_groups)
@@ -256,7 +264,7 @@ def build_index():
     entries=[]
     for d,parts in sorted(groups.items(),reverse=True):
         entries.append({'date':d,**parts,'paired':'meta' in parts and 'holdings' in parts,'complete':all(k in parts for k in ('meta','holdings','leveraged')),'strict':all(st.get('strict',False) for st in parts.values())})
-    data={'version':'3.8.58-pages.4','dates':entries}
+    data={'version':'3.8.58-pages.5','dates':entries}
     (DATA/'index.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print('Index dates:',len(entries),'paired:',sum(x['paired'] for x in entries),'strict:',sum(x['strict'] for x in entries))
 if __name__=='__main__':

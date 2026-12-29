@@ -7,6 +7,7 @@ import argparse
 import json
 import collector as c
 import archive
+import date_policy
 
 TZ = ZoneInfo('Asia/Taipei')
 MARKET_TZ = ZoneInfo('America/New_York')
@@ -29,6 +30,9 @@ def select_groups(df, kind, errors, today, target=None, quarantine=None):
     cols = ['issuer', 'etf'] if kind == 'leveraged' else ['etf']
     if df is None or df.empty or col not in df or 'etf' not in df:
         return c.pd.DataFrame()
+    # Normalize only clear next-session/year anomalies before strict partitioning.
+    raw_records=df.astype(object).where(df.notna(),'').to_dict('records')
+    df=c.pd.DataFrame(date_policy.adjusted_records(raw_records,kind))
     accepted = []
     group_cols = cols if 'issuer' in df else ['etf']
     for key, g in df.groupby(group_cols, sort=False, dropna=False):
@@ -85,25 +89,37 @@ def normal_snapshots(tickers, output_dir, today, target=None):
     quarantine = {'holdings': [], 'meta': []}
     errors = []
     for ticker in c.parse_ticker_list(tickers):
+        raw={}
         for kind, fetch in [
             ('holdings', lambda: c.fetch_etf_holdings(ticker, save_raw_dir=output_dir)),
             ('meta', lambda: c.fetch_etf_meta(ticker)),
         ]:
             try:
-                df = fetch()
-                if df is not None and not df.empty:
-                    df = select_groups(df, kind, errors, today, target, quarantine[kind])
-                    if df.empty:
-                        continue
-                    parts[kind].append(df)
-                    if kind == 'meta' and ticker in {'CIBR', 'HACK', 'BUG'}:
-                        missing = [k for k in ('nav', 'aum_usd', 'shares_outstanding')
-                                   if k not in df or df[k].isna().any()]
-                        if missing:
-                            note = str(df['note'].iloc[0]) if 'note' in df else ''
-                            errors.append(f'{ticker} meta: missing {", ".join(missing)}; {note}')
-                else:
-                    errors.append(f'{ticker} {kind}: empty result')
+                df=fetch()
+                if df is not None and not df.empty:raw[kind]=df
+                else:errors.append(f'{ticker} {kind}: empty result')
+            except Exception as e:
+                errors.append(f'{ticker} {kind}: {e}')
+        hints={}
+        if ticker in date_policy.TEMA and 'meta' in raw and 'tema_holdings_page_asof' in raw['meta']:
+            d=raw['meta']['tema_holdings_page_asof'].iloc[0]
+            if archive.datekey(d):hints[ticker]=d
+        for kind,df in raw.items():
+            try:
+                if kind=='holdings' and hints:
+                    records=df.astype(object).where(df.notna(),'').to_dict('records')
+                    df=c.pd.DataFrame(date_policy.adjusted_records(records,kind,hints))
+                df=select_groups(df,kind,errors,today,target,quarantine[kind])
+                if df.empty:continue
+                parts[kind].append(df)
+                if 'asof_adjustment' in df and df['asof_adjustment'].map(archive.present).any():
+                    errors.append(f'{ticker} {kind}: effective as-of adjusted by prior-session policy; source date retained')
+                if kind=='meta' and ticker in {'CIBR','HACK','BUG'}:
+                    missing=[k for k in ('nav','aum_usd','shares_outstanding')
+                             if k not in df or not df[k].map(archive.present).all()]
+                    if missing:
+                        note=str(df['note'].iloc[0]) if 'note' in df else ''
+                        errors.append(f'{ticker} meta: missing {", ".join(missing)}; {note}')
             except Exception as e:
                 errors.append(f'{ticker} {kind}: {e}')
     result = {}
@@ -129,6 +145,10 @@ def main():
     a = p.parse_args()
     if a.request_file:
         request = json.loads(Path(a.request_file).read_text())
+        if request.get('action') == 'prior_session_backfill':
+            from backfill_session import backfill
+            backfill(request)
+            return
         if request.get('action') == 'normalize_archive':
             from normalize_archive import normalize
             normalize(request['recovery_commit'],request['recovery_date'])
@@ -194,7 +214,7 @@ def main():
                    'requested_snapshot_date': repair,
                    'status': 'partial' if errors or len(info) < 3 else 'fetched',
                    'fetched': info, 'archived': actual, 'archive_updates': outcome,
-                   'archival_policy': 'verified_actual_asof_per_etf',
+                   'archival_policy': 'verified_or_explicit_prior_session_effective_asof_per_etf',
                    'recovered_verified_rows': recovered, 'removed_invalid_files': removed,
                    'errors': errors}
         print(json.dumps(summary, ensure_ascii=False, indent=2))
