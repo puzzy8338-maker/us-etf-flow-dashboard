@@ -1,21 +1,21 @@
 {
-  "started_at_taipei": "2026-12-29T22:57:14+08:00",
-  "completed_at_taipei": "2026-12-29T23:03:23+08:00",
+  "started_at_taipei": "2026-12-30T00:16:58+08:00",
+  "completed_at_taipei": "2026-12-30T00:21:27+08:00",
   "requested_snapshot_date": null,
   "status": "partial",
   "fetched": {
     "holdings": {
       "date": "20261228",
-      "rows": 4948,
-      "etfs": 44,
+      "rows": 4869,
+      "etfs": 41,
       "dates": [
         "20261228"
       ],
       "snapshots": [
         {
           "date": "20261228",
-          "rows": 4948,
-          "etfs": 44,
+          "rows": 4869,
+          "etfs": 41,
           "dates": [
             "20261228"
           ]
@@ -24,16 +24,16 @@
     },
     "meta": {
       "date": "20261228",
-      "rows": 46,
-      "etfs": 46,
+      "rows": 43,
+      "etfs": 43,
       "dates": [
         "20261228"
       ],
       "snapshots": [
         {
           "date": "20261228",
-          "rows": 46,
-          "etfs": 46,
+          "rows": 43,
+          "etfs": 43,
           "dates": [
             "20261228"
           ]
@@ -76,7 +76,7 @@
         "NASA",
         "VOLT"
       ],
-      "sha256": "0e88d26e9fca2a4daf39555af64ade71b1e6feb2c0c860739277d7b771cb8260"
+      "sha256": "7e7bc26b7704ab1321a11396fe32571afc60b194b6c09e4ce0d3191372cbd5d7"
     },
     "holdings": {
       "file": "spdr_tema_tech_etf_holdings_20261228.csv.gz",
@@ -95,7 +95,7 @@
         "NASA",
         "VOLT"
       ],
-      "sha256": "3334c20d6afed29fda511c76524d6cb8636b894b03e915c1aa225ea537a9dcde"
+      "sha256": "630ee9f01c6b829ddda659a3f6abb30eac31cf04bb75b4ecb7b25a09df8b62f4"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20261228.csv.gz",
@@ -108,7 +108,7 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "196564b2118dbb6992fc50af5108b629b391b31ed819b8ffd34e43b4b0955e90"
+      "sha256": "7ec9e292a3723d7048996c79c83b868b9a71c413a0fc0d78034ea2481cc84058"
     }
   },
   "archive_updates": [
@@ -121,28 +121,28 @@
     {
       "file": "spdr_tema_tech_etf_holdings_20261228.csv",
       "status": "merged",
-      "accepted_groups": 44,
-      "retained_groups": 1
+      "accepted_groups": 41,
+      "retained_groups": 4
     },
     {
       "file": "spdr_tema_tech_etf_meta_20261228.csv",
       "status": "merged",
-      "accepted_groups": 45,
-      "retained_groups": 2
+      "accepted_groups": 42,
+      "retained_groups": 5
     }
   ],
   "archival_policy": "verified_or_explicit_prior_session_effective_asof_per_etf",
   "recovered_verified_rows": [],
   "removed_invalid_files": [],
   "errors": [
-    "DISK holdings: effective as-of adjusted by prior-session policy; source date retained",
-    "DISK meta: effective as-of adjusted by prior-session policy; source date retained",
-    "LAZR holdings: effective as-of adjusted by prior-session policy; source date retained",
-    "LAZR meta: effective as-of adjusted by prior-session policy; source date retained",
+    "holdings ('DISK',): unverified as-of date(s) ['']; not archived under a trading date",
+    "meta ('DISK',): unverified as-of date(s) ['']; not archived under a trading date",
+    "holdings ('LAZR',): unverified as-of date(s) ['']; not archived under a trading date",
+    "meta ('LAZR',): unverified as-of date(s) ['']; not archived under a trading date",
     "holdings ('VOLT',): unverified as-of date(s) ['']; not archived under a trading date",
     "meta ('VOLT',): unverified as-of date(s) ['']; not archived under a trading date",
-    "NASA holdings: effective as-of adjusted by prior-session policy; source date retained",
-    "NASA meta: effective as-of adjusted by prior-session policy; source date retained",
+    "holdings ('NASA',): unverified as-of date(s) ['']; not archived under a trading date",
+    "meta ('NASA',): unverified as-of date(s) ['']; not archived under a trading date",
     "holdings ('SMH',): unverified as-of date(s) ['']; not archived under a trading date",
     "holdings ('SMHX',): unverified as-of date(s) ['']; not archived under a trading date",
     "HACK holdings: effective as-of adjusted by prior-session policy; source date retained",
