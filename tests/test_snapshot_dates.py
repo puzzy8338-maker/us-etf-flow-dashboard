@@ -82,5 +82,55 @@ class SnapshotDatesTest(unittest.TestCase):
                 self.assertEqual(list(Path(dst).glob('*.gz')),[])
 
 
+    def test_actual_date_partitioned_files(self):
+        df=pd.DataFrame([
+            {'etf':'HACK','holding_asof':'2026/12/29','ticker':'A'},
+            {'etf':'XLK','holding_asof':'2026/12/28','ticker':'B'},
+            {'etf':'XSW','holding_asof':'2026/12/24','ticker':'C'},
+            {'etf':'SMH','holding_asof':'','ticker':'D'},
+        ])
+        q=[]
+        filtered=update.select_groups(df,'holdings',[],'20261229',quarantine=q)
+        with TemporaryDirectory() as td:
+            result=update.write_partitioned(filtered,'holdings',td)
+            self.assertEqual(result['dates'],['20261224','20261228','20261229'])
+            self.assertEqual(len(list(Path(td).glob('*.csv'))),3)
+            for p in Path(td).glob('*.csv'):
+                d,k,_=archive.key(p)
+                self.assertEqual({archive.datekey(r['holding_asof']) for r in archive.rows(p)},{d})
+        self.assertEqual(q[0]['etf'],'SMH')
+
+    def test_migration_recovers_exact_backup_and_preserves_invalid(self):
+        from normalize_archive import normalize
+        with TemporaryDirectory() as td,TemporaryDirectory() as backups:
+            root=Path(td)
+            def make(path,rows):
+                archive.write_gzip(path,rows)
+            def meta(t,d,shares):
+                return {'etf':t,'meta_asof':d,'nav':'20','shares_outstanding':str(shares),'aum_usd':str(shares*20),'fetched_at_taipei':'2026-12-27 00:00:00'}
+            def hold(t,d):
+                return {'etf':t,'holding_asof':d,'ticker':'A','weight_pct':'1','shares_held':'10'}
+            a=root/'spdr_tema_tech_etf_meta_20261224.csv.gz'
+            b=root/'spdr_tema_tech_etf_holdings_20261229.csv.gz'
+            make(a,[meta('XLK','2026/12/23',100),meta('HACK','2026/12/24',20)])
+            make(b,[hold('HACK','2026/12/29'),hold('XLK','2026/12/28'),hold('SMH','')])
+            backup=Path(backups)/'spdr_tema_tech_etf_meta_20261228.csv.gz'
+            make(backup,[meta('XLK','2026/12/24',101),meta('VOL','2027/12/28',102)])
+            with patch.object(archive,'DATA',root),patch.object(archive,'market_today',return_value='20261229'):
+                archive.build_index()
+                report=normalize(recovery_date='20261224',backup_files=[backup],today='20261229')
+                self.assertEqual(report['invalid_remaining'],[])
+                self.assertEqual(report['after']['20261224']['meta']['etfs'],2)
+                self.assertEqual({r['etf'] for r in archive.rows(a)},{'XLK','HACK'})
+                self.assertEqual({r['etf'] for r in archive.rows(b)},{'HACK'})
+                self.assertEqual(archive.rows(root/'unverified'/b.name)[0]['etf'],'SMH')
+                self.assertEqual(archive.rows(root/'spdr_tema_tech_etf_holdings_20261228.csv.gz')[0]['etf'],'XLK')
+                self.assertEqual(archive.rows(root/'spdr_tema_tech_etf_meta_20261223.csv.gz')[0]['etf'],'XLK')
+                # Run twice: exact-date archives remain unchanged, and data preserved.
+                again=normalize(recovery_date='20261224',backup_files=[backup],today='20261229')
+                self.assertEqual(again['normalized_source_files'],0)
+                self.assertEqual(again['invalid_remaining'],[])
+
+
 if __name__=='__main__':
     unittest.main()

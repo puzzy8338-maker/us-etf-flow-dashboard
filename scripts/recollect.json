@@ -1,4 +1,5 @@
 {
-  "snapshot_date": "20261228",
-  "invalid_snapshot_date": "20271228"
+  "action": "normalize_archive",
+  "recovery_date": "20261224",
+  "recovery_commit": "962ffef9db2bae1ec67a3c8bded78a6ef1f22d63"
 }

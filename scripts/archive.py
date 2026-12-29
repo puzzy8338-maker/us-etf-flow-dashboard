@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from tempfile import TemporaryDirectory
 from collections import defaultdict
+from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'docs/data'
 PAT=re.compile(r'(?:(spdr_(?:tema_)?tech_etf)_(holdings|meta)|(leveraged_etf_meta))_(\d{8})\.csv(?:\.gz)?$')
@@ -25,18 +26,83 @@ def datekey(v):
 def market_today():
     return datetime.now(ZoneInfo('America/New_York')).strftime('%Y%m%d')
 
+def group_key(row,kind):
+    return (row.get('issuer','') if kind=='leveraged' else '',row.get('etf',''))
+
+def present(v):
+    return str(v or '').strip().lower() not in ('','nan','none','<na>','null','n/a','--','-')
+
+def grouped(data,kind):
+    groups=defaultdict(list)
+    for r in data:groups[group_key(r,kind)].append(r)
+    return groups
+
+def partition_records(data,kind,today):
+    """One ETF group, one independently verified as-of date, or quarantine."""
+    col='holding_asof' if kind=='holdings' else 'meta_asof'
+    dated=defaultdict(list)
+    rejected=[]
+    for k,rs in grouped(data,kind).items():
+        ds={datekey(r.get(col)) for r in rs}
+        reason=None
+        if not k[1]:reason='missing_etf'
+        elif '' in ds or len(ds)!=1:reason='unknown_or_conflicting_date'
+        elif max(ds)>today:reason='future_date'
+        elif kind!='holdings' and not any(present(r.get(f)) for r in rs for f in ('nav','aum_usd','shares_outstanding')):reason='no_financial_metrics'
+        if reason:
+            rejected.extend(dict(r,archive_rejection_reason=reason) for r in rs)
+            continue
+        d=next(iter(ds))
+        for r in rs:
+            copy=dict(r)
+            if kind=='leveraged' and datekey(copy.get('snapshot_date'))!=d:
+                copy['archive_original_snapshot_date']=copy.get('snapshot_date','')
+                copy['snapshot_date']=d
+            dated[d].append(copy)
+    return dict(dated),rejected
+
+def csv_bytes(data):
+    import io
+    if not data:raise ValueError('Cannot write empty snapshot')
+    fields=list(dict.fromkeys(k for r in data for k in r))
+    stream=io.StringIO(newline='')
+    w=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n')
+    w.writeheader();w.writerows(data)
+    return stream.getvalue().encode('utf-8-sig')
+
+def write_gzip(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(gzip.compress(csv_bytes(data),compresslevel=6,mtime=0))
+
+def snapshot_filename(kind,d):
+    """Use historical legacy name if one is already present; no duplicates."""
+    if kind=='leveraged':return f'leveraged_etf_meta_{d}.csv'
+    modern=f'spdr_tema_tech_etf_{kind}_{d}.csv'
+    legacy=f'spdr_tech_etf_{kind}_{d}.csv'
+    if (DATA/(legacy+'.gz')).exists() and not (DATA/(modern+'.gz')).exists():return legacy
+    return modern
+
+def save_unverified_capture(kind,market_date,data):
+    """Store unverifiable ETF rows separately from the trading-date archive."""
+    if not data:return None
+    path=DATA/'unverified'/f'{kind}_capture_{market_date}.csv.gz'
+    combined=grouped(rows(path),kind) if path.exists() else {}
+    combined.update(grouped(data,kind))
+    write_gzip(path,[r for rs in combined.values() for r in rs])
+    return str(path.relative_to(DATA))
+
 def stats(p):
     d,k,_=key(p); rr=rows(p)
     if not rr or 'etf' not in rr[0]: raise ValueError(f'invalid snapshot: {p.name}')
     col='holding_asof' if k=='holdings' else 'meta_asof'
     groups=defaultdict(set)
     for r in rr:
-        groups[r.get('etf','')].add(datekey(r.get(col)))
+        groups[group_key(r,k)].add(datekey(r.get(col)))
     dates=sorted(set().union(*groups.values()))
     return {'file':p.name,'rows':len(rr),'etfs':len(groups),'dates':[x for x in dates if x],
-            'missing_date_etfs':[t for t,v in groups.items() if '' in v],
-            'mismatch_etfs':[t for t,v in groups.items() if v != {d}],
-            'strict':dates==[d],'sha256':hashlib.sha256(raw(p)).hexdigest()}
+            'missing_date_etfs':[t[1] for t,v in groups.items() if '' in v],
+            'mismatch_etfs':[t[1] for t,v in groups.items() if v != {d}],
+            'strict':dates==[d] and all(v=={d} for v in groups.values()),'sha256':hashlib.sha256(raw(p)).hexdigest()}
 def merge_same_date(old_path,new_path):
     """Keep best whole ETF groups; never replace verified-date data with stale/undated data.
 
@@ -74,7 +140,9 @@ def merge_same_date(old_path,new_path):
         # than replacing it with an older result.
         if max(new_dates,default='')<max(old_dates,default=''):continue
         if not old_verified and not new_verified and '' in new_dates and '' not in old_dates:continue
-        if any(n<o for n,o in zip(quality(candidate),quality(prior))):continue
+        nq,oq=quality(candidate),quality(prior)
+        if any(n<o for n,o in zip(nq,oq)):continue
+        if nq==oq and max((str(r.get('fetched_at_taipei') or '') for r in candidate),default='')<max((str(r.get('fetched_at_taipei') or '') for r in prior),default=''):continue
         if dates(candidate)!=dates(prior) and max(new_dates,default='')==max(old_dates,default='') and not new_verified:continue
         groups[group]=candidate;accepted+=1
     if not accepted:return raw(old_path),0,len(old_groups)
@@ -92,11 +160,13 @@ def import_dir(src, protect=False):
         if not key(p):continue
         try:
             st=stats(p)
-            if not datekey(key(p)[0]) or key(p)[0] > market_today() or any(d > market_today() for d in st['dates']):
-                raise ValueError('Future or invalid date in snapshot')
+            d,k,_=key(p)
+            verified,rejected=partition_records(rows(p),k,market_today())
+            if not datekey(d) or d>market_today() or not st['strict'] or set(verified)!={d} or rejected:
+                raise ValueError('Snapshot must contain only usable ETF groups verified for filename date')
         except Exception as e:
             print('SKIP',p.name,e);outcome.append({'file':p.name,'status':'invalid','error':str(e)});continue
-        dst=DATA/(p.name+'.gz')
+        dst=DATA/(snapshot_filename(k,d)+'.gz')
         data=raw(p)
         record={'file':p.name,'status':'new'}
         if dst.exists():
@@ -185,8 +255,8 @@ def build_index():
         if k not in groups[d] or prefix=='spdr_tema_tech_etf':groups[d][k]=st
     entries=[]
     for d,parts in sorted(groups.items(),reverse=True):
-        entries.append({'date':d,**parts,'paired':'meta' in parts and 'holdings' in parts,'strict':all(parts.get(k,{}).get('strict',False) for k in ('meta','holdings'))})
-    data={'version':'3.8.58-pages.3','dates':entries}
+        entries.append({'date':d,**parts,'paired':'meta' in parts and 'holdings' in parts,'complete':all(k in parts for k in ('meta','holdings','leveraged')),'strict':all(st.get('strict',False) for st in parts.values())})
+    data={'version':'3.8.58-pages.4','dates':entries}
     (DATA/'index.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print('Index dates:',len(entries),'paired:',sum(x['paired'] for x in entries),'strict:',sum(x['strict'] for x in entries))
 if __name__=='__main__':

@@ -23,7 +23,7 @@ def checked_date(value, today):
     return key
 
 
-def select_groups(df, kind, errors, today, target=None):
+def select_groups(df, kind, errors, today, target=None, quarantine=None):
     """Reject future dates per ETF, and require exact dates when repairing."""
     col = 'holding_asof' if kind == 'holdings' else 'meta_asof'
     cols = ['issuer', 'etf'] if kind == 'leveraged' else ['etf']
@@ -35,25 +35,54 @@ def select_groups(df, kind, errors, today, target=None):
         dates = {archive.datekey(v) for v in g[col]}
         if any(d > today for d in dates):
             errors.append(f'{kind} {key}: rejected future as-of dates {sorted(dates)}')
+            if quarantine is not None:
+                quarantine.extend(dict(r,archive_rejection_reason='future_date') for r in g.astype(object).where(g.notna(),'').to_dict('records'))
+            continue
+        if '' in dates or len(dates) != 1:
+            errors.append(f'{kind} {key}: unverified as-of date(s) {sorted(dates)}; not archived under a trading date')
+            if quarantine is not None:
+                quarantine.extend(dict(r,archive_rejection_reason='unknown_or_conflicting_date') for r in g.astype(object).where(g.notna(),'').to_dict('records'))
             continue
         if target and dates != {target}:
             errors.append(f'{kind} {key}: wanted {target}, source as-of {sorted(dates)}; retained archive')
             continue
         if kind != 'holdings':
-            if '' in dates:
-                errors.append(f'{kind} {key}: unverified as-of date; retained archive')
-                continue
             metrics = [f for f in ('nav', 'aum_usd', 'shares_outstanding') if f in g]
-            if not metrics or not g[metrics].notna().any().any():
+            if not metrics or not any(archive.present(v) for f in metrics for v in g[f].dropna()):
                 errors.append(f'{kind} {key}: no usable financial metrics; retained archive')
+                if quarantine is not None:
+                    quarantine.extend(dict(r,archive_rejection_reason='no_financial_metrics') for r in g.astype(object).where(g.notna(),'').to_dict('records'))
                 continue
         accepted.append(g)
     return c.pd.concat(accepted, ignore_index=True) if accepted else df.iloc[:0].copy()
 
 
+def write_partitioned(df, kind, output_dir):
+    """Write whole, date-verified groups into their own trading-date files."""
+    col = 'holding_asof' if kind == 'holdings' else 'meta_asof'
+    if df is None or df.empty:
+        return None
+    records = []
+    for date, frame in df.groupby(df[col].map(archive.datekey), sort=True):
+        if not date:
+            raise ValueError(f'Undated row passed date verification: {kind}')
+        frame = frame.copy()
+        if kind == 'leveraged':
+            if 'snapshot_date' in frame:
+                frame['archive_original_snapshot_date'] = frame['snapshot_date'].where(
+                    frame['snapshot_date'].map(archive.datekey) != date, '')
+            frame['snapshot_date'] = date
+        fp = Path(output_dir) / archive.snapshot_filename(kind, date)
+        frame.to_csv(fp, index=False, encoding='utf-8-sig')
+        records.append({'date': date, 'rows': len(frame), 'etfs': int(frame['etf'].nunique()),
+                        'dates': [date]})
+    return {**records[-1], 'dates': [r['date'] for r in records], 'snapshots': records}
+
+
 def normal_snapshots(tickers, output_dir, today, target=None):
     """Keep independent dated holdings/meta; exact-date repairs never relabel."""
     parts = {'holdings': [], 'meta': []}
+    quarantine = {'holdings': [], 'meta': []}
     errors = []
     for ticker in c.parse_ticker_list(tickers):
         for kind, fetch in [
@@ -63,7 +92,7 @@ def normal_snapshots(tickers, output_dir, today, target=None):
             try:
                 df = fetch()
                 if df is not None and not df.empty:
-                    df = select_groups(df, kind, errors, today, target)
+                    df = select_groups(df, kind, errors, today, target, quarantine[kind])
                     if df.empty:
                         continue
                     parts[kind].append(df)
@@ -81,19 +110,13 @@ def normal_snapshots(tickers, output_dir, today, target=None):
     for kind, frames in parts.items():
         if not frames:
             errors.append(f'{kind}: no usable requests, no file saved')
-            continue
-        df = c.pd.concat(frames, ignore_index=True)
-        col = 'holding_asof' if kind == 'holdings' else 'meta_asof'
-        keys = {archive.datekey(v) for v in df[col]} - {''}
-        if not keys:
-            errors.append(f'{kind}: no verified as-of date, no file saved')
-            continue
-        if len(keys) > 1:
-            errors.append(f'{kind}: mixed as-of dates {sorted(keys)}')
-        d = target or max(keys)
-        fp = Path(output_dir) / f'{c.SNAPSHOT_PREFIX}_{kind}_{d}.csv'
-        df.to_csv(fp, index=False, encoding='utf-8-sig')
-        result[kind] = {'date': d, 'rows': len(df), 'etfs': int(df['etf'].nunique()), 'dates': sorted(keys)}
+        else:
+            df = c.pd.concat(frames, ignore_index=True)
+            part = write_partitioned(df, kind, output_dir)
+            if part:
+                result[kind] = part
+        if quarantine[kind]:
+            archive.save_unverified_capture(kind,today,quarantine[kind])
     return result, errors
 
 
@@ -106,6 +129,10 @@ def main():
     a = p.parse_args()
     if a.request_file:
         request = json.loads(Path(a.request_file).read_text())
+        if request.get('action') == 'normalize_archive':
+            from normalize_archive import normalize
+            normalize(request['recovery_commit'],request['recovery_date'])
+            return
         a.snapshot_date = request['snapshot_date']
         a.invalid_snapshot_date = request.get('invalid_snapshot_date', '')
     started = datetime.now(TZ).isoformat(timespec='seconds')
@@ -116,9 +143,12 @@ def main():
         p.error('invalid-snapshot-date requires a valid repair date and a strictly future archive date')
     with TemporaryDirectory() as tmp:
         info, errors = normal_snapshots(a.tickers, tmp, today, repair)
-        target = repair or info.get('meta', {}).get('date') or info.get('holdings', {}).get('date')
+        existing_index = json.loads((archive.DATA / 'index.json').read_text()) if (archive.DATA / 'index.json').exists() else {'dates':[]}
+        last_meta = next((d['date'] for d in existing_index['dates'] if d.get('meta') and d['date'] <= today),None)
+        target = repair or info.get('meta', {}).get('date') or last_meta or info.get('holdings', {}).get('date')
         if target:
             parts = {}
+            quarantine = []
             for name, fn in [
                 ('tradr', c.fetch_tradr_snapshot), ('direxion', c.fetch_direxion_snapshot),
                 ('roundhill', c.fetch_roundhill_leveraged_snapshot), ('rex', c.fetch_rex_leveraged_snapshot),
@@ -127,16 +157,19 @@ def main():
                 try:
                     df, err = fn(target)
                     errors.extend(err)
-                    parts[name + '_df'] = select_groups(df, 'leveraged', errors, today, repair)
+                    parts[name + '_df'] = select_groups(df, 'leveraged', errors, today, repair, quarantine)
                 except Exception as e:
                     errors.append(f'{name}: {e}')
             try:
-                combined, fp = c.save_combined_leveraged_snapshot(tmp, target, **parts)
-                info['leveraged'] = {'date': target, 'rows': len(combined),
-                                     'etfs': int(combined[['issuer', 'etf']].drop_duplicates().shape[0]),
-                                     'dates': sorted({archive.datekey(v) for v in combined['meta_asof']} - {''})}
+                # The collector's combined file is intermediate only: do not
+                # import it under the chosen request date. Partition by real as-of.
+                with TemporaryDirectory() as intermediate:
+                    combined, _ = c.save_combined_leveraged_snapshot(intermediate, target, **parts)
+                info['leveraged'] = write_partitioned(combined,'leveraged',tmp)
             except Exception as e:
                 errors.append(str(e))
+            if quarantine:
+                archive.save_unverified_capture('leveraged',today,quarantine)
         else:
             errors.append('No verified normal ETF date; leveraged target unknown. Archived data retained.')
 
@@ -144,6 +177,8 @@ def main():
         # fallback only. Fresh official responses are imported afterwards.
         recovered = archive.recover_future_archive(bad, repair, today) if bad else []
         outcome = archive.import_dir(tmp, protect=True)
+        if any(x['status']=='invalid' for x in outcome):
+            raise RuntimeError(f'Date validation rejected an output, no commit: {outcome}')
         # Delete the explicitly named future archive only after recovery and
         # after attempting to fetch all official sources; git history retains it.
         removed = archive.remove_future_archive(bad, today) if bad else []
@@ -159,6 +194,7 @@ def main():
                    'requested_snapshot_date': repair,
                    'status': 'partial' if errors or len(info) < 3 else 'fetched',
                    'fetched': info, 'archived': actual, 'archive_updates': outcome,
+                   'archival_policy': 'verified_actual_asof_per_etf',
                    'recovered_verified_rows': recovered, 'removed_invalid_files': removed,
                    'errors': errors}
         print(json.dumps(summary, ensure_ascii=False, indent=2))
