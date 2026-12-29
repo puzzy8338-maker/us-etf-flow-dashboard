@@ -1,31 +1,70 @@
 {
-  "started_at_taipei": "2026-12-29T21:18:25+08:00",
-  "completed_at_taipei": "2026-12-29T21:23:26+08:00",
-  "requested_snapshot_date": "20261228",
+  "started_at_taipei": "2026-12-29T22:32:55+08:00",
+  "completed_at_taipei": "2026-12-29T22:37:27+08:00",
+  "requested_snapshot_date": null,
   "status": "partial",
   "fetched": {
     "holdings": {
       "date": "20261228",
-      "rows": 4842,
-      "etfs": 40,
+      "rows": 4975,
+      "etfs": 45,
       "dates": [
         "20261228"
+      ],
+      "snapshots": [
+        {
+          "date": "20261228",
+          "rows": 4975,
+          "etfs": 45,
+          "dates": [
+            "20261228"
+          ]
+        }
       ]
     },
     "meta": {
       "date": "20261228",
-      "rows": 43,
-      "etfs": 43,
+      "rows": 47,
+      "etfs": 47,
       "dates": [
         "20261228"
+      ],
+      "snapshots": [
+        {
+          "date": "20261228",
+          "rows": 47,
+          "etfs": 47,
+          "dates": [
+            "20261228"
+          ]
+        }
       ]
     },
     "leveraged": {
       "date": "20261228",
-      "rows": 190,
-      "etfs": 190,
+      "rows": 229,
+      "etfs": 229,
       "dates": [
+        "20261224",
         "20261228"
+      ],
+      "snapshots": [
+        {
+          "date": "20261224",
+          "rows": 6,
+          "etfs": 6,
+          "dates": [
+            "20261224"
+          ]
+        },
+        {
+          "date": "20261228",
+          "rows": 229,
+          "etfs": 229,
+          "dates": [
+            "20261228"
+          ]
+        }
       ]
     }
   },
@@ -35,259 +74,101 @@
       "rows": 47,
       "etfs": 47,
       "dates": [
-        "20261224",
         "20261228"
       ],
       "missing_date_etfs": [],
-      "mismatch_etfs": [
+      "mismatch_etfs": [],
+      "strict": true,
+      "adjusted_etfs": [
         "DISK",
         "LAZR",
-        "VOLT",
-        "NASA"
+        "NASA",
+        "VOLT"
       ],
-      "strict": false,
-      "sha256": "b334da4481f9da6a6c21acf4fa60cc80baa3b9acabc60b4afcde6e1b0a2f308e"
+      "sha256": "23adea8154ef198bf9ec39ff1376a612d49e09a95b0f072b551a94d1ea74addd"
     },
     "holdings": {
       "file": "spdr_tema_tech_etf_holdings_20261228.csv.gz",
-      "rows": 5027,
-      "etfs": 47,
+      "rows": 4975,
+      "etfs": 45,
       "dates": [
-        "20261228"
-      ],
-      "missing_date_etfs": [
-        "DISK",
-        "LAZR",
-        "VOLT",
-        "NASA",
-        "SMH",
-        "SMHX"
-      ],
-      "mismatch_etfs": [
-        "DISK",
-        "LAZR",
-        "VOLT",
-        "NASA",
-        "SMH",
-        "SMHX"
-      ],
-      "strict": false,
-      "sha256": "7e9f2b4554d0e81b3f196eba4d4b25df580913386b36b39a66e4ca1e1294e71d"
-    },
-    "leveraged": {
-      "file": "leveraged_etf_meta_20261228.csv.gz",
-      "rows": 235,
-      "etfs": 235,
-      "dates": [
-        "20261224",
         "20261228"
       ],
       "missing_date_etfs": [],
-      "mismatch_etfs": [
-        "AAPX",
-        "AKAL",
-        "APHU",
-        "ASSX",
-        "AXTU",
-        "BMNU",
-        "BTCL",
-        "BTCZ",
-        "CCUP",
-        "CIFU",
-        "CLAU",
-        "CORD",
-        "CRCD",
-        "CRWU",
-        "DJTU",
-        "EOSU",
-        "ETU",
-        "FGRU",
-        "GLXU",
-        "GMEU",
-        "GOOX",
-        "HYNX",
-        "KATT",
-        "KTUP",
-        "LITU",
-        "MSFX",
-        "MSTU",
-        "MSTZ",
-        "NFLU",
-        "NVDQ",
-        "NVDX",
-        "OCNL",
-        "PENU",
-        "RAM",
-        "RAMZ",
-        "RBLU",
-        "RDWU",
-        "ROBN",
-        "SMUP",
-        "SNDU",
-        "SNOU",
-        "SPAX",
-        "TSLT",
-        "TSLZ",
-        "TTDU"
+      "mismatch_etfs": [],
+      "strict": true,
+      "adjusted_etfs": [
+        "DISK",
+        "HACK",
+        "LAZR",
+        "NASA",
+        "VOLT"
       ],
-      "strict": false,
-      "sha256": "f2bcbc6f31fb1a7672f85c140931b710941aaf8cdb5991ab041971b3f26a29e8"
+      "sha256": "0431dd42a0f0e37f5a80af8f7eef12ef28ea1219bc3b51ae444a8c10ea136058"
+    },
+    "leveraged": {
+      "file": "leveraged_etf_meta_20261228.csv.gz",
+      "rows": 229,
+      "etfs": 229,
+      "dates": [
+        "20261228"
+      ],
+      "missing_date_etfs": [],
+      "mismatch_etfs": [],
+      "strict": true,
+      "adjusted_etfs": [],
+      "sha256": "f37606a0c0a91a680c126ddb253a00fcf4c236f4ab19a5ba01713702fad3b2f3"
     }
   },
   "archive_updates": [
     {
+      "file": "leveraged_etf_meta_20261224.csv",
+      "status": "merged",
+      "accepted_groups": 6,
+      "retained_groups": 165
+    },
+    {
       "file": "leveraged_etf_meta_20261228.csv",
       "status": "merged",
-      "accepted_groups": 190,
-      "retained_groups": 45
+      "accepted_groups": 229,
+      "retained_groups": 0
     },
     {
       "file": "spdr_tema_tech_etf_holdings_20261228.csv",
       "status": "merged",
-      "accepted_groups": 40,
-      "retained_groups": 7
+      "accepted_groups": 45,
+      "retained_groups": 0
     },
     {
       "file": "spdr_tema_tech_etf_meta_20261228.csv",
       "status": "merged",
-      "accepted_groups": 43,
-      "retained_groups": 4
+      "accepted_groups": 47,
+      "retained_groups": 0
     }
   ],
-  "recovered_verified_rows": [
-    {
-      "from": "leveraged_etf_meta_20271228.csv.gz",
-      "to": "leveraged_etf_meta_20261228.csv",
-      "rows": 126,
-      "etfs": 126,
-      "archive_import": {
-        "file": "leveraged_etf_meta_20261228.csv",
-        "status": "merged",
-        "accepted_groups": 126,
-        "retained_groups": 109
-      }
-    },
-    {
-      "from": "spdr_tema_tech_etf_meta_20271228.csv.gz",
-      "to": "spdr_tema_tech_etf_meta_20261228.csv",
-      "rows": 43,
-      "etfs": 43,
-      "archive_import": {
-        "file": "spdr_tema_tech_etf_meta_20261228.csv",
-        "status": "merged",
-        "accepted_groups": 43,
-        "retained_groups": 4
-      }
-    }
-  ],
-  "removed_invalid_files": [
-    "leveraged_etf_meta_20271228.csv.gz",
-    "spdr_tema_tech_etf_meta_20271228.csv.gz"
-  ],
+  "archival_policy": "verified_or_explicit_prior_session_effective_asof_per_etf",
+  "recovered_verified_rows": [],
+  "removed_invalid_files": [],
   "errors": [
-    "holdings ('DISK',): wanted 20261228, source as-of ['']; retained archive",
-    "meta ('DISK',): rejected future as-of dates ['20271228']",
-    "holdings ('LAZR',): wanted 20261228, source as-of ['']; retained archive",
-    "meta ('LAZR',): rejected future as-of dates ['20271228']",
-    "holdings ('VOLT',): wanted 20261228, source as-of ['']; retained archive",
-    "meta ('VOLT',): rejected future as-of dates ['20271228']",
-    "holdings ('NASA',): wanted 20261228, source as-of ['']; retained archive",
-    "meta ('NASA',): rejected future as-of dates ['20271228']",
-    "holdings ('SMH',): wanted 20261228, source as-of ['']; retained archive",
-    "holdings ('SMHX',): wanted 20261228, source as-of ['']; retained archive",
-    "holdings ('HACK',): wanted 20261228, source as-of ['20261229']; retained archive",
+    "DISK holdings: effective as-of adjusted by prior-session policy; source date retained",
+    "DISK meta: effective as-of adjusted by prior-session policy; source date retained",
+    "LAZR holdings: effective as-of adjusted by prior-session policy; source date retained",
+    "LAZR meta: effective as-of adjusted by prior-session policy; source date retained",
+    "VOLT holdings: effective as-of adjusted by prior-session policy; source date retained",
+    "VOLT meta: effective as-of adjusted by prior-session policy; source date retained",
+    "NASA holdings: effective as-of adjusted by prior-session policy; source date retained",
+    "NASA meta: effective as-of adjusted by prior-session policy; source date retained",
+    "holdings ('SMH',): unverified as-of date(s) ['']; not archived under a trading date",
+    "holdings ('SMHX',): unverified as-of date(s) ['']; not archived under a trading date",
+    "HACK holdings: effective as-of adjusted by prior-session policy; source date retained",
     "BUG meta: missing shares_outstanding; US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
     "Direxion 已直接使用固定官方產品頁 URL：64/64 檔；共 40 個官方產品頁。",
     "Direxion 固定官方產品頁 curl_cffi：成功 40/40 個 URL。",
-    "REX AAPX 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX AKAL 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX APHU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX ASSX 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX AXTU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
     "REX BMNU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX BTCL 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX BTCZ 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX CCUP 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX CIFU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX CLAU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX CORD 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX CRCD 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX CRWU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX DJTU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX EOSU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX ETU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX FGRU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX GLXU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX GMEU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX GOOX 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX HYNX 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX KATT 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX KTUP 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX LITU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX MSFX 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
     "REX MSTU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
     "REX MSTZ 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX NFLU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
     "REX NVDQ 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX NVDX 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX OCNL 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX PENU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
     "REX RAM 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX RAMZ 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX RBLU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX RDWU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX ROBN 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX SMUP 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX SNDU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX SNOU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX SPAX 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX TSLT 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX TSLZ 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX TTDU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "leveraged ('REX/T-REX', 'AAPX'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'AKAL'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'APHU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'ASSX'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'AXTU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'BMNU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'BTCL'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'BTCZ'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'CCUP'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'CIFU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'CLAU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'CORD'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'CRCD'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'CRWU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'DJTU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'EOSU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'ETU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'FGRU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'GLXU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'GMEU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'GOOX'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'HYNX'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'KATT'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'KTUP'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'LITU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'MSFX'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'MSTU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'MSTZ'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'NFLU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'NVDQ'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'NVDX'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'OCNL'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'PENU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'RAM'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'RAMZ'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'RBLU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'RDWU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'ROBN'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'SMUP'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'SNDU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'SNOU'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'SPAX'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'TSLT'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'TSLZ'): wanted 20261228, source as-of ['20261224']; retained archive",
-    "leveraged ('REX/T-REX', 'TTDU'): wanted 20261228, source as-of ['20261224']; retained archive"
+    "REX TSLZ 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。"
   ]
 }
