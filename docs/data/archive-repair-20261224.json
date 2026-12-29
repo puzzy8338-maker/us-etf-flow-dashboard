@@ -1,0 +1,656 @@
+{
+  "status": "normalized",
+  "recovery_date": "20261224",
+  "recovery_commit": "962ffef9db2bae1ec67a3c8bded78a6ef1f22d63",
+  "original_dates": 131,
+  "final_dates": 133,
+  "source_files_scanned": 370,
+  "normalized_source_files": 219,
+  "moved_groups_by_date_and_kind": {
+    "20260803:leveraged": 18,
+    "20260806:leveraged": 8,
+    "20260807:leveraged": 46,
+    "20260812:leveraged": 46,
+    "20260821:leveraged": 46,
+    "20260903:leveraged": 46,
+    "20260904:leveraged": 176,
+    "20260924:leveraged": 48,
+    "20260928:leveraged": 1,
+    "20260930:leveraged": 4,
+    "20261001:leveraged": 48,
+    "20261004:leveraged": 1,
+    "20261005:leveraged": 47,
+    "20261007:leveraged": 48,
+    "20261008:leveraged": 48,
+    "20261009:leveraged": 48,
+    "20261012:leveraged": 48,
+    "20261013:leveraged": 48,
+    "20261015:leveraged": 89,
+    "20261016:leveraged": 48,
+    "20261018:leveraged": 42,
+    "20261020:leveraged": 48,
+    "20261021:leveraged": 48,
+    "20261022:leveraged": 1,
+    "20261026:leveraged": 48,
+    "20261027:leveraged": 1,
+    "20261029:leveraged": 48,
+    "20261030:leveraged": 48,
+    "20261103:leveraged": 48,
+    "20261104:leveraged": 68,
+    "20261109:leveraged": 44,
+    "20261111:leveraged": 44,
+    "20261112:leveraged": 1,
+    "20261113:leveraged": 5,
+    "20261116:leveraged": 44,
+    "20261117:leveraged": 44,
+    "20261118:leveraged": 44,
+    "20261123:leveraged": 45,
+    "20261124:leveraged": 45,
+    "20261125:leveraged": 213,
+    "20261202:leveraged": 45,
+    "20261203:leveraged": 45,
+    "20261204:leveraged": 45,
+    "20261208:leveraged": 45,
+    "20261211:leveraged": 45,
+    "20261216:leveraged": 45,
+    "20261223:leveraged": 89,
+    "20261224:leveraged": 45,
+    "20260903:holdings": 4,
+    "20260904:holdings": 1,
+    "20261124:holdings": 4,
+    "20261208:holdings": 2,
+    "20261211:holdings": 17,
+    "20261223:holdings": 21,
+    "20261228:holdings": 39,
+    "20261224:holdings": 1,
+    "20260702:meta": 2,
+    "20260903:meta": 12,
+    "20260904:meta": 35,
+    "20261124:meta": 12,
+    "20261125:meta": 36,
+    "20261223:meta": 17,
+    "20261224:meta": 4
+  },
+  "quarantined_groups_by_kind": {
+    "leveraged": 1896,
+    "holdings": 732,
+    "meta": 1
+  },
+  "verified_backup_groups": {
+    "meta": 33,
+    "holdings": 36,
+    "leveraged": 89
+  },
+  "before": {
+    "20261224": {
+      "leveraged": {
+        "etfs": 235,
+        "rows": 235,
+        "exact_etfs": 82,
+        "dates": [
+          "20261223",
+          "20261224"
+        ]
+      },
+      "holdings": {
+        "etfs": 47,
+        "rows": 5044,
+        "exact_etfs": 20,
+        "dates": [
+          "20261223",
+          "20261224"
+        ]
+      },
+      "meta": {
+        "etfs": 47,
+        "rows": 47,
+        "exact_etfs": 30,
+        "dates": [
+          "20261223",
+          "20261224"
+        ]
+      }
+    },
+    "20261228": {
+      "leveraged": {
+        "etfs": 235,
+        "rows": 235,
+        "exact_etfs": 190,
+        "dates": [
+          "20261224",
+          "20261228"
+        ]
+      },
+      "holdings": {
+        "etfs": 47,
+        "rows": 5027,
+        "exact_etfs": 41,
+        "dates": [
+          "20261228"
+        ]
+      },
+      "meta": {
+        "etfs": 47,
+        "rows": 47,
+        "exact_etfs": 43,
+        "dates": [
+          "20261224",
+          "20261228"
+        ]
+      }
+    },
+    "20261229": {
+      "holdings": {
+        "etfs": 47,
+        "rows": 5027,
+        "exact_etfs": 1,
+        "dates": [
+          "20261224",
+          "20261228",
+          "20261229"
+        ]
+      }
+    }
+  },
+  "after": {
+    "20261224": {
+      "leveraged": {
+        "etfs": 171,
+        "rows": 171,
+        "exact_etfs": 171,
+        "dates": [
+          "20261224"
+        ]
+      },
+      "holdings": {
+        "etfs": 37,
+        "rows": 4757,
+        "exact_etfs": 37,
+        "dates": [
+          "20261224"
+        ]
+      },
+      "meta": {
+        "etfs": 47,
+        "rows": 47,
+        "exact_etfs": 47,
+        "dates": [
+          "20261224"
+        ]
+      }
+    },
+    "20261228": {
+      "leveraged": {
+        "etfs": 190,
+        "rows": 190,
+        "exact_etfs": 190,
+        "dates": [
+          "20261228"
+        ]
+      },
+      "holdings": {
+        "etfs": 41,
+        "rows": 4869,
+        "exact_etfs": 41,
+        "dates": [
+          "20261228"
+        ]
+      },
+      "meta": {
+        "etfs": 43,
+        "rows": 43,
+        "exact_etfs": 43,
+        "dates": [
+          "20261228"
+        ]
+      }
+    },
+    "20261229": {
+      "holdings": {
+        "etfs": 1,
+        "rows": 27,
+        "exact_etfs": 1,
+        "dates": [
+          "20261229"
+        ]
+      }
+    }
+  },
+  "invalid_remaining": [],
+  "verified_group_imports": [
+    {
+      "file": "leveraged_etf_meta_20260803.csv",
+      "status": "merged",
+      "accepted_groups": 18,
+      "retained_groups": 210
+    },
+    {
+      "file": "leveraged_etf_meta_20260806.csv",
+      "status": "merged",
+      "accepted_groups": 8,
+      "retained_groups": 223
+    },
+    {
+      "file": "leveraged_etf_meta_20260807.csv",
+      "status": "merged",
+      "accepted_groups": 46,
+      "retained_groups": 185
+    },
+    {
+      "file": "leveraged_etf_meta_20260812.csv",
+      "status": "merged",
+      "accepted_groups": 46,
+      "retained_groups": 188
+    },
+    {
+      "file": "leveraged_etf_meta_20260821.csv",
+      "status": "merged",
+      "accepted_groups": 46,
+      "retained_groups": 148
+    },
+    {
+      "file": "leveraged_etf_meta_20260903.csv",
+      "status": "merged",
+      "accepted_groups": 46,
+      "retained_groups": 148
+    },
+    {
+      "file": "leveraged_etf_meta_20260904.csv",
+      "status": "merged",
+      "accepted_groups": 130,
+      "retained_groups": 64
+    },
+    {
+      "file": "leveraged_etf_meta_20260904.csv",
+      "status": "merged",
+      "accepted_groups": 46,
+      "retained_groups": 148
+    },
+    {
+      "file": "leveraged_etf_meta_20260924.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 148
+    },
+    {
+      "file": "leveraged_etf_meta_20260928.csv",
+      "status": "merged",
+      "accepted_groups": 1,
+      "retained_groups": 195
+    },
+    {
+      "file": "leveraged_etf_meta_20260930.csv",
+      "status": "merged",
+      "accepted_groups": 4,
+      "retained_groups": 236
+    },
+    {
+      "file": "leveraged_etf_meta_20261001.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 191
+    },
+    {
+      "file": "leveraged_etf_meta_20261004.csv",
+      "status": "new"
+    },
+    {
+      "file": "leveraged_etf_meta_20261005.csv",
+      "status": "merged",
+      "accepted_groups": 47,
+      "retained_groups": 189
+    },
+    {
+      "file": "leveraged_etf_meta_20261007.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 192
+    },
+    {
+      "file": "leveraged_etf_meta_20261008.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 192
+    },
+    {
+      "file": "leveraged_etf_meta_20261009.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 192
+    },
+    {
+      "file": "leveraged_etf_meta_20261012.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 192
+    },
+    {
+      "file": "leveraged_etf_meta_20261013.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 189
+    },
+    {
+      "file": "leveraged_etf_meta_20261015.csv",
+      "status": "merged",
+      "accepted_groups": 89,
+      "retained_groups": 148
+    },
+    {
+      "file": "leveraged_etf_meta_20261016.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 148
+    },
+    {
+      "file": "leveraged_etf_meta_20261018.csv",
+      "status": "new"
+    },
+    {
+      "file": "leveraged_etf_meta_20261020.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 190
+    },
+    {
+      "file": "leveraged_etf_meta_20261021.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 190
+    },
+    {
+      "file": "leveraged_etf_meta_20261022.csv",
+      "status": "merged",
+      "accepted_groups": 1,
+      "retained_groups": 189
+    },
+    {
+      "file": "leveraged_etf_meta_20261026.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 185
+    },
+    {
+      "file": "leveraged_etf_meta_20261027.csv",
+      "status": "merged",
+      "accepted_groups": 1,
+      "retained_groups": 183
+    },
+    {
+      "file": "leveraged_etf_meta_20261029.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 185
+    },
+    {
+      "file": "leveraged_etf_meta_20261030.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 185
+    },
+    {
+      "file": "leveraged_etf_meta_20261103.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 185
+    },
+    {
+      "file": "leveraged_etf_meta_20261104.csv",
+      "status": "merged",
+      "accepted_groups": 48,
+      "retained_groups": 185
+    },
+    {
+      "file": "leveraged_etf_meta_20261104.csv",
+      "status": "merged",
+      "accepted_groups": 4,
+      "retained_groups": 229
+    },
+    {
+      "file": "leveraged_etf_meta_20261104.csv",
+      "status": "merged",
+      "accepted_groups": 4,
+      "retained_groups": 229
+    },
+    {
+      "file": "leveraged_etf_meta_20261109.csv",
+      "status": "merged",
+      "accepted_groups": 44,
+      "retained_groups": 185
+    },
+    {
+      "file": "leveraged_etf_meta_20261104.csv",
+      "status": "merged",
+      "accepted_groups": 4,
+      "retained_groups": 229
+    },
+    {
+      "file": "leveraged_etf_meta_20261104.csv",
+      "status": "merged",
+      "accepted_groups": 4,
+      "retained_groups": 229
+    },
+    {
+      "file": "leveraged_etf_meta_20261111.csv",
+      "status": "merged",
+      "accepted_groups": 44,
+      "retained_groups": 183
+    },
+    {
+      "file": "leveraged_etf_meta_20261104.csv",
+      "status": "merged",
+      "accepted_groups": 4,
+      "retained_groups": 229
+    },
+    {
+      "file": "leveraged_etf_meta_20261112.csv",
+      "status": "merged",
+      "accepted_groups": 1,
+      "retained_groups": 182
+    },
+    {
+      "file": "leveraged_etf_meta_20261113.csv",
+      "status": "merged",
+      "accepted_groups": 5,
+      "retained_groups": 221
+    },
+    {
+      "file": "leveraged_etf_meta_20261116.csv",
+      "status": "merged",
+      "accepted_groups": 44,
+      "retained_groups": 183
+    },
+    {
+      "file": "leveraged_etf_meta_20261117.csv",
+      "status": "merged",
+      "accepted_groups": 44,
+      "retained_groups": 183
+    },
+    {
+      "file": "leveraged_etf_meta_20261118.csv",
+      "status": "merged",
+      "accepted_groups": 44,
+      "retained_groups": 106
+    },
+    {
+      "file": "leveraged_etf_meta_20261123.csv",
+      "status": "merged",
+      "accepted_groups": 45,
+      "retained_groups": 187
+    },
+    {
+      "file": "leveraged_etf_meta_20261124.csv",
+      "status": "merged",
+      "accepted_groups": 45,
+      "retained_groups": 187
+    },
+    {
+      "file": "leveraged_etf_meta_20261125.csv",
+      "status": "merged",
+      "accepted_groups": 168,
+      "retained_groups": 0
+    },
+    {
+      "file": "leveraged_etf_meta_20261125.csv",
+      "status": "merged",
+      "accepted_groups": 45,
+      "retained_groups": 123
+    },
+    {
+      "file": "leveraged_etf_meta_20261202.csv",
+      "status": "merged",
+      "accepted_groups": 45,
+      "retained_groups": 187
+    },
+    {
+      "file": "leveraged_etf_meta_20261203.csv",
+      "status": "merged",
+      "accepted_groups": 45,
+      "retained_groups": 193
+    },
+    {
+      "file": "leveraged_etf_meta_20261204.csv",
+      "status": "merged",
+      "accepted_groups": 45,
+      "retained_groups": 193
+    },
+    {
+      "file": "leveraged_etf_meta_20261208.csv",
+      "status": "merged",
+      "accepted_groups": 45,
+      "retained_groups": 193
+    },
+    {
+      "file": "leveraged_etf_meta_20261211.csv",
+      "status": "merged",
+      "accepted_groups": 45,
+      "retained_groups": 193
+    },
+    {
+      "file": "leveraged_etf_meta_20261216.csv",
+      "status": "merged",
+      "accepted_groups": 45,
+      "retained_groups": 193
+    },
+    {
+      "file": "leveraged_etf_meta_20261223.csv",
+      "status": "merged",
+      "accepted_groups": 89,
+      "retained_groups": 146
+    },
+    {
+      "file": "leveraged_etf_meta_20261224.csv",
+      "status": "merged",
+      "accepted_groups": 45,
+      "retained_groups": 82
+    },
+    {
+      "file": "spdr_tema_tech_etf_holdings_20260903.csv",
+      "status": "merged",
+      "accepted_groups": 4,
+      "retained_groups": 26
+    },
+    {
+      "file": "spdr_tema_tech_etf_holdings_20260904.csv",
+      "status": "merged",
+      "accepted_groups": 1,
+      "retained_groups": 25
+    },
+    {
+      "file": "spdr_tema_tech_etf_holdings_20261124.csv",
+      "status": "merged",
+      "accepted_groups": 4,
+      "retained_groups": 27
+    },
+    {
+      "file": "spdr_tema_tech_etf_holdings_20261208.csv",
+      "status": "merged",
+      "accepted_groups": 2,
+      "retained_groups": 29
+    },
+    {
+      "file": "spdr_tema_tech_etf_holdings_20261211.csv",
+      "status": "merged",
+      "accepted_groups": 17,
+      "retained_groups": 14
+    },
+    {
+      "file": "spdr_tema_tech_etf_holdings_20261223.csv",
+      "status": "merged",
+      "accepted_groups": 21,
+      "retained_groups": 17
+    },
+    {
+      "file": "spdr_tema_tech_etf_holdings_20261228.csv",
+      "status": "unchanged",
+      "accepted_groups": 0,
+      "retained_groups": 41
+    },
+    {
+      "file": "spdr_tema_tech_etf_holdings_20261224.csv",
+      "status": "merged",
+      "accepted_groups": 1,
+      "retained_groups": 20
+    },
+    {
+      "file": "spdr_tema_tech_etf_meta_20260702.csv",
+      "status": "unchanged",
+      "accepted_groups": 0,
+      "retained_groups": 6
+    },
+    {
+      "file": "spdr_tema_tech_etf_meta_20260903.csv",
+      "status": "merged",
+      "accepted_groups": 12,
+      "retained_groups": 24
+    },
+    {
+      "file": "spdr_tema_tech_etf_meta_20260904.csv",
+      "status": "merged",
+      "accepted_groups": 35,
+      "retained_groups": 1
+    },
+    {
+      "file": "spdr_tema_tech_etf_meta_20261124.csv",
+      "status": "merged",
+      "accepted_groups": 12,
+      "retained_groups": 25
+    },
+    {
+      "file": "spdr_tema_tech_etf_meta_20261125.csv",
+      "status": "merged",
+      "accepted_groups": 36,
+      "retained_groups": 1
+    },
+    {
+      "file": "spdr_tema_tech_etf_meta_20261223.csv",
+      "status": "merged",
+      "accepted_groups": 17,
+      "retained_groups": 27
+    },
+    {
+      "file": "spdr_tema_tech_etf_meta_20261224.csv",
+      "status": "merged",
+      "accepted_groups": 4,
+      "retained_groups": 26
+    },
+    {
+      "file": "spdr_tema_tech_etf_meta_20261224.csv",
+      "status": "merged",
+      "accepted_groups": 33,
+      "retained_groups": 14
+    },
+    {
+      "file": "spdr_tema_tech_etf_holdings_20261224.csv",
+      "status": "merged",
+      "accepted_groups": 35,
+      "retained_groups": 2
+    },
+    {
+      "file": "leveraged_etf_meta_20261224.csv",
+      "status": "merged",
+      "accepted_groups": 89,
+      "retained_groups": 82
+    }
+  ]
+}
