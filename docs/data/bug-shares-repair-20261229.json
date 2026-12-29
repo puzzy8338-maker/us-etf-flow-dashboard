@@ -13,7 +13,7 @@
       "verified_num_holdings": "34.0",
       "prior_shares_outstanding": "",
       "original_note": "US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
-      "new_archive_sha256": "147ef3954939eb5244d62327f1f8e12aed4ffdcbf84f9879a45dbf8df920910c"
+      "new_archive_sha256": "ec7683d19e013ef8f8ce90f6742a111701f139a371bc4d2bbc32332e1c854972"
     },
     {
       "etf": "BUG",
@@ -26,7 +26,7 @@
       "verified_num_holdings": "33.0",
       "prior_shares_outstanding": "",
       "original_note": "US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
-      "new_archive_sha256": "d1ae3368067684ba73937a11d93f6f8d6580f2939e20e835ea27753111024903"
+      "new_archive_sha256": "5674197a5178e6132a253b3aeb8a9455964209ef7e7653f96caee49add235033"
     }
   ]
 }
