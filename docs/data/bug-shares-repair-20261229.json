@@ -1,0 +1,32 @@
+{
+  "repair_date_taipei": "2026-12-29",
+  "strategy": "Exact date and ticker matched issuer-published values found via web retrieval. No estimation; existing NAV/AUM, other ETF rows and original errors unchanged. Archived search-page results can change as the live site rolls forward.",
+  "records": [
+    {
+      "etf": "BUG",
+      "as_of": "2026/12/24",
+      "shares_outstanding": 72320000,
+      "source_url": "https://www.globalxetfs.com/funds/bug?id=1",
+      "source_capture": "issuer page indexed search snapshot dated Dec 24, 2026",
+      "verified_nav": "61.21",
+      "verified_rounded_aum_usd": "4430000000.0",
+      "verified_num_holdings": "34.0",
+      "prior_shares_outstanding": "",
+      "original_note": "US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
+      "new_archive_sha256": "147ef3954939eb5244d62327f1f8e12aed4ffdcbf84f9879a45dbf8df920910c"
+    },
+    {
+      "etf": "BUG",
+      "as_of": "2026/12/28",
+      "shares_outstanding": 73570000,
+      "source_url": "https://www.globalxetfs.com/funds/bug",
+      "source_capture": "issuer page dated Dec 28, 2026",
+      "verified_nav": "61.47",
+      "verified_rounded_aum_usd": "4520000000.0",
+      "verified_num_holdings": "33.0",
+      "prior_shares_outstanding": "",
+      "original_note": "US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
+      "new_archive_sha256": "d1ae3368067684ba73937a11d93f6f8d6580f2939e20e835ea27753111024903"
+    }
+  ]
+}
