@@ -1,6 +1,18 @@
 name: Update ETF snapshots
 on:
   workflow_dispatch:
+    inputs:
+      snapshot_date:
+        description: 'Recollect a specific verified trading date (YYYYMMDD); blank = normal update'
+        required: false
+        type: string
+      invalid_snapshot_date:
+        description: 'Optional: explicitly remove a future archive after verified recovery (YYYYMMDD)'
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths: ['scripts/recollect.json']
   schedule:
     # Taiwan time (UTC+8), Tue-Sat. Four attempts to capture early/late provider releases.
     - cron: '30 0 * * 2-6'  # 08:30
@@ -24,7 +36,17 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m playwright install --with-deps chromium
-      - run: python scripts/update.py
+      - name: Test snapshot date safeguards
+        run: python -m unittest discover -s tests -p test_snapshot_dates.py
+      - name: Recollect requested date
+        if: github.event_name == 'push'
+        run: python scripts/update.py --request-file scripts/recollect.json
+      - name: Update snapshots
+        if: github.event_name != 'push'
+        env:
+          SNAPSHOT_DATE: ${{ inputs.snapshot_date }}
+          INVALID_SNAPSHOT_DATE: ${{ inputs.invalid_snapshot_date }}
+        run: python scripts/update.py --snapshot-date "$SNAPSHOT_DATE" --invalid-snapshot-date "$INVALID_SNAPSHOT_DATE"
       - name: Commit snapshots
         run: |
           git config user.name "github-actions[bot]"

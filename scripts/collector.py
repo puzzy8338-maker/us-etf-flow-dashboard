@@ -1589,9 +1589,6 @@ def _parse_tema_top10_from_page(ticker, page_url):
     r = http_get(page_url, timeout=30, retries=3)
     soup = BeautifulSoup(r.text, "html.parser")
     lines = [clean_text(x) for x in soup.get_text("\n").splitlines() if clean_text(x)]
-    text = " ".join(lines)
-    holding_asof = _extract_asof_from_text(text, prefer_latest=True)
-
     start = None
     for i, line in enumerate(lines):
         if line.lower() == "top 10 holdings" or "top 10 holdings" in line.lower():
@@ -1599,6 +1596,7 @@ def _parse_tema_top10_from_page(ticker, page_url):
             break
     if start is None:
         raise RuntimeError("Tema 頁面 fallback 找不到 Top 10 Holdings 區段。")
+    holding_asof = _tema_section_asof(" ".join(lines[start:start + 4]))
 
     # 從 Company / % of Net Assets 或 % of Nav 後面開始，直到 Download Holdings / Country Breakdown
     rows = []
@@ -1696,6 +1694,13 @@ def _extract_between(text, label, next_labels=None):
     return clean_text(m.group(1)) if m else ""
 
 
+def _tema_section_asof(text):
+    """Read only an explicit As of date from a bounded official fund section."""
+    pattern = r"\bas\s+of\s+([A-Za-z]{3,9}\.?\s+\d{1,2},?\s+20\d{2}|20\d{2}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}/\d{1,2}/20\d{2})"
+    m = re.search(pattern, text, flags=re.I)
+    return yyyymmdd_to_iso(m.group(1)) if m else ""
+
+
 def fetch_tema_meta(ticker):
     ticker = clean_text(ticker).upper()
     page_url = tema_page_url(ticker)
@@ -1744,7 +1749,25 @@ def fetch_tema_meta(ticker):
             except Exception:
                 pass
 
-        row["meta_asof"] = _extract_asof_from_text(text, prefer_latest=True)
+        # Scope the date to the displayed NAV and Fund Details, not performance,
+        # distribution schedules, inception dates or unrelated page text.
+        nav_section = re.search(rf"{re.escape(ticker)}\s+NAV\s*/\s*Market Price(.+?)(Portfolio Manager|Fund Documents|Latest Research|$)", text, flags=re.I)
+        fund_section = re.search(r"\bFund Details\b(.+?)(Fund Summary|Portfolio Breakdown|$)", text, flags=re.I)
+        nav_asof = _tema_section_asof(nav_section.group(1)) if nav_section else ""
+        fund_asof = _tema_section_asof(fund_section.group(1)) if fund_section else ""
+        market_today = datetime.now(ZoneInfo("America/New_York")).strftime("%Y%m%d")
+        reported = [d for d in (nav_asof, fund_asof) if d]
+        future = [d for d in reported if parse_any_date_to_yyyymmdd(d) > market_today]
+        if future:
+            row["meta_asof"] = max(future)
+            row["note"] = f"TEMA official source reports future date: {', '.join(future)}; financial values not accepted."
+            row["meta_source"] = "tema_page_future_date"
+            return pd.DataFrame([row])
+        if not nav_asof or not fund_asof or nav_asof != fund_asof:
+            row["note"] = f"TEMA NAV/Fund Details dates missing or inconsistent: NAV={nav_asof}, Fund Details={fund_asof}; financial values not accepted."
+            row["meta_source"] = "tema_page_date_mismatch"
+            return pd.DataFrame([row])
+        row["meta_asof"] = nav_asof
 
         # Fund Details：Ticker / CUSIP / Inception / Fee / Exchange / # Holdings
         for i, line in enumerate(lines):
