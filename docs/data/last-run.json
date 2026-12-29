@@ -1,21 +1,21 @@
 {
-  "started_at_taipei": "2026-12-29T22:32:55+08:00",
-  "completed_at_taipei": "2026-12-29T22:37:27+08:00",
+  "started_at_taipei": "2026-12-29T22:57:14+08:00",
+  "completed_at_taipei": "2026-12-29T23:03:23+08:00",
   "requested_snapshot_date": null,
   "status": "partial",
   "fetched": {
     "holdings": {
       "date": "20261228",
-      "rows": 4975,
-      "etfs": 45,
+      "rows": 4948,
+      "etfs": 44,
       "dates": [
         "20261228"
       ],
       "snapshots": [
         {
           "date": "20261228",
-          "rows": 4975,
-          "etfs": 45,
+          "rows": 4948,
+          "etfs": 44,
           "dates": [
             "20261228"
           ]
@@ -24,16 +24,16 @@
     },
     "meta": {
       "date": "20261228",
-      "rows": 47,
-      "etfs": 47,
+      "rows": 46,
+      "etfs": 46,
       "dates": [
         "20261228"
       ],
       "snapshots": [
         {
           "date": "20261228",
-          "rows": 47,
-          "etfs": 47,
+          "rows": 46,
+          "etfs": 46,
           "dates": [
             "20261228"
           ]
@@ -42,25 +42,16 @@
     },
     "leveraged": {
       "date": "20261228",
-      "rows": 229,
-      "etfs": 229,
+      "rows": 235,
+      "etfs": 235,
       "dates": [
-        "20261224",
         "20261228"
       ],
       "snapshots": [
         {
-          "date": "20261224",
-          "rows": 6,
-          "etfs": 6,
-          "dates": [
-            "20261224"
-          ]
-        },
-        {
           "date": "20261228",
-          "rows": 229,
-          "etfs": 229,
+          "rows": 235,
+          "etfs": 235,
           "dates": [
             "20261228"
           ]
@@ -85,7 +76,7 @@
         "NASA",
         "VOLT"
       ],
-      "sha256": "23adea8154ef198bf9ec39ff1376a612d49e09a95b0f072b551a94d1ea74addd"
+      "sha256": "0e88d26e9fca2a4daf39555af64ade71b1e6feb2c0c860739277d7b771cb8260"
     },
     "holdings": {
       "file": "spdr_tema_tech_etf_holdings_20261228.csv.gz",
@@ -104,12 +95,12 @@
         "NASA",
         "VOLT"
       ],
-      "sha256": "0431dd42a0f0e37f5a80af8f7eef12ef28ea1219bc3b51ae444a8c10ea136058"
+      "sha256": "3334c20d6afed29fda511c76524d6cb8636b894b03e915c1aa225ea537a9dcde"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20261228.csv.gz",
-      "rows": 229,
-      "etfs": 229,
+      "rows": 235,
+      "etfs": 235,
       "dates": [
         "20261228"
       ],
@@ -117,33 +108,27 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "f37606a0c0a91a680c126ddb253a00fcf4c236f4ab19a5ba01713702fad3b2f3"
+      "sha256": "196564b2118dbb6992fc50af5108b629b391b31ed819b8ffd34e43b4b0955e90"
     }
   },
   "archive_updates": [
     {
-      "file": "leveraged_etf_meta_20261224.csv",
-      "status": "merged",
-      "accepted_groups": 6,
-      "retained_groups": 165
-    },
-    {
       "file": "leveraged_etf_meta_20261228.csv",
       "status": "merged",
-      "accepted_groups": 229,
+      "accepted_groups": 235,
       "retained_groups": 0
     },
     {
       "file": "spdr_tema_tech_etf_holdings_20261228.csv",
       "status": "merged",
-      "accepted_groups": 45,
-      "retained_groups": 0
+      "accepted_groups": 44,
+      "retained_groups": 1
     },
     {
       "file": "spdr_tema_tech_etf_meta_20261228.csv",
       "status": "merged",
-      "accepted_groups": 47,
-      "retained_groups": 0
+      "accepted_groups": 45,
+      "retained_groups": 2
     }
   ],
   "archival_policy": "verified_or_explicit_prior_session_effective_asof_per_etf",
@@ -154,8 +139,8 @@
     "DISK meta: effective as-of adjusted by prior-session policy; source date retained",
     "LAZR holdings: effective as-of adjusted by prior-session policy; source date retained",
     "LAZR meta: effective as-of adjusted by prior-session policy; source date retained",
-    "VOLT holdings: effective as-of adjusted by prior-session policy; source date retained",
-    "VOLT meta: effective as-of adjusted by prior-session policy; source date retained",
+    "holdings ('VOLT',): unverified as-of date(s) ['']; not archived under a trading date",
+    "meta ('VOLT',): unverified as-of date(s) ['']; not archived under a trading date",
     "NASA holdings: effective as-of adjusted by prior-session policy; source date retained",
     "NASA meta: effective as-of adjusted by prior-session policy; source date retained",
     "holdings ('SMH',): unverified as-of date(s) ['']; not archived under a trading date",
@@ -163,12 +148,6 @@
     "HACK holdings: effective as-of adjusted by prior-session policy; source date retained",
     "BUG meta: missing shares_outstanding; US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
     "Direxion 已直接使用固定官方產品頁 URL：64/64 檔；共 40 個官方產品頁。",
-    "Direxion 固定官方產品頁 curl_cffi：成功 40/40 個 URL。",
-    "REX BMNU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX MSTU 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX MSTZ 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX NVDQ 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX RAM 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。",
-    "REX TSLZ 官方日期與合併快照日期不同：expected=2026/12/28, actual=2026/12/24。"
+    "Direxion 固定官方產品頁 curl_cffi：成功 40/40 個 URL。"
   ]
 }
