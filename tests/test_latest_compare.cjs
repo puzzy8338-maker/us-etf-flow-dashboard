@@ -39,3 +39,35 @@ assert.equal(summary.find(r=>r.etf==='C')['持股數_compare'],null);
 assert.equal(summary.find(r=>r.etf==='C')['持股數_today'],1);
 assert.equal(summary.find(r=>r.etf==='A')['新增持股數'],1);
 console.log('Latest view: per-ETF actual dates, fallback, same-day/missing comparisons and holdings guards passed');
+
+// Comparison-day fallback uses the newest verified whole group no later than
+// the requested day, never materializes a date or falls forward.
+const history={A:[d3,d2,d1],B:[d3,d1],C:[d1],D:[d3],E:[d3]};
+const plan=C.comparisonPlan(current,history,d2,'meta');
+assert.deepEqual([...plan].map(([d,k])=>[d,[...k]]),[[d2,['A']],[d1,['B','C']]]);
+const fallbackBase=[m('A',d2,100),m('B',d1,80),m('C',d1,80)];
+const fallbackRows=C.compareLatestMeta(current,fallbackBase,d3,d2);
+const f=Object.fromEntries(fallbackRows.map(r=>[r.etf,r]));
+assert.equal(f.B.meta_asof_compare,d1);
+assert.equal(f.B.delta_shares_outstanding,15);
+assert.equal(f.B.comparison_status,'可比較（比較日往前補齊）');
+assert.equal(f.C.comparison_status,'同日資料，暫不計變化');
+assert.equal(f.C.delta_shares_outstanding,null);
+assert.equal(f.D.comparison_status,'缺比較日資料');
+assert.equal(C.compareLatestMeta([m('A',d3,120)],[m('A',d3,100)],d3,d2)[0].delta_shares_outstanding,null);
+const lp=C.comparisonPlan([{etf:'LEV',issuer:'I'},{etf:'LEV',issuer:'J'}],{'I\0LEV':[d2],'J\0LEV':[d3,d1]},d2,'leveraged');
+assert.deepEqual([...lp].map(([d,k])=>[d,[...k]]),[[d2,['I\0LEV']],[d1,['J\0LEV']]]);
+const holdFallback=C.compareLatestHoldings(
+ [h('A',d3,'X',12),h('A',d3,'NEW',5)],
+ [h('A',d1,'X',10),h('A',d1,'OLD',10)],d3,d2);
+assert.equal(holdFallback.find(r=>r.ticker==='X').delta_shares_held,2);
+assert.equal(holdFallback.find(r=>r.ticker==='OLD').change_status,'移除持股');
+assert.equal(holdFallback.find(r=>r.ticker==='NEW').change_status,'新增持股');
+assert(holdFallback.every(r=>r.snapshot_asof_compare===d1));
+assert.equal(C.latestSummary(holdFallback)[0]['新增持股數'],1);
+assert.deepEqual(C.defaultBaseline([{date:d3},{date:d2},{date:d1}],{date:d3,history:{meta:{A:[d3,d1]},holdings:{},leveraged:{}}}),{date:d1});
+const audit=['latest_status','comparison_status','source_meta_asof_today','source_meta_asof_compare'];
+assert.deepEqual(C.orderedColumns(['etf',...audit,'shares_outstanding_today','other'],['etf',...audit]),['etf','shares_outstanding_today','other',...audit]);
+assert.equal(C.verifiedRows([m('A','December 24, 2026',100)],d1,'meta').rows.length,1);
+assert.equal(C.verifiedRows([m('A','12/24/2026',100)],d1,'meta').rows.length,1);
+console.log('Comparison fallback: earlier verified group, no lookahead, issuer isolation, statuses, default baseline and audit column order passed');

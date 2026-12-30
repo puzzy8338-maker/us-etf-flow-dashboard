@@ -52,7 +52,7 @@ def read_verified_file(data_dir, entry, kind, date):
     return rows
 
 
-def latest_groups(data_dir, entries, sessions, normal_tickers, skipped=None):
+def latest_groups(data_dir, entries, sessions, normal_tickers, skipped=None, history=None):
     """Select whole ETF groups newest-first from verified, completed-session archives.
 
     Holdings, fund metadata and leveraged metadata retain independent as-of dates.
@@ -69,7 +69,7 @@ def latest_groups(data_dir, entries, sessions, normal_tickers, skipped=None):
                 continue
             # Once the entire explicit normal universe is found, older files
             # cannot improve it. Leveraged issuer lists are dynamic.
-            if kind != 'leveraged' and normal_tickers and len(chosen[kind]) == len(normal_tickers):
+            if history is None and kind != 'leveraged' and normal_tickers and len(chosen[kind]) == len(normal_tickers):
                 continue
             col = 'holding_asof' if kind == 'holdings' else 'meta_asof'
             try:
@@ -81,15 +81,19 @@ def latest_groups(data_dir, entries, sessions, normal_tickers, skipped=None):
                 continue
             for key, rows in archive.grouped(parsed, kind).items():
                 _, ticker = key
-                if not ticker.strip() or key in chosen[kind]:
-                    continue
-                if kind != 'leveraged' and normal_tickers is not None and ticker.upper() not in normal_tickers:
+                if not ticker.strip():
                     continue
                 if {archive.datekey(r.get(col)) for r in rows} != {d}:
                     continue
                 if kind != 'holdings' and not any(archive.present(r.get(f)) for r in rows for f in ('nav', 'aum_usd', 'shares_outstanding')):
                     continue
-                chosen[kind][key] = (d, rows)
+                # All verified dated groups, including historical-only ETFs, are
+                # indexed for as-of comparisons; no extra derived holdings copies.
+                if history is not None:
+                    group_id = '\0'.join(' '.join(v.split()) for v in key) if kind == 'leveraged' else ' '.join(ticker.split())
+                    history[kind].setdefault(group_id, []).append(d)
+                if key not in chosen[kind] and (kind == 'leveraged' or normal_tickers is None or ticker.upper() in normal_tickers):
+                    chosen[kind][key] = (d, rows)
     return chosen
 
 
@@ -104,12 +108,14 @@ def build_latest(data_dir=archive.DATA, sessions=None, normal_tickers=None):
     if normal_tickers is None:
         normal_tickers = configured_tickers()
     skipped = []
-    chosen = latest_groups(data_dir, entries, sessions, normal_tickers, skipped)
+    history = {kind: {} for kind in KINDS}
+    chosen = latest_groups(data_dir, entries, sessions, normal_tickers, skipped, history)
     all_dates = [d for groups in chosen.values() for d, _ in groups.values()]
     if not all_dates:
         raise ValueError('No verified completed-session ETF groups')
     anchor = max(all_dates)
-    result = {'version': 1, 'date': anchor, 'synthetic': True,
+    result = {'version': 2, 'date': anchor, 'synthetic': True,
+              'history': history,
               'policy': 'most_recent_whole_verified_group_per_etf_and_kind_on_completed_XNYS_session',
               'generated_at_utc': datetime.now(timezone.utc).isoformat(),
               'normal_ticker_count': len(normal_tickers), 'skipped_files': skipped}

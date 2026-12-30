@@ -41,6 +41,16 @@ class LatestSnapshotTests(unittest.TestCase):
             before = {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in root.iterdir()}
             manifest=latest.build_latest(root,{d1,d2,d3},{'A','B','C','D'})
             self.assertEqual(manifest['date'],d3)
+            self.assertEqual(manifest['version'],2)
+            hist=manifest['history']
+            self.assertEqual(hist['meta']['A'],[d3,d2])
+            self.assertEqual(hist['meta']['B'],[d2])
+            self.assertEqual(hist['meta']['C'],[d2])  # invalid financial group ignored
+            self.assertEqual(hist['meta']['D'],[d1])  # weekend ignored
+            self.assertEqual(hist['meta']['OLD'],[d3])  # fixed-date historical ETF
+            self.assertEqual(hist['holdings']['B'],[d2]) # mixed dates excluded
+            self.assertEqual(hist['leveraged']['I\0LEV'],[d3,d2])
+            self.assertEqual(hist['leveraged']['J\0LEV'],[d2])
             self.assertEqual(manifest['meta']['date_counts'],{d3:1,d2:2,d1:1})
             self.assertEqual(manifest['meta']['fallback_etfs'],3)
             meta={r['etf']:r for r in archive.rows(root/'latest_meta.csv.gz')}
