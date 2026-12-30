@@ -1,13 +1,13 @@
 {
-  "started_at_taipei": "2026-12-30T16:05:00+08:00",
-  "completed_at_taipei": "2026-12-30T16:10:20+08:00",
+  "started_at_taipei": "2026-12-30T19:07:53+08:00",
+  "completed_at_taipei": "2026-12-30T19:12:26+08:00",
   "requested_snapshot_date": null,
   "status": "partial",
   "fetched": {
     "holdings": {
       "date": "20261229",
-      "rows": 3877,
-      "etfs": 23,
+      "rows": 3923,
+      "etfs": 24,
       "dates": [
         "20261228",
         "20261229"
@@ -15,16 +15,16 @@
       "snapshots": [
         {
           "date": "20261228",
-          "rows": 986,
-          "etfs": 18,
+          "rows": 939,
+          "etfs": 17,
           "dates": [
             "20261228"
           ]
         },
         {
           "date": "20261229",
-          "rows": 3877,
-          "etfs": 23,
+          "rows": 3923,
+          "etfs": 24,
           "dates": [
             "20261229"
           ]
@@ -33,25 +33,16 @@
     },
     "meta": {
       "date": "20261229",
-      "rows": 37,
-      "etfs": 37,
+      "rows": 43,
+      "etfs": 43,
       "dates": [
-        "20261228",
         "20261229"
       ],
       "snapshots": [
         {
-          "date": "20261228",
-          "rows": 6,
-          "etfs": 6,
-          "dates": [
-            "20261228"
-          ]
-        },
-        {
           "date": "20261229",
-          "rows": 37,
-          "etfs": 37,
+          "rows": 43,
+          "etfs": 43,
           "dates": [
             "20261229"
           ]
@@ -60,8 +51,8 @@
     },
     "leveraged": {
       "date": "20261229",
-      "rows": 126,
-      "etfs": 126,
+      "rows": 190,
+      "etfs": 190,
       "dates": [
         "20261228",
         "20261229"
@@ -77,8 +68,8 @@
         },
         {
           "date": "20261229",
-          "rows": 126,
-          "etfs": 126,
+          "rows": 190,
+          "etfs": 190,
           "dates": [
             "20261229"
           ]
@@ -89,8 +80,8 @@
   "archived": {
     "meta": {
       "file": "spdr_tema_tech_etf_meta_20261229.csv.gz",
-      "rows": 37,
-      "etfs": 37,
+      "rows": 43,
+      "etfs": 43,
       "dates": [
         "20261229"
       ],
@@ -98,12 +89,12 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "50ca4bcf73c826f70d77134779b886943bec0434cbc24cd36451a1cf2227df00"
+      "sha256": "a032ea14c47bf40f059391e8cfd87fc472478caecac9d1d4b83e45db0534dc21"
     },
     "holdings": {
       "file": "spdr_tema_tech_etf_holdings_20261229.csv.gz",
-      "rows": 3878,
-      "etfs": 23,
+      "rows": 3924,
+      "etfs": 24,
       "dates": [
         "20261229"
       ],
@@ -111,12 +102,12 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "9f491b00e3d680dce4337fbe75368ac7c577e59395f4d88a7307f979c66ab456"
+      "sha256": "eed10ba5d032f03cc4735c183ae5c5444d36d4d9d43151c9201708181b4c36c3"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20261229.csv.gz",
-      "rows": 126,
-      "etfs": 126,
+      "rows": 190,
+      "etfs": 190,
       "dates": [
         "20261229"
       ],
@@ -124,7 +115,7 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "e1276bda7f0c52b04db352c3d2c7481f7cac7e2996c44626fdba94a08b5167c2"
+      "sha256": "40b9f191819a39bdc6c460b8fae4a1190b7b2532da8b6199ed9a42f28b201219"
     }
   },
   "archive_updates": [
@@ -137,31 +128,25 @@
     {
       "file": "leveraged_etf_meta_20261229.csv",
       "status": "merged",
-      "accepted_groups": 126,
+      "accepted_groups": 190,
       "retained_groups": 0
     },
     {
       "file": "spdr_tema_tech_etf_holdings_20261228.csv",
       "status": "merged",
-      "accepted_groups": 18,
-      "retained_groups": 27
+      "accepted_groups": 17,
+      "retained_groups": 28
     },
     {
       "file": "spdr_tema_tech_etf_holdings_20261229.csv",
       "status": "merged",
-      "accepted_groups": 22,
+      "accepted_groups": 23,
       "retained_groups": 1
-    },
-    {
-      "file": "spdr_tema_tech_etf_meta_20261228.csv",
-      "status": "merged",
-      "accepted_groups": 6,
-      "retained_groups": 41
     },
     {
       "file": "spdr_tema_tech_etf_meta_20261229.csv",
       "status": "merged",
-      "accepted_groups": 37,
+      "accepted_groups": 43,
       "retained_groups": 0
     }
   ],
@@ -183,72 +168,6 @@
     "BUG meta: missing shares_outstanding; US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
     "Direxion 已直接使用固定官方產品頁 URL：64/64 檔；共 40 個官方產品頁。",
     "Direxion 固定官方產品頁 curl_cffi：成功 40/40 個 URL。",
-    "Direxion 共 64 檔，其中 64 檔官方產品頁 As of 未等於快照日期 20261229 或價格解析不完整；該列價格、股數與 AUM 已留空，請查看 official_page_date_check／note。",
-    "Direxion 共 64 檔，其中 64 檔未記錄 Shares Outstanding；CSV TradeDate 不作日期檢查，請查看 official_page_date_check／shares_date_check／note。",
-    "leveraged ('Direxion', 'TECL'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'TECS'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'TTXU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'TTXD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'SOXL'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'SOXS'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'TSXU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'TSXD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'AIBU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'AIBD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'UBOT'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'WEBL'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'WEBS'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'CWEB'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'QQQU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'QQQD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'FNGG'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'AAPU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'AAPD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'ADBU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'AMUU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'AMDD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'ASMU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'AVL'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'AVS'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'CSCL'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'CSCS'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'LINT'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'MRVU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'MUU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'MUD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'NVDU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'NVDD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'QCMU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'QCMD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'SKHL'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'TSMX'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'TSMZ'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'TXNU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'MSFU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'MSFD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'ORCU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'ORCS'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'PALU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'PALD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'PLTU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'PLTD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'GGLL'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'GGLS'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'METU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'METD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'AMZU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'AMZD'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'NFXL'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'NFXS'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'SHPU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'BABU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'TSLL'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'TSLS'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'LOFF'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'PYPU'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'SOFA'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'CONX'): no usable financial metrics; retained archive",
-    "leveraged ('Direxion', 'HODU'): no usable financial metrics; retained archive",
     "REX AAPX 官方日期與合併快照日期不同：expected=2026/12/29, actual=2026/12/28。",
     "REX AKAL 官方日期與合併快照日期不同：expected=2026/12/29, actual=2026/12/28。",
     "REX APHU 官方日期與合併快照日期不同：expected=2026/12/29, actual=2026/12/28。",
