@@ -2,7 +2,7 @@ name: Deploy ETF dashboard
 on:
   push:
     branches: [main]
-    paths: ['docs/**', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'scripts/latest_snapshot.py', 'scripts/archive.py', 'tests/test_latest_snapshot.py', 'tests/test_latest_compare.cjs', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_run:
     workflows: ['Update ETF snapshots']
@@ -25,6 +25,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test latest snapshot and strict comparisons
+        run: |
+          python -m unittest discover -s tests -p test_latest_snapshot.py
+          node tests/test_latest_compare.cjs
+          node tests/test_strict_compare.cjs
+          node tests/test_share_sort.cjs
+      - name: Build latest ETF snapshots (no external market data requests)
+        run: |
+          python -m pip install 'exchange-calendars>=4.8,<5'
+          python scripts/latest_snapshot.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

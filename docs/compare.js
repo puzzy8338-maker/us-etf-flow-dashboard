@@ -10,12 +10,102 @@ const holdingAuditFields=['holding_asof','source_holding_asof','source_page_asof
 const holdingFields=['ticker','name','cusip','isin','sedol','sector','industry','asset_class','country','currency'],hc=['shares_held','weight_pct','market_value_usd'];
 function aggregate(rs){let m=new Map();for(const r of rs){let hk=['ticker','cusip','isin','sedol','name'].map(k=>text(r[k]).toUpperCase()).find(x=>x&&!['NAN','NONE','<NA>'].includes(x))||'UNKNOWN';let k=text(r.etf)+'\0'+hk;if(!m.has(k))m.set(k,{etf:text(r.etf),holding_key:hk,...Object.fromEntries([...holdingFields,...holdingAuditFields].map(c=>[c,''])),...Object.fromEntries(hc.map(c=>[c,0]))});let a=m.get(k);for(const f of [...holdingFields,...holdingAuditFields]){if(!a[f])a[f]=text(r[f])}for(const c of hc)a[c]+=num(r[c])??0}return m}
 function compareHoldings(t,c){let A=aggregate(t),B=aggregate(c);let out=union(A,B).map(k=>{let a=A.get(k),b=B.get(k);let r={etf:(a||b).etf,holding_key:(a||b).holding_key};for(const f of holdingFields)r[f]=a?.[f]||b?.[f]||'';for(const f of holdingAuditFields){r[f+'_compare']=b?.[f]||'';r[f+'_today']=a?.[f]||''}deltas(r,a,b,hc);r.exists_today=+!!a;r.exists_compare=+!!b;r.change_status=!b?'新增持股':!a?'移除持股':r.delta_shares_held>0?'股數增加':r.delta_shares_held<0?'股數減少':Math.abs(r.delta_weight_pct)>1e-10?'權重變化':'無明顯變化';r.abs_delta_shares_held=r.delta_shares_held===null?null:Math.abs(r.delta_shares_held);r.abs_delta_weight_pct=r.delta_weight_pct===null?null:Math.abs(r.delta_weight_pct);return r});return out.sort((a,b)=>a.etf.localeCompare(b.etf)||a.change_status.localeCompare(b.change_status)||(b.abs_delta_shares_held??-1)-(a.abs_delta_shares_held??-1)||(b.abs_delta_weight_pct??-1)-(a.abs_delta_weight_pct??-1))}
-function summary(rs){let m=new Map();const status={'新增持股':'新增持股數','移除持股':'移除持股數','股數增加':'股數增加檔數','股數減少':'股數減少檔數','權重變化':'權重變化但股數不變檔數','無明顯變化':'無明顯變化檔數'};for(const r of rs){if(!m.has(r.etf))m.set(r.etf,{etf:r.etf,'持股數_compare':0,'持股數_today':0,...Object.fromEntries(Object.values(status).map(s=>[s,0])),'總權重_compare(%)':0,'總權重_today(%)':0,'總權重變化(pp)':0,'總市值_compare(USD)':0,'總市值_today(USD)':0,'總市值變化(USD)':0});let a=m.get(r.etf);a['持股數_compare']+=r.exists_compare;a['持股數_today']+=r.exists_today;a[status[r.change_status]]++;for(const [x,y] of [['總權重_compare(%)','weight_pct_compare'],['總權重_today(%)','weight_pct_today'],['總權重變化(pp)','delta_weight_pct'],['總市值_compare(USD)','market_value_usd_compare'],['總市值_today(USD)','market_value_usd_today'],['總市值變化(USD)','delta_market_value_usd']])a[x]+=r[y]??0}return [...m.values()]}
+function summary(rs){let m=new Map();const status={'新增持股':'新增持股數','移除持股':'移除持股數','股數增加':'股數增加檔數','股數減少':'股數減少檔數','權重變化':'權重變化但股數不變檔數','無明顯變化':'無明顯變化檔數'};for(const r of rs){if(!m.has(r.etf))m.set(r.etf,{etf:r.etf,'持股數_compare':0,'持股數_today':0,...Object.fromEntries(Object.values(status).map(s=>[s,0])),'總權重_compare(%)':0,'總權重_today(%)':0,'總權重變化(pp)':0,'總市值_compare(USD)':0,'總市值_today(USD)':0,'總市值變化(USD)':0});let a=m.get(r.etf);a['持股數_compare']+=r.exists_compare;a['持股數_today']+=r.exists_today;if(status[r.change_status])a[status[r.change_status]]++;for(const [x,y] of [['總權重_compare(%)','weight_pct_compare'],['總權重_today(%)','weight_pct_today'],['總權重變化(pp)','delta_weight_pct'],['總市值_compare(USD)','market_value_usd_compare'],['總市值_today(USD)','market_value_usd_today'],['總市值變化(USD)','delta_market_value_usd']])a[x]+=r[y]??0}return [...m.values()]}
 function top(rs,field,asc=false){let counts=new Map();return rs.filter(r=>r[field]!==null&&r[field]!==0&&(field!=='delta_shares_held'||(asc?r[field]<0:r[field]>0))).sort((a,b)=>a.etf.localeCompare(b.etf)||(asc?a[field]-b[field]:b[field]-a[field])).filter(r=>{let n=(counts.get(r.etf)||0)+1;counts.set(r.etf,n);return n<=30})}
 // Archive labels never substitute for a row's official as-of date.
 function dateKey(value){const s=text(value);let m=s.match(/^(\d{4})[-/]?(\d{1,2})[-/]?(\d{1,2})$/);if(!m)return '';let y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]),x=new Date(Date.UTC(y,mo-1,d));return x.getUTCFullYear()===y&&x.getUTCMonth()===mo-1&&x.getUTCDate()===d?m[1]+String(mo).padStart(2,'0')+String(d).padStart(2,'0'):''}
 function verifiedRows(rows,date,kind){let groups=new Map(),col=kind==='holdings'?'holding_asof':'meta_asof',target=dateKey(date);for(const r of rows){let k=(kind==='leveraged'?text(r.issuer)+'\0':'')+text(r.etf);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}let accepted=[],excluded=[];for(const rs of groups.values()){if(target&&text(rs[0].etf)&&rs.every(r=>dateKey(r[col])===target))accepted.push(...rs);else excluded.push(text(rs[0].etf))}return {rows:accepted,excluded:[...new Set(excluded)].sort()}}
 function defaultDates(dates){const full=d=>!!(d.meta&&d.holdings&&d.leveraged);const ordered=[...dates].sort((a,b)=>b.date.localeCompare(a.date));let a=ordered.find(full)||ordered.find(d=>d.meta&&d.leveraged)||ordered[0];if(!a)return [];let older=ordered.filter(d=>d.date<a.date),b=older.find(full)||older.find(d=>['meta','holdings','leveraged'].some(k=>a[k]&&d[k]))||older[0];if(!b&&ordered.length>1){a=ordered[0];b=ordered[1]}return [a,b]}
 function commonHoldings(today,compare){let a=new Set(today.map(r=>r.etf)),b=new Set(compare.map(r=>r.etf));return {today:today.filter(r=>b.has(r.etf)),compare:compare.filter(r=>a.has(r.etf)),missing:[...new Set([...a,...b])].filter(t=>!a.has(t)||!b.has(t)).sort()}}
-g.ETFCompare={num,parseCSV,compareMeta,compareHoldings,summary,top,commonHoldings,verifiedRows,defaultDates};
+
+// The latest view is a mixed-date display only. The actual group date stays
+// unchanged and a carried-forward row is not a new day's price or flow.
+function verifiedLatestRows(rows,reference,kind){
+  const target=dateKey(reference),col=kind==='holdings'?'holding_asof':'meta_asof',groups=new Map();
+  for(const r of rows){
+    const k=(kind==='leveraged'?text(r.issuer)+'\0':'')+text(r.etf);
+    if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r);
+  }
+  const accepted=[],excluded=[];
+  for(const rs of groups.values()){
+    const d=dateKey(rs[0][col]);
+    if(target&&d&&d<=target&&text(rs[0].etf)&&rs.every(r=>dateKey(r[col])===d))accepted.push(...rs);
+    else excluded.push(text(rs[0].etf));
+  }
+  return {rows:accepted,excluded:[...new Set(excluded)].sort()};
+}
+function latestState(day,reference){
+  const d=dateKey(day),ref=dateKey(reference);
+  return !d?'缺最新資料':d===ref?'最新交易日':'沿用較早資料';
+}
+function comparisonState(today,compare,selected){
+  const a=dateKey(today),b=dateKey(compare),target=dateKey(selected);
+  if(!a)return '缺最新資料';
+  if(!b||b!==target)return '缺比較日資料';
+  if(a===b)return '同日資料，暫不計變化';
+  if(a<b)return '最新資料早於比較日，暫不比較';
+  return '可比較';
+}
+function clearDeltas(r){
+  for(const k of Object.keys(r))if(k.startsWith('delta_')||k.startsWith('abs_delta_'))r[k]=null;
+  return r;
+}
+function sortShares(rs){
+  return rs.sort((a,b)=>{
+    const x=a.delta_shares_outstanding_pct,y=b.delta_shares_outstanding_pct,xf=Number.isFinite(x),yf=Number.isFinite(y);
+    return xf&&yf?y-x:xf?-1:yf?1:0;
+  });
+}
+function compareLatestMeta(t,c,reference,selected,lev=false){
+  const rows=compareMeta(t,c,lev).filter(r=>dateKey(r.meta_asof_today));
+  for(const r of rows){
+    r.latest_status=latestState(r.meta_asof_today,reference);
+    r.comparison_status=comparisonState(r.meta_asof_today,r.meta_asof_compare,selected);
+    if(r.comparison_status!=='可比較')clearDeltas(r);
+  }
+  return sortShares(rows);
+}
+function byETF(rows){
+  const groups=new Map();
+  for(const r of rows){
+    const k=text(r.etf);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r);
+  }
+  return groups;
+}
+function compareLatestHoldings(t,c,reference,selected){
+  const A=byETF(t),B=byETF(c),out=[];
+  for(const etf of [...A.keys()].sort()){
+    const today=A.get(etf)||[],compare=B.get(etf)||[];
+    const td=text(today[0]?.holding_asof),cd=text(compare[0]?.holding_asof);
+    const status=comparisonState(td,cd,selected);
+    // For unavailable comparisons show the latest whole holdings group,
+    // without labelling every position as a new or liquidated holding.
+    const detail=compareHoldings(today,compare).filter(r=>status==='可比較'||r.exists_today);
+    for(const r of detail){
+      r.snapshot_asof_today=td;r.snapshot_asof_compare=cd;
+      r.latest_status=latestState(td,reference);r.comparison_status=status;
+      if(status!=='可比較'){
+        r.change_status=status;
+        clearDeltas(r);
+      }
+      out.push(r);
+    }
+  }
+  return out;
+}
+function latestSummary(rs){
+  const by=byETF(rs);
+  return summary(rs).map(r=>{
+    const first=by.get(r.etf)[0];
+    for(const k of ['snapshot_asof_today','snapshot_asof_compare','latest_status','comparison_status'])r[k]=first[k];
+    if(first.comparison_status!=='可比較'){
+      for(const k of ['新增持股數','移除持股數','股數增加檔數','股數減少檔數','權重變化但股數不變檔數','無明顯變化檔數','總權重變化(pp)','總市值變化(USD)'])r[k]=null;
+      if(!first.snapshot_asof_compare)for(const k of ['持股數_compare','總權重_compare(%)','總市值_compare(USD)'])r[k]=null;
+      if(!first.snapshot_asof_today)for(const k of ['持股數_today','總權重_today(%)','總市值_today(USD)'])r[k]=null;
+    }
+    return r;
+  });
+}
+
+g.ETFCompare={num,parseCSV,compareMeta,compareHoldings,summary,top,commonHoldings,verifiedRows,defaultDates,verifiedLatestRows,compareLatestMeta,compareLatestHoldings,latestSummary};
 })(typeof globalThis!=='undefined'?globalThis:window);

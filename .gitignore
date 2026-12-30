@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 *.part
 tmp/
+# Rebuilt from dated archives at Pages deployment; not historical snapshots.
+docs/data/latest.json
+docs/data/latest_*.csv.gz
