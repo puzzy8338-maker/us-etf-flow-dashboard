@@ -71,3 +71,50 @@ assert.deepEqual(C.orderedColumns(['etf',...audit,'shares_outstanding_today','ot
 assert.equal(C.verifiedRows([m('A','December 24, 2026',100)],d1,'meta').rows.length,1);
 assert.equal(C.verifiedRows([m('A','12/24/2026',100)],d1,'meta').rows.length,1);
 console.log('Comparison fallback: earlier verified group, no lookahead, issuer isolation, statuses, default baseline and audit column order passed');
+
+// All seven holdings tabs: keep both actual holdings dates as the final two
+// columns, even when optional source / audit columns arrive after them.
+const holdingDates=['snapshot_asof_today','snapshot_asof_compare'];
+const bothDirections=C.compareLatestHoldings(
+  [{...h('A',d3,'UP',12),weight_pct:'12'},h('A',d3,'DOWN',5),h('A',d3,'NEW',5)],
+  [h('A',d1,'UP',10),h('A',d1,'DOWN',7),h('A',d1,'OLD',10)],d3,d2);
+const holdingTabs={
+  '持股變化摘要':C.latestSummary(bothDirections),
+  '持股變化明細':bothDirections,
+  '新增持股':bothDirections.filter(r=>r.change_status==='新增持股'),
+  '移除持股':bothDirections.filter(r=>r.change_status==='移除持股'),
+  '股數增加Top':C.top(bothDirections,'delta_shares_held'),
+  '股數減少Top':C.top(bothDirections,'delta_shares_held',true),
+  '權重變化Top':C.top(bothDirections,'abs_delta_weight_pct')
+};
+for(const [tab,rs] of Object.entries(holdingTabs)){
+  assert(rs.length>0,tab);
+  // Deliberately append an extra column to detect dynamic columns escaping
+  // to the right of the date pair, and simulate both table and CSV order.
+  for(const r of rs){assert.equal(r.snapshot_asof_today,d3);assert.equal(r.snapshot_asof_compare,d1);r.extra_audit='test';}
+  const keys=[...new Set(rs.flatMap(Object.keys))];
+  for(const preferred of [[],['etf',...holdingDates,'latest_status','comparison_status',...keys]]){
+    const actual=C.orderedColumns(keys,preferred);
+    assert.deepEqual(actual.slice(-2),holdingDates,tab);
+    assert.equal(actual.length,keys.length,tab);
+    assert.deepEqual(new Set(actual),new Set(keys),tab);
+    assert.equal(actual[0],'etf',tab);
+  }
+}
+assert.deepEqual(C.orderedColumns(['etf','latest_status','nav_today'],['etf']),['etf','nav_today','latest_status']);
+assert.deepEqual(C.orderedColumns(['etf','snapshot_asof_compare','extra'],['etf']),['etf','extra','snapshot_asof_compare']);
+require('../docs/xlsx.js');
+(async()=>{
+  const file=global.ETFWorkbook(holdingTabs);
+  // The XLSX writer uses uncompressed ZIP entries, so inspect the actual
+  // header XML of each generated sheet without a third-party ZIP library.
+  const xml=new TextDecoder().decode(await file.arrayBuffer());
+  const headerRows=[...xml.matchAll(/<row r="1">(.*?)<\/row>/gs)];
+  assert.equal(headerRows.length,7);
+  for(const [,header] of headerRows){
+    const fields=[...header.matchAll(/<t xml:space="preserve">(.*?)<\/t>/gs)].map(x=>x[1]);
+    assert.deepEqual(fields.slice(-2),holdingDates);
+    assert(fields.includes('extra_audit'));
+  }
+  console.log('All seven holdings tabs and CSV/XLSX date columns end in latest / comparison holdings date; field values unchanged.');
+})().catch(e=>{console.error(e);process.exitCode=1});

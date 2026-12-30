@@ -133,7 +133,7 @@ function latestSummary(rs){
   });
 }
 
-const auditTail=['latest_status','comparison_status','source_meta_asof_today','source_meta_asof_compare','source_holding_asof_today','source_holding_asof_compare','source_page_asof_today','source_page_asof_compare'];
+const auditTail=['latest_status','comparison_status','source_meta_asof_today','source_meta_asof_compare','source_holding_asof_today','source_holding_asof_compare','source_page_asof_today','source_page_asof_compare','snapshot_asof_today','snapshot_asof_compare'];
 function orderedColumns(keys,preferred){
   const cols=[...new Set([...preferred.filter(k=>keys.includes(k)),...keys])];
   return [...cols.filter(k=>!auditTail.includes(k)),...auditTail.filter(k=>cols.includes(k))];
