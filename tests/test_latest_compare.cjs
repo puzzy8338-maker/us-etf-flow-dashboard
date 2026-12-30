@@ -118,3 +118,24 @@ require('../docs/xlsx.js');
   }
   console.log('All seven holdings tabs and CSV/XLSX date columns end in latest / comparison holdings date; field values unchanged.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+// Tema's old undated XLSX parser lost the Identifier field; the new dated
+// CSV restores it. Match old/new security identities without treating the
+// whole portfolio as added/removed, and do not merge two share classes.
+const temOld=[
+ {etf:'DISK',holding_asof:d2,ticker:'',cusip:'',name:'SK HYNIX INC',shares_held:100,weight_pct:15},
+ {etf:'DISK',holding_asof:d2,ticker:'',cusip:'78392B206',name:'SK HYNIX INC',shares_held:10,weight_pct:1},
+ {etf:'DISK',holding_asof:d2,ticker:'',cusip:'595112103',name:'MICRON TECHNOLOGY INC',shares_held:20,weight_pct:15}
+];
+const temNew=[
+ {etf:'DISK',holding_asof:d3,ticker:'000660 KS',cusip:'',name:'SK HYNIX INC',shares_held:120,weight_pct:17},
+ {etf:'DISK',holding_asof:d3,ticker:'SKHY',cusip:'78392B206',name:'SK HYNIX INC',shares_held:12,weight_pct:1},
+ {etf:'DISK',holding_asof:d3,ticker:'MU',cusip:'595112103',name:'MICRON TECHNOLOGY INC',shares_held:20,weight_pct:15}
+];
+const tem=C.compareLatestHoldings(temNew,temOld,d3,d2);
+assert.equal(tem.length,3);
+assert(tem.every(r=>r.exists_today===1&&r.exists_compare===1));
+assert.equal(tem.find(r=>r.ticker==='000660 KS').delta_shares_held,20);
+assert.equal(tem.find(r=>r.ticker==='SKHY').delta_shares_held,2);
+assert.equal(tem.find(r=>r.ticker==='MU').delta_shares_held,0);
+console.log('Tema new ticker vs old missing ticker: no false additions or removals; separate share classes preserved.');

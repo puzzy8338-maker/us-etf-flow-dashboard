@@ -29,6 +29,12 @@
 3. 官網基金頁僅補充獨立標示同日的 Net Cash Amount；NAV History 失敗或無有效日期列時，才採用有確切日期與完整三欄的基金頁數據（可能四捨五入，不反推流通股數）。
 4. 同一日期封存時，精確 NAV History 優先於基金頁，避免後續更新將精確股數改回近似值。兩類資料可分別更新；非 XL ETF 來源與排程不變。
 
+## Tema 官網新版（DISK、LAZR、NASA、VOLT）
+
+- 從官方 `Fund Snapshot` 的獨立日期與欄位讀取 NAV、AUM、直接公布的流通股數。
+- 持股由新版 `Holdings` 區段取得全量持股筆數、日期及帶日期的 CSV/XLSX 官網連結。CSV 優先；不使用舊無日期下載連結或 Top 10 取代全量。核對下載連結、文件及官網日期、筆數和權重總計。
+- 新 CSV 保留完整 ticker（含前導零、海外市場尾碼及 SPV）、股數、權重、市值。比較舊無 ticker 的 Tema 歷史資料時，優先核對 CUSIP；無 CUSIP 時以唯一名稱對應的 ticker 匹配，避免新版格式造成假新增／移除。其他發行商比較鍵不變。
+
 ## 初次部署（重要）
 
 1. 建立新的 GitHub repository（建議 `us-etf-flow-dashboard`、`main` 分支）。免費 GitHub Pages 通常需要 public repository。上傳前確認你願意將 ETF 原始資料公開；若不願公開，請使用支援私有存放庫的 GitHub 方案或保持本機使用。

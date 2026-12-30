@@ -9,6 +9,7 @@ import collector as c
 import archive
 import date_policy
 import ssga_xl
+import tema_v2
 
 TZ = ZoneInfo('Asia/Taipei')
 MARKET_TZ = ZoneInfo('America/New_York')
@@ -97,6 +98,16 @@ def normal_snapshots(tickers, output_dir, today, target=None):
             # Official NAV history is authoritative, even when holdings lag.
             fetches = [('meta', lambda: ssga_xl.fetch_meta(
                 ticker, c.http_get, c.fund_page_url(ticker), target=target)), holdings_fetch]
+        elif ticker in tema_v2.TICKERS:
+            # The redesigned official Tema page links its full dated files.
+            # Read the page once; metadata and holdings can succeed independently.
+            try:
+                page = tema_v2.load_page(ticker, c.http_get)
+            except Exception as e:
+                errors.append(f'{ticker} Tema official page: {e}')
+                continue
+            fetches = [('meta', lambda: tema_v2.parse_meta(page, ticker)),
+                       ('holdings', lambda: tema_v2.fetch_holdings(page, ticker, c.http_get))]
         else:
             fetches = [holdings_fetch, ('meta', lambda: c.fetch_etf_meta(ticker))]
         for kind, fetch in fetches:
