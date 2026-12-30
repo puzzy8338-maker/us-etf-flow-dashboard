@@ -8,6 +8,7 @@ import json
 import collector as c
 import archive
 import date_policy
+import ssga_xl
 
 TZ = ZoneInfo('Asia/Taipei')
 MARKET_TZ = ZoneInfo('America/New_York')
@@ -24,7 +25,7 @@ def checked_date(value, today):
     return key
 
 
-def select_groups(df, kind, errors, today, target=None, quarantine=None):
+def select_groups(df, kind, errors, today, target=None, quarantine=None, preserve_source_dates=False):
     """Reject future dates per ETF, and require exact dates when repairing."""
     col = 'holding_asof' if kind == 'holdings' else 'meta_asof'
     cols = ['issuer', 'etf'] if kind == 'leveraged' else ['etf']
@@ -32,7 +33,8 @@ def select_groups(df, kind, errors, today, target=None, quarantine=None):
         return c.pd.DataFrame()
     # Normalize only clear next-session/year anomalies before strict partitioning.
     raw_records=df.astype(object).where(df.notna(),'').to_dict('records')
-    df=c.pd.DataFrame(date_policy.adjusted_records(raw_records,kind))
+    if not preserve_source_dates:
+        df=c.pd.DataFrame(date_policy.adjusted_records(raw_records,kind))
     accepted = []
     group_cols = cols if 'issuer' in df else ['etf']
     for key, g in df.groupby(group_cols, sort=False, dropna=False):
@@ -90,10 +92,14 @@ def normal_snapshots(tickers, output_dir, today, target=None):
     errors = []
     for ticker in c.parse_ticker_list(tickers):
         raw={}
-        for kind, fetch in [
-            ('holdings', lambda: c.fetch_etf_holdings(ticker, save_raw_dir=output_dir)),
-            ('meta', lambda: c.fetch_etf_meta(ticker)),
-        ]:
+        holdings_fetch = ('holdings', lambda: c.fetch_etf_holdings(ticker, save_raw_dir=output_dir))
+        if ticker in ssga_xl.XL_TICKERS:
+            # Official NAV history is authoritative, even when holdings lag.
+            fetches = [('meta', lambda: ssga_xl.fetch_meta(
+                ticker, c.http_get, c.fund_page_url(ticker), target=target)), holdings_fetch]
+        else:
+            fetches = [holdings_fetch, ('meta', lambda: c.fetch_etf_meta(ticker))]
+        for kind, fetch in fetches:
             try:
                 df=fetch()
                 if df is not None and not df.empty:raw[kind]=df
@@ -106,10 +112,23 @@ def normal_snapshots(tickers, output_dir, today, target=None):
             if archive.datekey(d):hints[ticker]=d
         for kind,df in raw.items():
             try:
+                if ticker in ssga_xl.XL_TICKERS:
+                    # These official files state their own dates. Keep a dated
+                    # workbook independent of the holdings release; do not
+                    # shift a premature/malformed XL source to another session.
+                    col = 'holding_asof' if kind == 'holdings' else 'meta_asof'
+                    dates = {archive.datekey(v) for v in df[col]} if col in df else {''}
+                    now = datetime.now(TZ)
+                    if len(dates) != 1 or not all(ssga_xl.completed_session(d, now) for d in dates):
+                        errors.append(f'{ticker} {kind}: unverified/uncompleted official date {sorted(dates)}; retained archive')
+                        quarantine[kind].extend(dict(r, archive_rejection_reason='unverified_xl_source_date')
+                                                for r in df.astype(object).where(df.notna(),'').to_dict('records'))
+                        continue
                 if kind=='holdings' and hints:
                     records=df.astype(object).where(df.notna(),'').to_dict('records')
                     df=c.pd.DataFrame(date_policy.adjusted_records(records,kind,hints))
-                df=select_groups(df,kind,errors,today,target,quarantine[kind])
+                df=select_groups(df,kind,errors,today,target,quarantine[kind],
+                                 preserve_source_dates=ticker in ssga_xl.XL_TICKERS)
                 if df.empty:continue
                 parts[kind].append(df)
                 if 'asof_adjustment' in df and df['asof_adjustment'].map(archive.present).any():

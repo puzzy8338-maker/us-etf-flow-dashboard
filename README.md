@@ -20,6 +20,15 @@
 - 實際來源驗證：CIBR 47 筆持股（含其他／現金）、HACK 27 筆、BUG 37 筆（含其他／現金），總權重接近 100%；CIBR/HACK Meta 已驗證、BUG 區域頁 Meta 已驗證。BUG 美國官網 HTTP 429，該站完整 Meta 的實際連線仍需在 GitHub runner 驗證。
 - 注意：Global X 官方 CSV 附有資料使用、再散布限制聲明。若 repo / GitHub Pages 是 public，發布前需自行確認發行商資料授權及使用條款。此專案包未加入新擷取的三檔官方原始快照。
 
+## State Street XL 產業 ETF 更新優先順序
+
+適用全部 11 檔：XLB、XLC、XLE、XLF、XLI、XLK、XLP、XLRE、XLU、XLV、XLY。
+
+1. 優先下載 State Street 官方 `navhist-us-en-{ticker}.xlsx`（NAV History），依文件日期取得完整 NAV、Shares Outstanding、Total Net Assets，取最近已收盤 NYSE 交易日；指定回補日期時直接找該日，不以別日代替。
+2. 再獨立下載官方 `holdings-daily-us-en-{ticker}.xlsx`（Daily Holdings）。持股未更新時保留其真實日期及既有歷史；不將持股或基金數據重新標成另一日。
+3. 官網基金頁僅補充獨立標示同日的 Net Cash Amount；NAV History 失敗或無有效日期列時，才採用有確切日期與完整三欄的基金頁數據（可能四捨五入，不反推流通股數）。
+4. 同一日期封存時，精確 NAV History 優先於基金頁，避免後續更新將精確股數改回近似值。兩類資料可分別更新；非 XL ETF 來源與排程不變。
+
 ## 初次部署（重要）
 
 1. 建立新的 GitHub repository（建議 `us-etf-flow-dashboard`、`main` 分支）。免費 GitHub Pages 通常需要 public repository。上傳前確認你願意將 ETF 原始資料公開；若不願公開，請使用支援私有存放庫的 GitHub 方案或保持本機使用。

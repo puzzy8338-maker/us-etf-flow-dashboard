@@ -147,6 +147,37 @@ def merge_same_date(old_path,new_path):
         old_adjusted=any(present(r.get('asof_adjustment')) for r in prior)
         explicit_override=any(r.get('asof_user_override')=='yes' for r in candidate)
         if new_adjusted and not old_adjusted and not explicit_override:continue
+        # A rounded fund page must never downgrade an exact dated XL NAV
+        # History row. Keep whole financial rows, not spliced NAV/share/AUM.
+        if (k=='meta' and group[1] in {'XLB','XLC','XLE','XLF','XLI','XLK','XLP','XLRE','XLU','XLV','XLY'}
+                and old_verified and new_verified and len(prior)==len(candidate)==1):
+            old, new = prior[0], candidate[0]
+            def exact_xl(r):
+                return (r.get('meta_source')=='ssga_nav_history_xlsx'
+                        and not present(r.get('asof_adjustment'))
+                        and all(present(r.get(f)) for f in fields))
+            old_exact,new_exact=exact_xl(old),exact_xl(new)
+            if old_exact or new_exact:
+                if old_exact and (not new_exact or str(new.get('fetched_at_taipei','')).replace('T',' ') < str(old.get('fetched_at_taipei','')).replace('T',' ')):
+                    chosen,other=dict(old),new
+                else:
+                    chosen,other=dict(new),old
+                # Cash can be added independently only from the *same* dated
+                # official cash label. Existing legacy cash is retained as
+                # archived (not promoted to independently verified cash).
+                other_cash_verified=datekey(other.get('net_cash_asof'))==d
+                chosen_cash_verified=datekey(chosen.get('net_cash_asof'))==d
+                if present(other.get('net_cash_usd')) and (
+                        not present(chosen.get('net_cash_usd')) or (other_cash_verified and not chosen_cash_verified)):
+                    if other_cash_verified or other is old:
+                        chosen['net_cash_usd']=other['net_cash_usd']
+                        for f in ('net_cash_asof','net_cash_source_url'):
+                            if present(other.get(f)):chosen[f]=other[f]
+                        if not present(other.get('net_cash_asof')):
+                            chosen['note']=(str(chosen.get('note') or '')+' Existing same-date archived cash retained; independent cash date not verified.').strip()
+                if chosen!=old:
+                    groups[group]=[chosen];accepted+=1
+                continue
         if any(n<o for n,o in zip(nq,oq)):continue
         if old_adjusted and not new_adjusted:
             groups[group]=candidate;accepted+=1;continue
@@ -154,7 +185,7 @@ def merge_same_date(old_path,new_path):
         if dates(candidate)!=dates(prior) and max(new_dates,default='')==max(old_dates,default='') and not new_verified:continue
         groups[group]=candidate;accepted+=1
     if not accepted:return raw(old_path),0,len(old_groups)
-    columns=list(dict.fromkeys(old_fields+new_fields))
+    columns=list(dict.fromkeys(old_fields+new_fields+[f for rs in groups.values() for r in rs for f in r]))
     stream=io.StringIO(newline='')
     writer=csv.DictWriter(stream,fieldnames=columns,lineterminator='\n')
     writer.writeheader()
