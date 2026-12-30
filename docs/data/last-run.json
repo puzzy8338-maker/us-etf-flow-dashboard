@@ -1,39 +1,12 @@
 {
-  "started_at_taipei": "2026-12-30T09:34:03+08:00",
-  "completed_at_taipei": "2026-12-30T09:38:20+08:00",
+  "started_at_taipei": "2026-12-30T15:20:38+08:00",
+  "completed_at_taipei": "2026-12-30T15:25:31+08:00",
   "requested_snapshot_date": null,
   "status": "partial",
   "fetched": {
     "holdings": {
       "date": "20261229",
-      "rows": 153,
-      "etfs": 5,
-      "dates": [
-        "20261228",
-        "20261229"
-      ],
-      "snapshots": [
-        {
-          "date": "20261228",
-          "rows": 4716,
-          "etfs": 36,
-          "dates": [
-            "20261228"
-          ]
-        },
-        {
-          "date": "20261229",
-          "rows": 153,
-          "etfs": 5,
-          "dates": [
-            "20261229"
-          ]
-        }
-      ]
-    },
-    "meta": {
-      "date": "20261229",
-      "rows": 23,
+      "rows": 3877,
       "etfs": 23,
       "dates": [
         "20261228",
@@ -42,16 +15,43 @@
       "snapshots": [
         {
           "date": "20261228",
-          "rows": 20,
-          "etfs": 20,
+          "rows": 986,
+          "etfs": 18,
           "dates": [
             "20261228"
           ]
         },
         {
           "date": "20261229",
-          "rows": 23,
+          "rows": 3877,
           "etfs": 23,
+          "dates": [
+            "20261229"
+          ]
+        }
+      ]
+    },
+    "meta": {
+      "date": "20261229",
+      "rows": 26,
+      "etfs": 26,
+      "dates": [
+        "20261228",
+        "20261229"
+      ],
+      "snapshots": [
+        {
+          "date": "20261228",
+          "rows": 17,
+          "etfs": 17,
+          "dates": [
+            "20261228"
+          ]
+        },
+        {
+          "date": "20261229",
+          "rows": 26,
+          "etfs": 26,
           "dates": [
             "20261229"
           ]
@@ -60,8 +60,8 @@
     },
     "leveraged": {
       "date": "20261229",
-      "rows": 82,
-      "etfs": 82,
+      "rows": 126,
+      "etfs": 126,
       "dates": [
         "20261228",
         "20261229"
@@ -69,16 +69,16 @@
       "snapshots": [
         {
           "date": "20261228",
-          "rows": 89,
-          "etfs": 89,
+          "rows": 45,
+          "etfs": 45,
           "dates": [
             "20261228"
           ]
         },
         {
           "date": "20261229",
-          "rows": 82,
-          "etfs": 82,
+          "rows": 126,
+          "etfs": 126,
           "dates": [
             "20261229"
           ]
@@ -89,7 +89,20 @@
   "archived": {
     "meta": {
       "file": "spdr_tema_tech_etf_meta_20261229.csv.gz",
-      "rows": 23,
+      "rows": 29,
+      "etfs": 29,
+      "dates": [
+        "20261229"
+      ],
+      "missing_date_etfs": [],
+      "mismatch_etfs": [],
+      "strict": true,
+      "adjusted_etfs": [],
+      "sha256": "b75f02e5c028b4f3610f7f455bfeeb18ab50bcc3dd0dd23e6d8ebb7d537a2c72"
+    },
+    "holdings": {
+      "file": "spdr_tema_tech_etf_holdings_20261229.csv.gz",
+      "rows": 3878,
       "etfs": 23,
       "dates": [
         "20261229"
@@ -98,25 +111,12 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "74821d6f275427526c14c1568e8408f26dc33f366dba9c5e55ffa704315a1423"
-    },
-    "holdings": {
-      "file": "spdr_tema_tech_etf_holdings_20261229.csv.gz",
-      "rows": 153,
-      "etfs": 5,
-      "dates": [
-        "20261229"
-      ],
-      "missing_date_etfs": [],
-      "mismatch_etfs": [],
-      "strict": true,
-      "adjusted_etfs": [],
-      "sha256": "d893787e6a0821a08b13402d4336d3445bc1edd33fdb572db0699657b5509498"
+      "sha256": "054b1948e982d108d888f518aeeb3f933fff50bd194015c4808ac4ca687c39c3"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20261229.csv.gz",
-      "rows": 82,
-      "etfs": 82,
+      "rows": 126,
+      "etfs": 126,
       "dates": [
         "20261229"
       ],
@@ -124,39 +124,45 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "8282da04a0bb30f5ddbfb6f232e792556bca32f23fcf30e6656438292d0a8efe"
+      "sha256": "e85d3bbd823ace8a9a47f27821fd47cbefcebb57ef58a8ce29015d392490abef"
     }
   },
   "archive_updates": [
     {
       "file": "leveraged_etf_meta_20261228.csv",
       "status": "merged",
-      "accepted_groups": 89,
-      "retained_groups": 146
+      "accepted_groups": 45,
+      "retained_groups": 190
     },
     {
       "file": "leveraged_etf_meta_20261229.csv",
-      "status": "new"
+      "status": "merged",
+      "accepted_groups": 126,
+      "retained_groups": 0
     },
     {
       "file": "spdr_tema_tech_etf_holdings_20261228.csv",
       "status": "merged",
-      "accepted_groups": 36,
-      "retained_groups": 9
+      "accepted_groups": 18,
+      "retained_groups": 27
     },
     {
       "file": "spdr_tema_tech_etf_holdings_20261229.csv",
-      "status": "new"
+      "status": "merged",
+      "accepted_groups": 22,
+      "retained_groups": 1
     },
     {
       "file": "spdr_tema_tech_etf_meta_20261228.csv",
       "status": "merged",
-      "accepted_groups": 19,
-      "retained_groups": 28
+      "accepted_groups": 17,
+      "retained_groups": 30
     },
     {
       "file": "spdr_tema_tech_etf_meta_20261229.csv",
-      "status": "new"
+      "status": "merged",
+      "accepted_groups": 26,
+      "retained_groups": 3
     }
   ],
   "archival_policy": "verified_or_explicit_prior_session_effective_asof_per_etf",
@@ -173,6 +179,7 @@
     "meta ('NASA',): unverified as-of date(s) ['']; not archived under a trading date",
     "holdings ('SMH',): unverified as-of date(s) ['']; not archived under a trading date",
     "holdings ('SMHX',): unverified as-of date(s) ['']; not archived under a trading date",
+    "HACK holdings: effective as-of adjusted by prior-session policy; source date retained",
     "BUG meta: missing shares_outstanding; US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
     "Direxion 已直接使用固定官方產品頁 URL：64/64 檔；共 40 個官方產品頁。",
     "Direxion 固定官方產品頁 curl_cffi：成功 40/40 個 URL。",
@@ -286,50 +293,6 @@
     "REX SPAX 官方日期與合併快照日期不同：expected=2026/12/29, actual=2026/12/28。",
     "REX TSLT 官方日期與合併快照日期不同：expected=2026/12/29, actual=2026/12/28。",
     "REX TSLZ 官方日期與合併快照日期不同：expected=2026/12/29, actual=2026/12/28。",
-    "REX TTDU 官方日期與合併快照日期不同：expected=2026/12/29, actual=2026/12/28。",
-    "GraniteShares AAPB mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares AIL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares AMDL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares AMZZ mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares ANS mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares AVGU mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares BABX mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares BBUL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares BTDL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares CONI mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares CONL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares CRWL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares DLLL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares FBL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares GOU mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares INTW mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares IONL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares ISUL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares MSFL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares MSTP mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares MULL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares MVLL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares NBIL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares NOWL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares NTAL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares NVD mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares NVDL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares PTIR mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares PUL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares QCML mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares RDTL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares RVNL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares SKDD mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares SKUU mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares SMCL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares SNK mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares SPAL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares TDCL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares TSDD mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares TSL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares TSLR mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares TSMU mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares UBRL mismatch:expected=2026/12/29,official=2026/12/28",
-    "GraniteShares VRTL mismatch:expected=2026/12/29,official=2026/12/28"
+    "REX TTDU 官方日期與合併快照日期不同：expected=2026/12/29, actual=2026/12/28。"
   ]
 }
