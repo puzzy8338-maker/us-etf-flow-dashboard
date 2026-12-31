@@ -139,3 +139,11 @@ assert.equal(tem.find(r=>r.ticker==='000660 KS').delta_shares_held,20);
 assert.equal(tem.find(r=>r.ticker==='SKHY').delta_shares_held,2);
 assert.equal(tem.find(r=>r.ticker==='MU').delta_shares_held,0);
 console.log('Tema new ticker vs old missing ticker: no false additions or removals; separate share classes preserved.');
+
+// iShares global funds may contain matching local tickers on different markets.
+// Keep securities separate using ISIN and bridge a uniquely identified legacy row.
+const ixToday=[{etf:'IXN',ticker:'1234',name:'A',isin:'JP0000000001',shares_held:'10',weight_pct:'50',market_value_usd:'100'},
+               {etf:'IXN',ticker:'1234',name:'B',isin:'HK0000000002',shares_held:'20',weight_pct:'50',market_value_usd:'200'}];
+const ixOld=ixToday.map(r=>({...r,shares_held:'5'}));
+assert.equal(C.compareHoldings(ixToday,ixOld).length,2);
+assert.equal(C.compareHoldings([{etf:'IYW',ticker:'AAPL',isin:'US0378331005',shares_held:'20'}],[{etf:'IYW',ticker:'AAPL',shares_held:'10'}]).length,1);

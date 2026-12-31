@@ -10,6 +10,7 @@ import archive
 import date_policy
 import ssga_xl
 import tema_v2
+import ishares_sector
 
 TZ = ZoneInfo('Asia/Taipei')
 MARKET_TZ = ZoneInfo('America/New_York')
@@ -86,6 +87,44 @@ def write_partitioned(df, kind, output_dir):
     return {**records[-1], 'dates': [r['date'] for r in records], 'snapshots': records}
 
 
+def recent_ishares_gaps(parts,tickers,today,errors):
+    wanted=set(c.parse_ticker_list(tickers)) & set(ishares_sector.TICKERS)
+    if not wanted:return
+    now=datetime.now(TZ)
+    recent=[d.strftime('%Y%m%d') for d in c.pd.date_range(
+        c.pd.Timestamp(today)-c.pd.Timedelta(days=10),c.pd.Timestamp(today))
+        if ishares_sector.verified_session(d.strftime('%Y%m%d'),now)][-3:]
+    for kind in ('meta','holdings'):
+        col='meta_asof' if kind=='meta' else 'holding_asof'
+        known={t:set() for t in wanted}
+        current={t:set() for t in wanted}
+        for frame in parts[kind]:
+            for t,g in frame.groupby('etf'):
+                if t in current:
+                    ds={archive.datekey(v) for v in g[col]}
+                    current[t].update(ds-{''});known[t].update(ds-{''})
+        for d in recent:
+            file=archive.DATA/(archive.snapshot_filename(kind,d)+'.gz')
+            if not file.exists():continue
+            for _,g in archive.grouped(archive.rows(file),kind).items():
+                t=g[0].get('etf')
+                if t in known and {archive.datekey(r.get(col)) for r in g}=={d}:
+                    if kind=='holdings' or all(archive.present(r.get('shares_outstanding')) for r in g):
+                        known[t].add(d)
+        for t in sorted(wanted):
+            if not current[t]:continue
+            newest=max(current[t])
+            for d in recent:
+                if d>=newest or d in known[t]:continue
+                try:
+                    fn=ishares_sector.fetch_meta if kind=='meta' else ishares_sector.fetch_holdings
+                    df=fn(t,d,now=now)
+                    accepted=select_groups(df,kind,errors,today,target=d,preserve_source_dates=True)
+                    if not accepted.empty:parts[kind].append(accepted)
+                except Exception as e:
+                    errors.append(f'{t} {kind} recent gap {d}: {e}')
+
+
 def normal_snapshots(tickers, output_dir, today, target=None):
     """Keep independent dated holdings/meta; exact-date repairs never relabel."""
     parts = {'holdings': [], 'meta': []}
@@ -98,6 +137,11 @@ def normal_snapshots(tickers, output_dir, today, target=None):
             # Official NAV history is authoritative, even when holdings lag.
             fetches = [('meta', lambda: ssga_xl.fetch_meta(
                 ticker, c.http_get, c.fund_page_url(ticker), target=target)), holdings_fetch]
+        elif ticker in ishares_sector.TICKERS:
+            # Each issuer-reported date is independently verified. The dated
+            # API can retrieve exact historical holdings (not today's proxy).
+            fetches = [('meta', lambda: ishares_sector.fetch_meta(ticker,target)),
+                       ('holdings', lambda: ishares_sector.fetch_holdings(ticker,target))]
         elif ticker in tema_v2.TICKERS:
             # The redesigned official Tema page links its full dated files.
             # Read the page once; metadata and holdings can succeed independently.
@@ -123,7 +167,7 @@ def normal_snapshots(tickers, output_dir, today, target=None):
             if archive.datekey(d):hints[ticker]=d
         for kind,df in raw.items():
             try:
-                if ticker in ssga_xl.XL_TICKERS:
+                if ticker in ssga_xl.XL_TICKERS or ticker in ishares_sector.TICKERS:
                     # These official files state their own dates. Keep a dated
                     # workbook independent of the holdings release; do not
                     # shift a premature/malformed XL source to another session.
@@ -132,14 +176,14 @@ def normal_snapshots(tickers, output_dir, today, target=None):
                     now = datetime.now(TZ)
                     if len(dates) != 1 or not all(ssga_xl.completed_session(d, now) for d in dates):
                         errors.append(f'{ticker} {kind}: unverified/uncompleted official date {sorted(dates)}; retained archive')
-                        quarantine[kind].extend(dict(r, archive_rejection_reason='unverified_xl_source_date')
+                        quarantine[kind].extend(dict(r, archive_rejection_reason='unverified_independent_source_date')
                                                 for r in df.astype(object).where(df.notna(),'').to_dict('records'))
                         continue
                 if kind=='holdings' and hints:
                     records=df.astype(object).where(df.notna(),'').to_dict('records')
                     df=c.pd.DataFrame(date_policy.adjusted_records(records,kind,hints))
                 df=select_groups(df,kind,errors,today,target,quarantine[kind],
-                                 preserve_source_dates=ticker in ssga_xl.XL_TICKERS)
+                                 preserve_source_dates=ticker in ssga_xl.XL_TICKERS or ticker in ishares_sector.TICKERS)
                 if df.empty:continue
                 parts[kind].append(df)
                 if 'asof_adjustment' in df and df['asof_adjustment'].map(archive.present).any():
@@ -152,6 +196,10 @@ def normal_snapshots(tickers, output_dir, today, target=None):
                         errors.append(f'{ticker} meta: missing {", ".join(missing)}; {note}')
             except Exception as e:
                 errors.append(f'{ticker} {kind}: {e}')
+    if not target:
+        # If the provider jumps a session, fetch the exact missing recent day
+        # after a later confirmed publication. Never infer an as-of date.
+        recent_ishares_gaps(parts, tickers, today, errors)
     result = {}
     for kind, frames in parts.items():
         if not frames:

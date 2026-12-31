@@ -114,3 +114,14 @@ python scripts/archive.py --import-dir /path/to/old/snapshots
 ```
 
 注意：Chrome/Edge 等現代瀏覽器須支援 DecompressionStream。發行商官網對 GitHub runner 的 403/429 / 渲染載入時間可能與 Colab 不同，原本 fallback 及重試規則保留，但尚未實際在新 GitHub repo 的 runner 進行抓取試跑。大型槓桿清單及 Playwright 可能需較久，workflow timeout 180 分鐘；可看 Actions log 與 `docs/data/last-run.json`。不建議把所有抓取原始 HTML、Excel 快照報表或暫存檔提交到 repo。
+
+## iShares IY? / IX?（美國上市三碼系列）
+
+依 [iShares 官方基金清單](https://www.ishares.com/us/products/etf-investments) 納入 18 檔：IYC、IYE、IYF、IYG、IYH、IYJ、IYK、IYM、IYR、IYT、IYW、IYY、IYZ、IXC、IXG、IXJ、IXN、IXP。原先 IYW、IYE、IXC 已在預設清單；IXN 只有來源設定，其餘一併加入。一般 ETF 預設 47 → 62 檔（非槓桿 ETF）。
+
+- 官方 Historical 工作表回補獨立日期的 NAV 與直接公布的 Shares Outstanding；最新資料優先使用分別驗證日期相同的官方 Fund Facts 及 NAV API。歷史 AUM 如沒有同日官方 Net Assets，使用 NAV × 股數估算並明確標示，不反推流通股數。
+- 官方新版 `holdings.all` 日期化 API 保留 Ticker、ISIN、CUSIP、SEDOL、Quantity、Weight、Market Value；核對產品 ID、實際日期、完整陣列、股數與總權重約 100%。若要求 12/30 但回應 12/29，不會標成 12/30。全球 ETF 的同代號不同證券依 ISIN 等識別碼分開。
+- 一般更新維持原排程；當較晚 session 已有官方資料時，僅補抓最近三個交易日內跳過的 IY/IX 歷史日期。既有其他 ETF 的發行商及封存方式不變。
+- 2026/12/01–12/30 NAV／流通股數 378 組（18 檔 × 21 個已完成交易日），2026/12/01–12/29 holdings 360 組（18 檔 × 20 日）。在台灣 12/31 上午回補時，12/30 的持股尚未發布；維持真實日期，之後排程補抓。報告見 `docs/data/ishares_iy_ix_backfill_20261201_20261230.json`。
+- 手動 workflow 可填 `ishares_history_start`、`ishares_history_end`（YYYYMMDD）只回補 18 檔。或使用 `python scripts/backfill_ishares.py --start 20261201 --end 20261230`。
+- 僅保存圖表所需標準化數值資料，不上傳官網原始 Excel 或 JSON；若 repo 為 public，仍須確認 iShares／BlackRock 資料使用及公開再散布授權。

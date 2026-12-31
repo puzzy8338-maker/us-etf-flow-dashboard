@@ -147,6 +147,41 @@ def merge_same_date(old_path,new_path):
         old_adjusted=any(present(r.get('asof_adjustment')) for r in prior)
         explicit_override=any(r.get('asof_user_override')=='yes' for r in candidate)
         if new_adjusted and not old_adjusted and not explicit_override:continue
+        # Official dated iShares IY?/IX? archives are authoritative over
+        # earlier undated/rounded fund page or general workbook captures.
+        if old_verified and new_verified and re.fullmatch(r'I[XY][A-Z]',group[1]):
+            if k=='meta' and len(prior)==len(candidate)==1:
+                old,new=prior[0],candidate[0]
+                def exact_ishares(r):
+                    return (r.get('meta_source') in {'ishares_historical_xls','ishares_dated_facts_api'}
+                        and not present(r.get('asof_adjustment'))
+                        and datekey(r.get('nav_asof'))==d
+                        and datekey(r.get('shares_outstanding_asof'))==d
+                        and all(present(r.get(f)) for f in ('nav','shares_outstanding')))
+                oe,ne=exact_ishares(old),exact_ishares(new)
+                if oe or ne:
+                    if oe and not ne:continue
+                    if oe and ne:
+                        same=(str(old.get('nav'))==str(new.get('nav')) and
+                              str(old.get('shares_outstanding'))==str(new.get('shares_outstanding')))
+                        if same and old.get('aum_source')=='ishares_key_fund_facts' and new.get('aum_source')!='ishares_key_fund_facts':
+                            continue
+                        if str(new.get('fetched_at_taipei','')).replace('T',' ') < str(old.get('fetched_at_taipei','')).replace('T',' '):
+                            continue
+                    groups[group]=candidate;accepted+=1;continue
+            if k=='holdings':
+                def dated_all(rs):
+                    if not all(r.get('holding_source')=='ishares_dated_holdings_api' and
+                        datekey(r.get('source_holding_asof'))==d and
+                        all(present(r.get(f)) for f in ('shares_held','weight_pct','market_value_usd')) for r in rs):
+                        return False
+                    try:return len(rs)>=10 and 98<=sum(float(r['weight_pct']) for r in rs)<=102
+                    except (TypeError,ValueError):return False
+                oe,ne=dated_all(prior),dated_all(candidate)
+                if oe or ne:
+                    if oe and not ne:continue
+                    if oe and ne and max(str(r.get('fetched_at_taipei','')) for r in candidate)<max(str(r.get('fetched_at_taipei','')) for r in prior):continue
+                    groups[group]=candidate;accepted+=1;continue
         # A rounded fund page must never downgrade an exact dated XL NAV
         # History row. Keep whole financial rows, not spliced NAV/share/AUM.
         if (k=='meta' and group[1] in {'XLB','XLC','XLE','XLF','XLI','XLK','XLP','XLRE','XLU','XLV','XLY'}

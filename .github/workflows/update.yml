@@ -6,6 +6,14 @@ on:
         description: 'Recollect a specific verified trading date (YYYYMMDD); blank = normal update'
         required: false
         type: string
+      ishares_history_start:
+        description: 'Optional: IY/IX exact history start (YYYYMMDD)'
+        required: false
+        type: string
+      ishares_history_end:
+        description: 'Optional: IY/IX exact history end (YYYYMMDD)'
+        required: false
+        type: string
       invalid_snapshot_date:
         description: 'Optional: explicitly remove a future archive after verified recovery (YYYYMMDD)'
         required: false
@@ -41,13 +49,20 @@ jobs:
           python -m unittest discover -s tests -p test_snapshot_dates.py
           python -m unittest discover -s tests -p test_ssga_xl.py
           python -m unittest discover -s tests -p test_tema_v2.py
+          python -m unittest discover -s tests -p test_ishares_sector.py
       - name: Verify strict browser comparisons
         run: node tests/test_strict_compare.cjs
       - name: Process requested archive operation
         if: github.event_name == 'push'
         run: python scripts/update.py --request-file scripts/recollect.json
+      - name: Backfill exact iShares sector history
+        if: github.event_name == 'workflow_dispatch' && (inputs.ishares_history_start != '' || inputs.ishares_history_end != '')
+        env:
+          HISTORY_START: ${{ inputs.ishares_history_start }}
+          HISTORY_END: ${{ inputs.ishares_history_end }}
+        run: python scripts/backfill_ishares.py --start "$HISTORY_START" --end "$HISTORY_END"
       - name: Update snapshots
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || (inputs.ishares_history_start == '' && inputs.ishares_history_end == ''))
         env:
           SNAPSHOT_DATE: ${{ inputs.snapshot_date }}
           INVALID_SNAPSHOT_DATE: ${{ inputs.invalid_snapshot_date }}

@@ -9,11 +9,18 @@ function compareMeta(t,c,lev=false){const k=r=>lev?text(r.issuer)+'\0'+text(r.et
 const holdingAuditFields=['holding_asof','source_holding_asof','source_page_asof','asof_adjustment'];
 const holdingFields=['ticker','name','cusip','isin','sedol','sector','industry','asset_class','country','currency'],hc=['shares_held','weight_pct','market_value_usd'];
 const temaEtfs=new Set(['DISK','LAZR','NASA','VOLT']);
+const ishSector=r=>/^I[XY][A-Z]$/.test(text(r.etf).toUpperCase());
 const identityValue=v=>{const x=text(v).toUpperCase();return ['','NAN','NONE','<NA>','—','--','-','N/A'].includes(x)?'':x};
 const legacyHoldingKey=r=>['ticker','cusip','isin','sedol','name'].map(k=>text(r[k]).toUpperCase()).find(x=>x&&!['NAN','NONE','<NA>'].includes(x))||'UNKNOWN';
 function holdingKeyFor(t,c){
-  const names=new Map();
+  const names=new Map(), ids=new Map();
+  const id=r=>identityValue(r.isin)||identityValue(r.cusip)||identityValue(r.sedol);
+  const key=r=>text(r.etf).toUpperCase()+'\0'+identityValue(r.ticker);
   for(const r of [...t,...c]){
+    if(ishSector(r)&&id(r)&&identityValue(r.ticker)){
+      const k=key(r);if(!ids.has(k))ids.set(k,new Set());ids.get(k).add(id(r));
+    }
+
     if(!temaEtfs.has(text(r.etf).toUpperCase())||identityValue(r.cusip))continue;
     const n=identityValue(r.name),ticker=identityValue(r.ticker);
     if(!n||!ticker)continue;
@@ -22,6 +29,13 @@ function holdingKeyFor(t,c){
     names.get(k).add(ticker);
   }
   return r=>{
+    if(ishSector(r)){
+      if(id(r))return id(r);
+      const matches=ids.get(key(r));
+      if(matches?.size===1)return [...matches][0];
+      if(matches?.size>1)return [identityValue(r.ticker),identityValue(r.country),identityValue(r.name)].join('|');
+      return legacyHoldingKey(r);
+    }
     if(!temaEtfs.has(text(r.etf).toUpperCase()))return legacyHoldingKey(r);
     const cusip=identityValue(r.cusip),ticker=identityValue(r.ticker),name=identityValue(r.name);
     if(cusip)return cusip;

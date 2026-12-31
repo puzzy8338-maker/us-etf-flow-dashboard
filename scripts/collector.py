@@ -84,7 +84,7 @@ TODAY = datetime.now(TZ).date()
 
 # 預設追蹤清單：以「科技/AI/軟體/半導體 + AI電力/能源」為主，避免一次抓太多造成 Colab 等待過久。
 # 若想全抓，Widget ETF清單可改成 ALL_RELATED_ETF_TICKERS。
-DEFAULT_ETF_TICKERS = "DIA,XLK,XLI,XLV,XLP,XLF,XLY,XLU,XLB,XLRE,XLC,XSD,XNTK,XSW,XITK,DISK,LAZR,VOLT,NASA,SMH,SMHX,SOXX,IYW,IGV,IGM,IWM,EWT,EWJ,EWY,ARTY,BAI,IDEF,IETC,DRAM,LYTE,CHAT,MAGS,IDGT,ICLN,XLE,XOP,IXC,IYE,POWR,CIBR,HACK,BUG"
+DEFAULT_ETF_TICKERS = "DIA,XLK,XLI,XLV,XLP,XLF,XLY,XLU,XLB,XLRE,XLC,XSD,XNTK,XSW,XITK,DISK,LAZR,VOLT,NASA,SMH,SMHX,SOXX,IYW,IGV,IGM,IWM,EWT,EWJ,EWY,ARTY,BAI,IDEF,IETC,DRAM,LYTE,CHAT,MAGS,IDGT,ICLN,XLE,XOP,IXC,IYE,POWR,CIBR,HACK,BUG,IYC,IYF,IYG,IYH,IYJ,IYK,IYM,IYR,IYT,IYY,IYZ,IXG,IXJ,IXN,IXP"
 
 # 目前程式已設定來源的相關 ETF 總表。
 # 分類：
@@ -100,6 +100,7 @@ ALL_RELATED_ETF_TICKERS = ",".join([
     "SOXX", "IYW", "IGV", "IGM", "IXN", "IWM", "EWT", "EWJ", "EWY", "ARTY", "BAI", "IDEF", "IETC", "XT", "IDGT", "IDRV", "IBLC",
     "ICLN", "IXC", "IYE", "IEO", "IEZ", "IGE", "POWR", "ETEC", "ILIT",
     "CIBR", "HACK", "BUG",
+    "IYC", "IYF", "IYG", "IYH", "IYJ", "IYK", "IYM", "IYR", "IYT", "IYY", "IYZ", "IXG", "IXJ", "IXP",
 ])
 
 # v3.8.12：TradR 官方槓桿 ETF 全產品清單與每日快照。
@@ -613,6 +614,7 @@ ETF_PROVIDER = {
     "ARTY": "ishares", "BAI": "ishares", "IDEF": "ishares", "IETC": "ishares", "XT": "ishares", "IDGT": "ishares", "IDRV": "ishares", "IBLC": "ishares",
     "ICLN": "ishares", "IXC": "ishares", "IYE": "ishares", "IEO": "ishares", "IEZ": "ishares",
     "IGE": "ishares", "POWR": "ishares", "ETEC": "ishares", "ILIT": "ishares",
+    "IYC": "ishares", "IYF": "ishares", "IYG": "ishares", "IYH": "ishares", "IYJ": "ishares", "IYK": "ishares", "IYM": "ishares", "IYR": "ishares", "IYT": "ishares", "IYY": "ishares", "IYZ": "ishares", "IXG": "ishares", "IXJ": "ishares", "IXP": "ishares",
 }
 
 # Roundhill Investments：DRAM 發行商，以及其科技 / AI 類 ETF。
@@ -680,7 +682,7 @@ VANECK_HOLDINGS_JSON_URLS = {
 ISHARES_PAGE_URLS = {
     # 科技 / 半導體 / 軟體 / AI
     "SOXX": "https://www.ishares.com/us/products/239705/ishares-phlx-semiconductor-etf",
-    "IYW": "https://www.ishares.com/us/products/239522/ishares-us-technology-etf",
+    "IYW": "https://www.ishares.com/us/products/239522/ishares-u-s-technology-etf",
     "IGV": "https://www.ishares.com/us/products/239771/ishares-north-american-techsoftware-etf",
     "IGM": "https://www.ishares.com/us/products/239769/ishares-north-american-tech-etf",
     "IXN": "https://www.ishares.com/us/products/239750/ishares-global-tech-etf",
@@ -703,13 +705,27 @@ ISHARES_PAGE_URLS = {
     # 能源 / 清潔能源 / AI 電力鏈
     "ICLN": "https://www.ishares.com/us/products/239738/ishares-global-clean-energy-etf",
     "IXC": "https://www.ishares.com/us/products/239741/ishares-global-energy-etf",
-    "IYE": "https://www.ishares.com/us/products/239507/ishares-us-energy-etf",
+    "IYE": "https://www.ishares.com/us/products/239507/ishares-u-s-energy-etf",
     "IEO": "https://www.ishares.com/us/products/239517/ishares-us-oil-gas-exploration-production-etf",
     "IEZ": "https://www.ishares.com/us/products/239518/ishares-us-oil-equipment-services-etf",
     "IGE": "https://www.ishares.com/us/products/239768/ishares-north-american-natural-resources-etf",
     "POWR": "https://www.ishares.com/us/products/239653/ishares-msci-global-energy-producers-etf",
     "ETEC": "https://www.ishares.com/us/products/331244/ishares-breakthrough-environmental-solutions-etf",
     "ILIT": "https://www.ishares.com/us/products/332281/ishares-lithium-miners-and-producers-etf",
+    "IYC": "https://www.ishares.com/us/products/239506/ishares-u-s-consumer-discretionary-etf",
+    "IYF": "https://www.ishares.com/us/products/239508/ishares-u-s-financials-etf",
+    "IYG": "https://www.ishares.com/us/products/239509/ishares-u-s-financial-services-etf",
+    "IYH": "https://www.ishares.com/us/products/239511/ishares-u-s-healthcare-etf",
+    "IYJ": "https://www.ishares.com/us/products/239514/ishares-u-s-industrials-etf",
+    "IYK": "https://www.ishares.com/us/products/239505/ishares-u-s-consumer-staples-etf",
+    "IYM": "https://www.ishares.com/us/products/239503/ishares-u-s-basic-materials-etf",
+    "IYR": "https://www.ishares.com/us/products/239520/ishares-u-s-real-estate-etf",
+    "IYT": "https://www.ishares.com/us/products/239501/ishares-u-s-transportation-etf",
+    "IYY": "https://www.ishares.com/us/products/239513/ishares-dow-jones-u-s-etf",
+    "IYZ": "https://www.ishares.com/us/products/239523/ishares-u-s-telecommunications-etf",
+    "IXG": "https://www.ishares.com/us/products/239742/ishares-global-financials-etf",
+    "IXJ": "https://www.ishares.com/us/products/239744/ishares-global-healthcare-etf",
+    "IXP": "https://www.ishares.com/us/products/239751/ishares-global-comm-services-etf",
 }
 
 # 2026-07 最小改動：iShares 頁面的「Data Download Excel」已改走 BlackRock fundDownload API。
@@ -1293,6 +1309,8 @@ def fetch_etf_holdings(ticker, save_raw_dir=None):
     if provider == "vaneck":
         return fetch_vaneck_holdings(ticker, save_raw_dir=save_raw_dir)
     if provider == "ishares":
+        from ishares_sector import TICKERS, fetch_holdings
+        if ticker in TICKERS:return fetch_holdings(ticker)
         return fetch_ishares_holdings(ticker, save_raw_dir=save_raw_dir)
     return fetch_spdr_holdings(ticker, save_raw_dir=save_raw_dir)
 
@@ -1311,6 +1329,8 @@ def fetch_etf_meta(ticker):
     if provider == "vaneck":
         return fetch_vaneck_meta(ticker)
     if provider == "ishares":
+        from ishares_sector import TICKERS, fetch_meta
+        if ticker in TICKERS:return fetch_meta(ticker)
         return fetch_ishares_meta(ticker)
     return fetch_spdr_meta(ticker)
 
