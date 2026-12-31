@@ -1,6 +1,6 @@
 {
-  "started_at_taipei": "2026-12-31T21:05:47+08:00",
-  "completed_at_taipei": "2026-12-31T21:10:42+08:00",
+  "started_at_taipei": "2026-12-31T22:45:32+08:00",
+  "completed_at_taipei": "2026-12-31T22:50:26+08:00",
   "requested_snapshot_date": null,
   "status": "partial",
   "fetched": {
@@ -42,25 +42,16 @@
     },
     "leveraged": {
       "date": "20261230",
-      "rows": 190,
-      "etfs": 190,
+      "rows": 235,
+      "etfs": 235,
       "dates": [
-        "20261229",
         "20261230"
       ],
       "snapshots": [
         {
-          "date": "20261229",
-          "rows": 45,
-          "etfs": 45,
-          "dates": [
-            "20261229"
-          ]
-        },
-        {
           "date": "20261230",
-          "rows": 190,
-          "etfs": 190,
+          "rows": 235,
+          "etfs": 235,
           "dates": [
             "20261230"
           ]
@@ -80,7 +71,7 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "706d5d1143dc7e2e855592ca952812b7309248fe7574ede7f062ce7de4bcd3b0"
+      "sha256": "a2e2c328723f1b351b015d88bf9e3a92ce7af8da256bc9ecbcedc190b4a2cce3"
     },
     "holdings": {
       "file": "spdr_tema_tech_etf_holdings_20261230.csv.gz",
@@ -93,12 +84,12 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "ef85c041f16e6e83649f1ee4fd7b99fe1380f69bfacd4a224a16af919ef6baf7"
+      "sha256": "299fd6d916b0bb765d928c0eba0865b1d25b14ffd79f002fcc2f16d34d913cd8"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20261230.csv.gz",
-      "rows": 190,
-      "etfs": 190,
+      "rows": 235,
+      "etfs": 235,
       "dates": [
         "20261230"
       ],
@@ -106,20 +97,14 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "48cb8456749b7d3ec99e45eb33c4675352b38aeb3904905b0a9bbfa0dbfa1426"
+      "sha256": "98c9ef81a4c35732e0832940b79ffad0262441ccac4b79aa6e702bc63917da62"
     }
   },
   "archive_updates": [
     {
-      "file": "leveraged_etf_meta_20261229.csv",
-      "status": "merged",
-      "accepted_groups": 45,
-      "retained_groups": 190
-    },
-    {
       "file": "leveraged_etf_meta_20261230.csv",
       "status": "merged",
-      "accepted_groups": 190,
+      "accepted_groups": 235,
       "retained_groups": 0
     },
     {
@@ -144,51 +129,6 @@
     "HACK holdings: effective as-of adjusted by prior-session policy; source date retained",
     "BUG meta: missing shares_outstanding; US source unavailable; BR official NAV and AUM (rounded). Shares Outstanding unavailable; no estimate. US source: HTTP 讀取失敗：https://www.globalxetfs.com/funds/bug，err=429 Client Error: Too Many Requests for url: https://www.globalxetfs.com/funds/bug",
     "Direxion 已直接使用固定官方產品頁 URL：64/64 檔；共 40 個官方產品頁。",
-    "Direxion 固定官方產品頁 curl_cffi：成功 40/40 個 URL。",
-    "REX AAPX 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX AKAL 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX APHU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX ASSX 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX AXTU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX BMNU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX BTCL 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX BTCZ 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX CCUP 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX CIFU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX CLAU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX CORD 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX CRCD 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX CRWU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX DJTU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX EOSU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX ETU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX FGRU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX GLXU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX GMEU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX GOOX 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX HYNX 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX KATT 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX KTUP 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX LITU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX MSFX 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX MSTU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX MSTZ 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX NFLU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX NVDQ 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX NVDX 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX OCNL 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX PENU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX RAM 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX RAMZ 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX RBLU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX RDWU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX ROBN 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX SMUP 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX SNDU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX SNOU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX SPAX 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX TSLT 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX TSLZ 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。",
-    "REX TTDU 官方日期與合併快照日期不同：expected=2026/12/30, actual=2026/12/29。"
+    "Direxion 固定官方產品頁 curl_cffi：成功 40/40 個 URL。"
   ]
 }
