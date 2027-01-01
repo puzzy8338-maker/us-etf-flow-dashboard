@@ -1,6 +1,6 @@
 {
-  "started_at_taipei": "2027-01-01T22:48:32+08:00",
-  "completed_at_taipei": "2027-01-01T22:52:43+08:00",
+  "started_at_taipei": "2027-01-02T00:14:54+08:00",
+  "completed_at_taipei": "2027-01-02T00:19:21+08:00",
   "requested_snapshot_date": null,
   "status": "partial",
   "fetched": {
@@ -98,7 +98,7 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "30bb98829a2ac033a8e9529431d87477b6d13486da9f0cdecb2b59ec34966c65"
+      "sha256": "1419ffb4337ab01258e9b2906e6a49f1698f34f6f1bf7c0095453b2277e6d25b"
     },
     "holdings": {
       "file": "spdr_tema_tech_etf_holdings_20261231.csv.gz",
@@ -111,7 +111,7 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "296e107321d37798f211ec002987eef08b15be0f0923e5e664a4366af44392de"
+      "sha256": "f382078afba052d636e39e215ed0fb75af5f1ffcccefff90fd8aa954671f90b5"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20261231.csv.gz",
@@ -124,7 +124,7 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "a8060edcbb7e9bcb9e7ed6a0a7090a15bd4616400495157954ab7892013fdba5"
+      "sha256": "bb6827eaaeedd6dbb3aafa46e736fb20c03d7efdb8e4c1a9a4f14e1781121ec5"
     }
   },
   "archive_updates": [
