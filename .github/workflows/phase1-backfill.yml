@@ -22,9 +22,9 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Verify archival and provider safeguards
+      - name: Verify official archive and date safeguards
         run: |
-          python -m unittest discover -s tests -p test_vendor_backup.py
+          python -m unittest discover -s tests -p test_phase1_common.py
           python -m unittest discover -s tests -p test_ishares_sector.py
           python -m unittest discover -s tests -p test_snapshot_dates.py
       - name: Apply previously verified public issuer history
@@ -39,14 +39,6 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Backfill missing phase 1 snapshots
-        env:
-          ETF_BACKUP_PUBLIC_PROVIDERS: ${{ vars.ETF_BACKUP_PUBLIC_PROVIDERS }}
-          ETF_BACKUP_ISIN_MAP: ${{ vars.ETF_BACKUP_ISIN_MAP }}
-          EQUIBLES_API_KEY: ${{ secrets.EQUIBLES_API_KEY }}
-          ORTEX_API_KEY: ${{ secrets.ORTEX_API_KEY }}
-          SPARCERO_API_KEY: ${{ secrets.SPARCERO_API_KEY }}
-          FACTSET_ETF_FEED_URL: ${{ secrets.FACTSET_ETF_FEED_URL }}
-          FACTSET_ETF_FEED_TOKEN: ${{ secrets.FACTSET_ETF_FEED_TOKEN }}
         run: python scripts/phase1_backfill.py
       - name: Save verified phase 1 archive
         run: |

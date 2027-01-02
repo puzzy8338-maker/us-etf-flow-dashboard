@@ -17,7 +17,7 @@ import ssga_xl as ss
 import ishares_sector as ih
 import four_etfs as f
 import cybersecurity as cy
-import vendor_backup as v
+import phase1_common as v
 from backfill_ishares import throttle
 
 REPORT='phase1-coverage.json'
@@ -175,18 +175,6 @@ def run():
                 attempt('holdings',t,roundhill)
         commit_batch()
         print('Completed historical date batch',batch[0],batch[-1],flush=True)
-    # Entitled fallback only; disabled by default for the public repository.
-    parts={'meta':[],'holdings':[]}
-    backup=v.repair(parts,tickers,days,now)
-    with TemporaryDirectory() as tmp:
-        for kind,frames in parts.items():
-            if not frames:continue
-            col='meta_asof' if kind=='meta' else 'holding_asof'
-            frame=pd.concat(frames,ignore_index=True)
-            for d,g in frame.groupby(frame[col].map(archive.datekey)):
-                if d in days:(Path(tmp)/archive.snapshot_filename(kind,d)).write_bytes(archive.csv_bytes(g.astype(object).where(g.notna(),'').to_dict('records')))
-        outcome=archive.import_dir(tmp,protect=True)
-        if any(r['status']=='invalid' for r in outcome):raise RuntimeError('Invalid licensed archive batch')
     archive.build_index()
     del known
     final=coverage(v.load_groups(days),tickers,days)
@@ -195,11 +183,11 @@ def run():
     report={'start':v.START,'end':v.END,'completed_sessions':len(days),'tickers':len(tickers),
             'total_possible_per_field':len(days)*len(tickers),'before':previous,'after':counts,
             'new':{f:counts[f]-previous[f] for f in counts},'by_ticker':final,
-            'public_issuers_suspended':sorted(src.blocked),'licensed_backup':backup,
+            'public_issuers_suspended':sorted(src.blocked),'source_policy':'issuer_only',
             'error_count':len(errors),'errors':errors[:200],
             'notes':['Only exact historical source data; existing rows retained.',
                      'Coverage counts archived dated rows, not confirmation of full issuer portfolios in older legacy files.',
-                     'No account-only source used unless credentials and public redistribution approval are configured.',
+                     'Only official issuer historical sources are used.',
                      'No historical holding file is invented for issuers that publish only a current snapshot.',
                      'iShares historical AUM remains explicitly labeled NAV × shares estimate, not official net assets.']}
     (archive.DATA/REPORT).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')

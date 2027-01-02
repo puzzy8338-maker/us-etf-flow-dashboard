@@ -7,7 +7,7 @@ import archive
 import collector as c
 import ishares_sector as ih
 import ssga_xl as ss
-import vendor_backup as v
+import phase1_common as v
 
 def apply(path):
     payload=json.loads(gzip.decompress(Path(path).read_bytes()))
