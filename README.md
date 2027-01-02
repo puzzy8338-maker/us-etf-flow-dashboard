@@ -134,7 +134,7 @@ python scripts/archive.py --import-dir /path/to/old/snapshots
 - `python scripts/backfill_four_etfs.py --start 20261201 --end 20261231` repeats the verified history process; regular updates also retry up to two recent missing dates for supported historical sources.
 - Only normalized factual metrics/holdings are archived, not source XLSX/CSV/JSON documents, graphics or licensed gold-price benchmarks. Official holding/GLD archive downloads contain redistribution restrictions; confirm applicable permissions for public reuse.
 
-### Phase 1 all-ETF history and licensed fallback (2026-06-25 onward)
+### Phase 1 all-ETF official issuer history (2026-06-25 through 2026-12-31)
 
 - One-time **Backfill ETF phase 1 archive** workflow: every configured normal
   ETF, exact completed sessions 2026-06-25 through 2026-12-31 (inclusive);
@@ -144,30 +144,10 @@ python scripts/archive.py --import-dir /path/to/old/snapshots
   and dated shared Roundhill files where supported. It does not claim that
   every issuer offers complete historical holdings. Rerun manually to continue.
   The archive report is `docs/data/phase1-coverage.json`.
-- Daily official issuer collection stays first. Optional fallback scans only
-  the five most recent completed US sessions on/after 2026-06-25. A manual
-  recollect uses its exact requested date on/after that start. No earlier
-  archive is touched by the new backup layer. All existing archive rows are
-  retained; dated official fields supersede backup fields.
-- Third-party APIs require provider credentials even for recent historical
-  dates. Public-repository redistribution is separate from API access.
-  By default **none** is called. In Settings → Secrets and variables → Actions,
-  configure **only providers whose license permits publishing these data**.
-  Variable `ETF_BACKUP_PUBLIC_PROVIDERS` is a comma-separated allowlist:
-  `equibles,factset,ortex,sparcero`. Repository secrets: `EQUIBLES_API_KEY`,
-  `ORTEX_API_KEY`, `SPARCERO_API_KEY`; FactSet requires a licensed normalized
-  HTTPS feed (secrets `FACTSET_ETF_FEED_URL`, `FACTSET_ETF_FEED_TOKEN`).
-  FactSet commercial dataset packages do not expose a universal ETF endpoint;
-  the feed must return exact-date fund identity and reported fields under the
-  subscription. JSON contract for meta: `{ticker,verified:true,complete:true,
-  data:[{date,currency:"USD",nav,aum_usd,shares_outstanding,reportedFields:[...]}]}`;
-  holdings: `{ticker,verified:true,complete:true,date,currency:"USD",
-  coverage:"full",count,data:[{name,ticker,isin,shares,weight,value}]}`
-  (weight in percent, value USD). HTTPS only, no redirects. For Sparcero,
-  variable `ETF_BACKUP_ISIN_MAP` contains a JSON map of issuer-verified
-  ticker-to-ISIN mappings. Do not publish credentials or raw vendor payloads.
-- Rate caps per run: 12 Equibles calls, 8 ORTEX calls, 1 FactSet and 1 Sparcero
-  call; no retry on auth failure, rate limiting or payment-required errors.
-  These are call caps, not a guarantee of free usage. Missing or unproven
-  data remains blank; no top-10 holdings, no last-date copies and no inferred
-  vendor share counts. Paginated/incomplete responses are rejected.
+- Daily collection and historical backfill use official issuer sources only.
+  The historical repair processes missing, date-verified entries and preserves
+  previously archived data. Missing or unproven data stays blank: no top-10
+  portfolios, copied snapshots, or inferred share counts.
+- Initial verified official history coverage is in
+  `docs/data/phase1-seed-report.json`. Further official backfill coverage is
+  in `docs/data/phase1-coverage.json` after the workflow completes.
