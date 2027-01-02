@@ -14,6 +14,7 @@ import pandas as pd
 from openpyxl import load_workbook
 
 XL_TICKERS = frozenset('XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY'.split())
+HISTORY_TICKERS = XL_TICKERS | {'GLD', 'XBI'}
 NAV_SOURCE = 'ssga_nav_history_xlsx'
 PAGE_SOURCE = 'ssga_page'
 TAIPEI = ZoneInfo('Asia/Taipei')
@@ -23,8 +24,8 @@ METRICS = ('nav', 'shares_outstanding', 'aum_usd')
 
 
 def nav_url(ticker):
-    if ticker not in XL_TICKERS:
-        raise ValueError(f'Not a Select Sector SPDR: {ticker}')
+    if ticker not in HISTORY_TICKERS:
+        raise ValueError(f'Not a supported SPDR NAV History fund: {ticker}')
     return BASE + f'navhist-us-en-{ticker.lower()}.xlsx'
 
 
@@ -77,7 +78,7 @@ def base_row(ticker, key, name, source, url, now):
                 note='')
 
 
-def parse_nav_history(payload, ticker, now, target=None):
+def parse_nav_history_rows(payload, ticker, now, target=None, start=None, end=None, latest_only=False):
     """Validate issuer ticker and header, select latest completed or exact date."""
     url = nav_url(ticker)
     wb = load_workbook(BytesIO(payload), read_only=True, data_only=True)
@@ -92,14 +93,14 @@ def parse_nav_history(payload, ticker, now, target=None):
             if cols is None:
                 cells = [str(v or '').strip().lower() for v in raw]
                 if cells and cells[0].rstrip(':') == 'ticker symbol':
-                    ticker_in_file = str(raw[1] or '').strip().upper()
+                    ticker_in_file = str(raw[1] or '').strip().upper().removesuffix('®').strip()
                 if cells and cells[0].rstrip(':') == 'fund name':
                     name = str(raw[1] or '').strip()
                 if all(cells.count(h) == 1 for h in required):
                     cols = [cells.index(h) for h in required]
                 continue
             d = date_key(raw[cols[0]])
-            if not d or (target and d != date_key(target)):
+            if not d or (target and d != date_key(target)) or (start and d < date_key(start)) or (end and d > date_key(end)):
                 continue
             values = tuple(number(raw[i]) for i in cols[1:])
             if any(v is None or v <= 0 for v in values):
@@ -113,18 +114,26 @@ def parse_nav_history(payload, ticker, now, target=None):
             records[d] = values
         if ticker_in_file != ticker or cols is None:
             raise ValueError(f'NAV History identity/header mismatch: {ticker_in_file!r}')
+        result=[]
+        digest=sha256(payload).hexdigest()
         for d in sorted(records, reverse=True):
             if d in conflicts:
                 continue
             if completed_session(d, now):
                 row = base_row(ticker, d, name, NAV_SOURCE, url, now)
                 row.update(zip(METRICS, records[d]))
-                row['source_xlsx_sha256'] = sha256(payload).hexdigest()
+                row['source_xlsx_sha256'] = digest
                 row['note'] = 'Official dated NAV History row; no inferred shares.'
-                return row
+                result.append(row)
+                if latest_only:break
+        if result:return result
         raise ValueError(f'No complete verified NAV History row for {target or "latest"}')
     finally:
         wb.close()
+
+
+def parse_nav_history(payload, ticker, now, target=None):
+    return parse_nav_history_rows(payload,ticker,now,target=target,latest_only=True)[0]
 
 
 # Official page is a lower-priority fallback, and the cash label has its own

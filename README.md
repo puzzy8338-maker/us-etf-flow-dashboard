@@ -125,3 +125,11 @@ python scripts/archive.py --import-dir /path/to/old/snapshots
 - 2026/12/01–12/30 NAV／流通股數 378 組（18 檔 × 21 個已完成交易日），2026/12/01–12/29 holdings 360 組（18 檔 × 20 日）。在台灣 12/31 上午回補時，12/30 的持股尚未發布；維持真實日期，之後排程補抓。報告見 `docs/data/ishares_iy_ix_backfill_20261201_20261230.json`。
 - 手動 workflow 可填 `ishares_history_start`、`ishares_history_end`（YYYYMMDD）只回補 18 檔。或使用 `python scripts/backfill_ishares.py --start 20261201 --end 20261230`。
 - 僅保存圖表所需標準化數值資料，不上傳官網原始 Excel 或 JSON；若 repo 為 public，仍須確認 iShares／BlackRock 資料使用及公開再散布授權。
+
+### GLD / XBI / BOTZ / PPA (December 2026)
+- GLD and XBI: dated State Street NAV History workbook supplies exact NAV, shares outstanding and AUM. XBI daily holdings workbook is captured only under its printed portfolio date.
+- GLD is a physical gold trust. Its aggregate gold quantity is recorded in **troy ounces**, explicitly named `Physical gold (troy oz; not shares)`; it is not a constituent stock or the ETF's outstanding shares. The gold archive and gold-price series are not copied into the repository.
+- BOTZ: official date-specific Global X holding files, identity/date/full-weight validation; official US fund page supplies shares outstanding. If rate-limited, the regional page provides independently dated rounded NAV/AUM only; shares stay missing, never inferred.
+- PPA: official Invesco price/holdings JSON; holdings use effectiveBusinessDate (not publication date). Historical NAV series is archived with missing shares/AUM left blank when the issuer does not provide dated values. The latest holdings endpoint does not return requested historical holdings.
+- `python scripts/backfill_four_etfs.py --start 20261201 --end 20261231` repeats the verified history process; regular updates also retry up to two recent missing dates for supported historical sources.
+- Only normalized factual metrics/holdings are archived, not source XLSX/CSV/JSON documents, graphics or licensed gold-price benchmarks. Official holding/GLD archive downloads contain redistribution restrictions; confirm applicable permissions for public reuse.

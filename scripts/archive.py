@@ -184,7 +184,7 @@ def merge_same_date(old_path,new_path):
                     groups[group]=candidate;accepted+=1;continue
         # A rounded fund page must never downgrade an exact dated XL NAV
         # History row. Keep whole financial rows, not spliced NAV/share/AUM.
-        if (k=='meta' and group[1] in {'XLB','XLC','XLE','XLF','XLI','XLK','XLP','XLRE','XLU','XLV','XLY'}
+        if (k=='meta' and group[1] in {'GLD','XBI','XLB','XLC','XLE','XLF','XLI','XLK','XLP','XLRE','XLU','XLV','XLY'}
                 and old_verified and new_verified and len(prior)==len(candidate)==1):
             old, new = prior[0], candidate[0]
             def exact_xl(r):

@@ -50,6 +50,7 @@ jobs:
           python -m unittest discover -s tests -p test_ssga_xl.py
           python -m unittest discover -s tests -p test_tema_v2.py
           python -m unittest discover -s tests -p test_ishares_sector.py
+          python -m unittest discover -s tests -p test_four_etfs.py
       - name: Verify strict browser comparisons
         run: node tests/test_strict_compare.cjs
       - name: Process requested archive operation

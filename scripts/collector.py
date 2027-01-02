@@ -84,7 +84,7 @@ TODAY = datetime.now(TZ).date()
 
 # 預設追蹤清單：以「科技/AI/軟體/半導體 + AI電力/能源」為主，避免一次抓太多造成 Colab 等待過久。
 # 若想全抓，Widget ETF清單可改成 ALL_RELATED_ETF_TICKERS。
-DEFAULT_ETF_TICKERS = "DIA,XLK,XLI,XLV,XLP,XLF,XLY,XLU,XLB,XLRE,XLC,XSD,XNTK,XSW,XITK,DISK,LAZR,VOLT,NASA,SMH,SMHX,SOXX,IYW,IGV,IGM,IWM,EWT,EWJ,EWY,ARTY,BAI,IDEF,IETC,DRAM,LYTE,CHAT,MAGS,IDGT,ICLN,XLE,XOP,IXC,IYE,POWR,CIBR,HACK,BUG,IYC,IYF,IYG,IYH,IYJ,IYK,IYM,IYR,IYT,IYY,IYZ,IXG,IXJ,IXN,IXP"
+DEFAULT_ETF_TICKERS = "DIA,XLK,XLI,XLV,XLP,XLF,XLY,XLU,XLB,XLRE,XLC,XSD,XNTK,XSW,XITK,DISK,LAZR,VOLT,NASA,SMH,SMHX,SOXX,IYW,IGV,IGM,IWM,EWT,EWJ,EWY,ARTY,BAI,IDEF,IETC,DRAM,LYTE,CHAT,MAGS,IDGT,ICLN,XLE,XOP,IXC,IYE,POWR,CIBR,HACK,BUG,IYC,IYF,IYG,IYH,IYJ,IYK,IYM,IYR,IYT,IYY,IYZ,IXG,IXJ,IXN,IXP,GLD,XBI,BOTZ,PPA"
 
 # 目前程式已設定來源的相關 ETF 總表。
 # 分類：
@@ -556,6 +556,8 @@ CREATE_COMPARE_META_ALIAS = False
 # SSGA Fund Page slug：用於抓 NAV / Shares Outstanding / AUM
 # holdings XLSX 則用通用網址，不依賴 slug。
 SSGA_PAGE_SLUGS = {
+    "GLD": "spdr-gold-shares-gld",
+    "XBI": "state-street-spdr-sp-biotech-etf-xbi",
     # 道瓊工業平均指數
     "DIA": "state-street-spdr-dow-jones-industrial-average-etf-trust-dia",
     # 科技 / 半導體 / 軟體
@@ -590,6 +592,7 @@ SNAPSHOT_PREFIX = "spdr_tema_tech_etf"
 # - SSGA：沿用原本 holdings daily XLSX + fund page
 # - Tema：DISK / LAZR 使用 Tema 官方 holdings CSV + fund page
 ETF_PROVIDER = {
+    "GLD": "ssga", "XBI": "ssga", "BOTZ": "globalx", "PPA": "invesco",
     # Cybersecurity ETFs (pages.3): dedicated official sources
     "CIBR": "firsttrust", "HACK": "amplify", "BUG": "globalx",
     # SPDR / SSGA
@@ -1299,6 +1302,9 @@ def fetch_etf_holdings(ticker, save_raw_dir=None):
     """依 ETF_PROVIDER 分派 holdings 抓取。"""
     ticker = clean_text(ticker).upper()
     provider = etf_provider(ticker)
+    import four_etfs
+    if ticker in four_etfs.TICKERS:
+        return four_etfs.fetch_holdings(ticker, http_get)
     if provider in {"firsttrust", "amplify", "globalx"}:
         import cybersecurity
         return cybersecurity.fetch_holdings(ticker, http_get)
@@ -1319,6 +1325,9 @@ def fetch_etf_meta(ticker):
     """依 ETF_PROVIDER 分派 meta 抓取。"""
     ticker = clean_text(ticker).upper()
     provider = etf_provider(ticker)
+    import four_etfs
+    if ticker in four_etfs.TICKERS:
+        return four_etfs.fetch_meta(ticker, http_get)
     if provider in {"firsttrust", "amplify", "globalx"}:
         import cybersecurity
         return cybersecurity.fetch_meta(ticker, http_get)
