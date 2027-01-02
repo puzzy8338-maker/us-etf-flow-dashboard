@@ -12,6 +12,7 @@ import ssga_xl
 import tema_v2
 import ishares_sector
 import four_etfs
+import vendor_backup
 
 TZ = ZoneInfo('Asia/Taipei')
 MARKET_TZ = ZoneInfo('America/New_York')
@@ -231,6 +232,13 @@ def normal_snapshots(tickers, output_dir, today, target=None):
         # after a later confirmed publication. Never infer an as-of date.
         recent_ishares_gaps(parts, tickers, today, errors)
         recent_four_etf_gaps(parts, tickers, today, errors)
+    now=datetime.now(TZ)
+    days=[target] if target else vendor_backup.session_dates(now,recent=5)
+    if target and target<vendor_backup.START:days=[]
+    backup=vendor_backup.repair(parts,c.parse_ticker_list(tickers),days,now)
+    if backup['active']:
+        errors.extend(backup['errors'])
+        print('Licensed backup:',json.dumps(backup,ensure_ascii=False))
     result = {}
     for kind, frames in parts.items():
         if not frames:

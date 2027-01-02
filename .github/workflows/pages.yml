@@ -5,7 +5,7 @@ on:
     paths: ['docs/**', 'scripts/latest_snapshot.py', 'scripts/archive.py', 'tests/test_latest_snapshot.py', 'tests/test_latest_compare.cjs', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_run:
-    workflows: ['Update ETF snapshots', 'Backfill cybersecurity archive']
+    workflows: ['Update ETF snapshots', 'Backfill cybersecurity archive', 'Backfill ETF phase 1 archive']
     types: [completed]
 permissions:
   contents: read

@@ -42,6 +42,23 @@ PRODUCTS={
     'IXP':(239751,'ishares-global-comm-services-etf','iShares Global Comm Services ETF'),
 }
 TICKERS=tuple(PRODUCTS)
+# Other tracked funds, pinned to the existing official product URLs and fund names.
+PRODUCTS.update({
+    'SOXX':(239705,'ishares-phlx-semiconductor-etf','iShares Semiconductor ETF'),
+    'IGV':(239771,'ishares-north-american-techsoftware-etf','iShares Expanded Tech-Software Sector ETF'),
+    'IGM':(239769,'ishares-north-american-tech-etf','iShares Expanded Tech Sector ETF'),
+    'IWM':(239710,'ishares-russell-2000-etf','iShares Russell 2000 ETF'),
+    'EWT':(239686,'ishares-msci-taiwan-etf-ewt','iShares MSCI Taiwan ETF'),
+    'EWJ':(239665,'ishares-msci-japan-etf','iShares MSCI Japan ETF'),
+    'EWY':(239681,'ishares-msci-south-korea-etf-ewy','iShares MSCI South Korea ETF'),
+    'ARTY':(297905,'ishares-future-ai-tech-etf','iShares Future AI & Tech ETF'),
+    'BAI':(339081,'ishares-a-i-innovation-and-tech-active-etf','iShares A.I. Innovation and Tech Active ETF'),
+    'IDEF':(343529,'ishares-defense-industrials-active-etf','iShares Defense Industrials and Tech Active ETF'),
+    'IETC':(292425,'ishares-us-tech-independence-focused-etf','iShares U.S. Tech Independence Focused ETF'),
+    'IDGT':(239770,'ishares-north-american-techmultimedia-networking-etf','iShares U.S. Digital Infrastructure and Real Estate ETF'),
+    'ICLN':(239738,'ishares-global-clean-energy-etf','iShares Global Clean Energy ETF'),
+    'POWR':(239653,'ishares-msci-global-energy-producers-etf','iShares U.S. Power Infrastructure ETF'),
+})
 PAGES={t:f'{ROOT}{pid}/{slug}' for t,(pid,slug,_) in PRODUCTS.items()}
 API='https://www.ishares.com/varnish-api/blk-one01-product-data/product-data/api'
 FUND_API=API.replace('www.ishares.com','www.blackrock.com')

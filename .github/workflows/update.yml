@@ -51,10 +51,19 @@ jobs:
           python -m unittest discover -s tests -p test_tema_v2.py
           python -m unittest discover -s tests -p test_ishares_sector.py
           python -m unittest discover -s tests -p test_four_etfs.py
+          python -m unittest discover -s tests -p test_vendor_backup.py
       - name: Verify strict browser comparisons
         run: node tests/test_strict_compare.cjs
       - name: Process requested archive operation
         if: github.event_name == 'push'
+        env:
+          ETF_BACKUP_PUBLIC_PROVIDERS: ${{ vars.ETF_BACKUP_PUBLIC_PROVIDERS }}
+          ETF_BACKUP_ISIN_MAP: ${{ vars.ETF_BACKUP_ISIN_MAP }}
+          EQUIBLES_API_KEY: ${{ secrets.EQUIBLES_API_KEY }}
+          ORTEX_API_KEY: ${{ secrets.ORTEX_API_KEY }}
+          SPARCERO_API_KEY: ${{ secrets.SPARCERO_API_KEY }}
+          FACTSET_ETF_FEED_URL: ${{ secrets.FACTSET_ETF_FEED_URL }}
+          FACTSET_ETF_FEED_TOKEN: ${{ secrets.FACTSET_ETF_FEED_TOKEN }}
         run: python scripts/update.py --request-file scripts/recollect.json
       - name: Backfill exact iShares sector history
         if: github.event_name == 'workflow_dispatch' && (inputs.ishares_history_start != '' || inputs.ishares_history_end != '')
@@ -65,6 +74,13 @@ jobs:
       - name: Update snapshots
         if: github.event_name != 'push' && (github.event_name != 'workflow_dispatch' || (inputs.ishares_history_start == '' && inputs.ishares_history_end == ''))
         env:
+          ETF_BACKUP_PUBLIC_PROVIDERS: ${{ vars.ETF_BACKUP_PUBLIC_PROVIDERS }}
+          ETF_BACKUP_ISIN_MAP: ${{ vars.ETF_BACKUP_ISIN_MAP }}
+          EQUIBLES_API_KEY: ${{ secrets.EQUIBLES_API_KEY }}
+          ORTEX_API_KEY: ${{ secrets.ORTEX_API_KEY }}
+          SPARCERO_API_KEY: ${{ secrets.SPARCERO_API_KEY }}
+          FACTSET_ETF_FEED_URL: ${{ secrets.FACTSET_ETF_FEED_URL }}
+          FACTSET_ETF_FEED_TOKEN: ${{ secrets.FACTSET_ETF_FEED_TOKEN }}
           SNAPSHOT_DATE: ${{ inputs.snapshot_date }}
           INVALID_SNAPSHOT_DATE: ${{ inputs.invalid_snapshot_date }}
         run: python scripts/update.py --snapshot-date "$SNAPSHOT_DATE" --invalid-snapshot-date "$INVALID_SNAPSHOT_DATE"

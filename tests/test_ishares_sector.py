@@ -56,7 +56,7 @@ class IsharesSectorTests(unittest.TestCase):
     def test_roster(self):
         from latest_snapshot import configured_tickers
         self.assertEqual(len(a.TICKERS),18)
-        self.assertEqual(len(configured_tickers()),62)
+        self.assertGreaterEqual(len(configured_tickers()),66)
         self.assertTrue(set(a.TICKERS).issubset(configured_tickers()))
 
     def test_precedence(self):

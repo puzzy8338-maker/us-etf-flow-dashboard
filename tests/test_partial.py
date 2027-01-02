@@ -28,6 +28,9 @@ class TestPartial(unittest.TestCase):
         self.assertFalse(e['paired']);self.assertEqual(e['meta']['etfs'],1)
         # Later attempt fixes ETF B but A request fails or returns stale data.
         p=self.write('meta',[{'etf':'A','meta_asof':'2026-12-23','nav':'99','aum_usd':'990','shares_outstanding':'10'}, {'etf':'B','meta_asof':'2026-12-24','nav':'200','aum_usd':'2000','shares_outstanding':'10'}])
+        rejected=archive.import_dir(self.src,protect=True)
+        self.assertEqual(rejected[0]['status'],'invalid')
+        self.write('meta',[{'etf':'B','meta_asof':'2026-12-24','nav':'200','aum_usd':'2000','shares_outstanding':'10'}])
         archive.import_dir(self.src,protect=True)
         data={r['etf']:r for r in archive.rows(self.data/(p.name+'.gz'))}
         self.assertEqual(data['A']['nav'],'100');self.assertEqual(data['B']['nav'],'200')
@@ -55,6 +58,9 @@ class TestPartial(unittest.TestCase):
     def test_valid_date_upgrades_stale_group(self):
         p=self.write('meta',[{'etf':'A','meta_asof':'2026-12-23','nav':'100','shares_outstanding':'10','aum_usd':'1000'},
             {'etf':'B','meta_asof':'2026-12-24','nav':'200','shares_outstanding':'10','aum_usd':'2000'}])
+        rejected=archive.import_dir(self.src,protect=True)
+        self.assertEqual(rejected[0]['status'],'invalid')
+        self.write('meta',[{'etf':'B','meta_asof':'2026-12-24','nav':'200','shares_outstanding':'10','aum_usd':'2000'}])
         archive.import_dir(self.src,protect=True)
         self.write('meta',[{'etf':'A','meta_asof':'2026-12-24','nav':'101','shares_outstanding':'','aum_usd':''}])
         archive.import_dir(self.src,protect=True)

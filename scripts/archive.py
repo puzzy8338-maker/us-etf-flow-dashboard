@@ -142,6 +142,28 @@ def merge_same_date(old_path,new_path):
         # than replacing it with an older result.
         if max(new_dates,default='')<max(old_dates,default=''):continue
         if not old_verified and not new_verified and '' in new_dates and '' not in old_dates:continue
+        # Licensed fallback data may fill exact-date gaps, but must never
+        # displace the issuer. A later official publication supersedes backup.
+        def backup(rs):
+            return any(str(r.get(f,'')).startswith('backup_') for r in rs for f in
+                       ('meta_source','holding_source','nav_source','aum_source','shares_outstanding_source'))
+        if old_verified and new_verified and (backup(prior) or backup(candidate)):
+            if k=='holdings':
+                if backup(candidate) and not backup(prior):continue
+                if backup(prior) and not backup(candidate):
+                    groups[group]=candidate;accepted+=1;continue
+            elif k=='meta' and len(prior)==len(candidate)==1:
+                from vendor_backup import merge_meta
+                old,new=prior[0],candidate[0]
+                # Candidate assembled from the prior or current official row
+                # plus exact-day gap fields. Preserve official values.
+                if backup(candidate):
+                    chosen=merge_meta(old,new,d)
+                else:
+                    chosen=merge_meta(new,old,d)
+                if chosen!=old:
+                    groups[group]=[chosen];accepted+=1
+                continue
         nq,oq=quality(candidate),quality(prior)
         new_adjusted=any(present(r.get('asof_adjustment')) for r in candidate)
         old_adjusted=any(present(r.get('asof_adjustment')) for r in prior)

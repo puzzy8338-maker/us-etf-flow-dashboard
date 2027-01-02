@@ -14,7 +14,7 @@ import pandas as pd
 from openpyxl import load_workbook
 
 XL_TICKERS = frozenset('XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY'.split())
-HISTORY_TICKERS = XL_TICKERS | {'GLD', 'XBI'}
+HISTORY_TICKERS = XL_TICKERS | {'GLD', 'XBI', 'DIA', 'XNTK', 'XSD', 'XSW', 'XITK', 'XOP'}
 NAV_SOURCE = 'ssga_nav_history_xlsx'
 PAGE_SOURCE = 'ssga_page'
 TAIPEI = ZoneInfo('Asia/Taipei')
