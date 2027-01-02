@@ -1,0 +1,43 @@
+name: Backfill cybersecurity archive
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/backfill_queue/cybersecurity_20260625_20261231.json.gz']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: etf-snapshot-update
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate and apply normalized official history
+        run: |
+          python -m pip install 'exchange-calendars>=4.8,<5'
+          python tests/test_apply_cybersecurity_delta.py
+          DELTA=scripts/backfill_queue/cybersecurity_20260625_20261231.json.gz
+          if test -f "$DELTA"; then
+            python scripts/apply_cybersecurity_delta.py "$DELTA"
+          else
+            echo "No pending history import."
+          fi
+      - name: Commit archive and remove consumed queue
+        run: |
+          DELTA=scripts/backfill_queue/cybersecurity_20260625_20261231.json.gz
+          if test -f "$DELTA"; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/data
+            git rm -- "$DELTA"
+            git commit -m "Backfill cybersecurity ETF history 2026-06-25 to 2026-12-31"
+            git push origin HEAD:main
+          fi

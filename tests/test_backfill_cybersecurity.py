@@ -41,5 +41,26 @@ class TestHistory(unittest.TestCase):
             b.bug_history(content + "2026-12-24,BUG,20,100000000,5000000,1000\n", ["20261224"], D)
 
 
+    def test_bug_issuer_duplicate_and_currency_contract(self):
+        header=("Global X Cybersecurity ETF\nFund Holdings Data as of 12/24/2026\n"
+                "% of Net Assets,Ticker,Name,SEDOL,Market Price ($),Shares Held,Market Value ($)\n")
+        records=[f"5,T{i},Test {i},SED{i},20,1000,20000" for i in range(20)]
+        expected=date(2026,12,24)
+        url="https://assets.globalxetfs.com/funds/holdings/bug_full-holdings_20261224.csv"
+        duplicates=header+"\n".join([r for row in records for r in (row,row)])
+        df=b.parse_bug_history_holdings(duplicates,url,expected,D)
+        self.assertEqual(len(df),20)
+        self.assertEqual(df.weight_pct.sum(),100)
+        self.assertTrue((df.holding_data_status=="issuer_duplicate_rows_removed").all())
+        contracts=header+"\n".join(records+[",,CURRENCY CONTRACT - USD,,,12345,"])
+        df=b.parse_bug_history_holdings(contracts,url,expected,D)
+        self.assertEqual(len(df),21)
+        self.assertTrue(df.iloc[-1:][["weight_pct","market_value_usd"]].isna().all(axis=None))
+        self.assertEqual(df.iloc[-1].shares_held,12345)
+        self.assertEqual(df.iloc[-1].holding_data_status,"issuer_missing_currency_contract_valuation")
+        with self.assertRaises(ValueError):
+            b.parse_bug_history_holdings(contracts.replace("CURRENCY CONTRACT - USD","OTHER"),url,expected,D)
+
+
 if __name__ == "__main__":
     unittest.main()

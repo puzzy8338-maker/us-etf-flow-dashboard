@@ -85,6 +85,62 @@ def bug_history(content, days, today):
     return pd.concat(output, ignore_index=True)
 
 
+def parse_bug_history_holdings(content, url, expected, today):
+    """Recover two well-defined issuer data issues without inventing fields.
+
+    A complete, exactly doubled portfolio can be deduplicated safely. Currency
+    contracts that the issuer reports with quantity but no weight/value remain
+    on the disclosed holdings list with blank valuations and an explicit flag.
+    All other missing values are rejected.
+    """
+    from collections import Counter
+    try:
+        return c.parse_bug_csv(content, url, expected, today)
+    except ValueError as original:
+        if isinstance(content, bytes):
+            content = content.decode("utf-8-sig")
+        raw = list(csv.reader(io.StringIO(content.lstrip("\ufeff"))))
+        if not raw or not any("global x cybersecurity etf" in c.text(" ".join(r)).lower() for r in raw[:3]):
+            raise original
+        d = c.match_date(r"Fund Holdings Data as of", " ".join(" ".join(r) for r in raw[:5]), today)
+        if d != expected:
+            raise original
+        header = next((i for i,r in enumerate(raw) if [c.key(k) for k in r] ==
+            ["ofnetassets","ticker","name","sedol","marketprice","sharesheld","marketvalue"]),None)
+        if header is None:
+            raise original
+        records = [tuple(r) for r in raw[header+1:] if len(r)==7 and r[2]]
+        counts = Counter(records)
+        if records and set(counts.values()) == {2}:
+            # Require every position to occur exactly twice and the normal
+            # full-fund validation to pass after exact deduplication.
+            stream = io.StringIO(newline="")
+            writer = csv.writer(stream,lineterminator="\n")
+            writer.writerows(raw[:header+1])
+            writer.writerows(dict.fromkeys(records))
+            out = c.parse_bug_csv(stream.getvalue(),url,expected,today)
+            out["holding_data_status"] = "issuer_duplicate_rows_removed"
+            out["holding_note"] = "Every original position was exactly duplicated; one copy retained."
+            return out
+        rows = []
+        missing_count = 0
+        for w,t,n,sedol,_,shares,mv in records:
+            row = c.holding("BUG",d,"globalx_official_full_csv",url,ticker=t,name=n,sedol=sedol,
+                shares_held=shares,weight_pct=w,market_value_usd=mv)
+            missing = [k for k in ("shares_held","weight_pct","market_value_usd") if row[k] is None]
+            if missing:
+                if (c.text(n).upper() != "CURRENCY CONTRACT - USD" or c.text(t) or
+                        missing != ["weight_pct","market_value_usd"] or c.text(w) or c.text(mv)):
+                    raise original
+                row["asset_class"] = "Currency contract"
+                row["holding_data_status"] = "issuer_missing_currency_contract_valuation"
+                row["holding_note"] = "Issuer published quantity only; missing weight and market value retained blank."
+                missing_count += 1
+            rows.append(row)
+        if len(rows)<12 or not missing_count or not 95<=sum(r["weight_pct"] for r in rows if r["weight_pct"] is not None)<=105:
+            raise original
+        return pd.DataFrame(rows)
+
 def coverage(days):
     result = {t: {"meta": [], "shares": [], "holdings": []} for t in TICKERS}
     for d in days:
@@ -156,7 +212,7 @@ def backfill(start, end, local_dir=None, now=None, verified_us_snapshot=None):
                     time.sleep(.3)
         if d not in before["BUG"]["holdings"]:
             url = c.BUG_CSV.format(date=d)
-            add("holdings", "BUG", lambda: c.parse_bug_csv(download("BUG_holdings_" + d + ".csv", url), url, iso, today), d)
+            add("holdings", "BUG", lambda: parse_bug_history_holdings(download("BUG_holdings_" + d + ".csv", url), url, iso, today), d)
             if not local:
                 time.sleep(.3)
 
