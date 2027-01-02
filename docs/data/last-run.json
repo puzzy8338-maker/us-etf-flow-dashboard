@@ -1,13 +1,13 @@
 {
-  "started_at_taipei": "2027-01-02T00:14:54+08:00",
-  "completed_at_taipei": "2027-01-02T00:19:21+08:00",
+  "started_at_taipei": "2027-01-02T09:31:00+08:00",
+  "completed_at_taipei": "2027-01-02T09:34:39+08:00",
   "requested_snapshot_date": null,
   "status": "partial",
   "fetched": {
     "holdings": {
       "date": "20261231",
-      "rows": 214,
-      "etfs": 7,
+      "rows": 6451,
+      "etfs": 39,
       "dates": [
         "20261230",
         "20261231"
@@ -15,16 +15,16 @@
       "snapshots": [
         {
           "date": "20261230",
-          "rows": 7278,
-          "etfs": 53,
+          "rows": 1066,
+          "etfs": 21,
           "dates": [
             "20261230"
           ]
         },
         {
           "date": "20261231",
-          "rows": 214,
-          "etfs": 7,
+          "rows": 6451,
+          "etfs": 39,
           "dates": [
             "20261231"
           ]
@@ -98,12 +98,12 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "1419ffb4337ab01258e9b2906e6a49f1698f34f6f1bf7c0095453b2277e6d25b"
+      "sha256": "5feb3b237a80f6989a8e6d8e51b0ee811785d435fdbf787e972df6ff96c84bb4"
     },
     "holdings": {
       "file": "spdr_tema_tech_etf_holdings_20261231.csv.gz",
-      "rows": 214,
-      "etfs": 7,
+      "rows": 6451,
+      "etfs": 39,
       "dates": [
         "20261231"
       ],
@@ -111,7 +111,7 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "f382078afba052d636e39e215ed0fb75af5f1ffcccefff90fd8aa954671f90b5"
+      "sha256": "33961e97ed0cbd1374efd6c8c7b68c28a7247e43fe11735a4fda62275a8e05bc"
     },
     "leveraged": {
       "file": "leveraged_etf_meta_20261231.csv.gz",
@@ -124,7 +124,7 @@
       "mismatch_etfs": [],
       "strict": true,
       "adjusted_etfs": [],
-      "sha256": "bb6827eaaeedd6dbb3aafa46e736fb20c03d7efdb8e4c1a9a4f14e1781121ec5"
+      "sha256": "112468e84139f38c7c9153360a8a296f94df864b6af038998482f3c827fd847f"
     }
   },
   "archive_updates": [
@@ -143,13 +143,13 @@
     {
       "file": "spdr_tema_tech_etf_holdings_20261230.csv",
       "status": "merged",
-      "accepted_groups": 53,
-      "retained_groups": 7
+      "accepted_groups": 21,
+      "retained_groups": 39
     },
     {
       "file": "spdr_tema_tech_etf_holdings_20261231.csv",
       "status": "merged",
-      "accepted_groups": 7,
+      "accepted_groups": 39,
       "retained_groups": 0
     },
     {
